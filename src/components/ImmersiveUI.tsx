@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { motion, AnimatePresence, useScroll, useSpring, animate } from 'motion/react';
+import { motion, AnimatePresence, useScroll, useSpring } from 'motion/react';
 import { useFeature } from '../hooks/useFeature';
 
 function usePrefersReducedMotion(): boolean {
@@ -25,14 +25,15 @@ export default function ImmersiveUI() {
   const prefersReducedMotion = usePrefersReducedMotion();
   const location = useLocation();
   const isFirstVisit = useRef(!sessionStorage.getItem('riman_preloader_shown'));
+  const saveData = typeof navigator !== 'undefined' &&
+    (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
   const [loading, setLoading] = useState(() => {
-    if (preloaderEnabled && !prefersReducedMotion && isFirstVisit.current && location.pathname === '/') return true;
+    if (preloaderEnabled && isFirstVisit.current && location.pathname === '/') return true;
     return false;
   });
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [cursorMode, setCursorMode] = useState<'default' | 'action' | 'heading'>('default');
   const prevCursorMode = useRef<'default' | 'action' | 'heading'>('default');
-  const [count, setCount] = useState(0);
   const mouseTrackingRef = useRef<number>(0);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -62,26 +63,23 @@ export default function ImmersiveUI() {
 
   useEffect(() => {
     if (!loading) return;
-    // ~0.7s total, first visit only, reduced-motion off. The hero is
-    // already rendered underneath — this is a curtain lift, not a gate.
-    const controls = animate(0, 100, {
-      duration: 0.55,
-      ease: 'easeInOut',
-      onUpdate: (v) => setCount(Math.round(v)),
-    });
+    // Logo composes in ~1.4s, curtain lifts by 1.6s hard cap. First
+    // visit per session only; reduced-motion/save-data get a static
+    // finished logo for 250ms. Hero renders underneath throughout.
+    const duration = prefersReducedMotion || saveData ? 250 : 1500;
     const timer = setTimeout(() => {
       sessionStorage.setItem('riman_preloader_shown', '1');
       isFirstVisit.current = false;
       setLoading(false);
-    }, 700);
-    return () => { controls.stop(); clearTimeout(timer); };
-  }, [loading]);
+    }, duration);
+    return () => clearTimeout(timer);
+  }, [loading, prefersReducedMotion, saveData]);
 
   useEffect(() => {
-    if (preloaderEnabled && !prefersReducedMotion && isFirstVisit.current && location.pathname === '/') {
+    if (preloaderEnabled && isFirstVisit.current && location.pathname === '/') {
       setLoading(true);
     }
-  }, [location.pathname, preloaderEnabled, prefersReducedMotion]);
+  }, [location.pathname, preloaderEnabled]);
 
   // Throttled mouse tracking for custom cursor
   useEffect(() => {
@@ -139,7 +137,9 @@ export default function ImmersiveUI() {
         />
       )}
 
-      {/* Luxury Preloader — couture letter rise + counter + curtain exit */}
+      {/* Logo-compose loader — gold thread draws the crest, R fills,
+          wordmark letters rise, thread line draws under, curtain lifts.
+          No counter, no spinner. Overlay only; page complete beneath. */}
       <AnimatePresence>
         {loading && (
           <motion.div
@@ -147,29 +147,37 @@ export default function ImmersiveUI() {
             data-preloader
             initial={{ y: 0 }}
             exit={{ y: '-100%' }}
-            transition={{ duration: 0.35, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-[2000] bg-onyx text-ivory flex items-center justify-center"
+            transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
+            className="fixed inset-0 z-[2000] bg-ivory flex flex-col items-center justify-center px-6"
+            role="status"
+            aria-label="Riman Fashion"
           >
-            <div className="overflow-hidden px-4">
-              <h1 className="font-heading font-medium text-[19vw] md:text-[11vw] leading-none flex" aria-label="RIMAN">
-                {['R', 'I', 'M', 'A', 'N'].map((letter, i) => (
-                  <motion.span
-                    key={i}
-                    initial={{ y: '110%' }}
-                    animate={{ y: 0 }}
-                    transition={{ duration: 0.5, delay: i * 0.05, ease: [0.19, 1, 0.22, 1] }}
-                    className="inline-block"
-                  >
-                    {letter}
-                  </motion.span>
+            <svg viewBox="0 0 200 200" className="w-36 h-36 md:w-44 md:h-44" fill="none" aria-hidden="true">
+              {/* rope crest rings */}
+              <circle cx="100" cy="100" r="88" pathLength={1} className="logo-draw" stroke="var(--color-brass)" strokeWidth="3" strokeLinecap="round" transform="rotate(-90 100 100)" />
+              <circle cx="100" cy="100" r="78" pathLength={1} className="logo-draw logo-draw-late" stroke="var(--color-brass-light)" strokeWidth="1.5" transform="rotate(-90 100 100)" />
+              {/* quatrefoil arcs */}
+              <path d="M100 38 C118 52 118 72 100 84 C82 72 82 52 100 38Z" pathLength={1} className="logo-draw logo-draw-late" stroke="var(--color-brass)" strokeWidth="2.5" />
+              <path d="M100 162 C82 148 82 128 100 116 C118 128 118 148 100 162Z" pathLength={1} className="logo-draw logo-draw-late" stroke="var(--color-brass)" strokeWidth="2.5" />
+              <path d="M38 100 C52 82 72 82 84 100 C72 118 52 118 38 100Z" pathLength={1} className="logo-draw logo-draw-late" stroke="var(--color-brass)" strokeWidth="2.5" />
+              <path d="M162 100 C148 118 128 118 116 100 C128 82 148 82 162 100Z" pathLength={1} className="logo-draw logo-draw-late" stroke="var(--color-brass)" strokeWidth="2.5" />
+              {/* diamonds */}
+              {[[100,30],[100,170],[30,100],[170,100],[100,62],[100,138],[62,100],[138,100]].map(([x,y],i) => (
+                <rect key={i} x={x-6} y={y-6} width="12" height="12" className="logo-bloom" style={{ animationDelay: `${0.75 + i*0.05}s` }} fill="var(--color-brass)" />
+              ))}
+              {/* R monogram fill */}
+              <text x="100" y="118" textAnchor="middle" className="logo-fill-in font-heading" style={{ animationDelay: '0.85s' }} fontSize="52" fill="var(--color-brass-ink)">R</text>
+            </svg>
+            <div className="overflow-hidden mt-5" dir="ltr">
+              <div className="font-heading text-3xl md:text-4xl tracking-[0.35em] text-stone-800 flex" aria-hidden="true">
+                {['R','I','M','A','N'].map((l,i) => (
+                  <span key={i} className="logo-letter" style={{ animationDelay: `${0.95 + i*0.07}s` }}>{l}</span>
                 ))}
-              </h1>
+              </div>
             </div>
-            <div className="absolute bottom-8 left-8 text-micro uppercase tracking-[0.35em] text-terracotta-dark/60">
-              Maison de Couture
-            </div>
-            <div className="absolute bottom-8 right-8 text-sm tabular-nums text-ivory">
-              {String(count).padStart(2, '0')}<span className="text-ivory/40"> / 100</span>
+            <div className="logo-thread mt-4 h-px w-44 bg-brass" style={{ animationDelay: '1.15s' }} />
+            <div className="logo-fill-in mt-3 text-[10px] uppercase tracking-[0.5em] text-brass-ink" style={{ animationDelay: '1.2s' }} dir="ltr">
+              Fashion
             </div>
           </motion.div>
         )}

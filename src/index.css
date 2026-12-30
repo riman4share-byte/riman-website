@@ -826,3 +826,22 @@ html {
    gentle contrast/saturation lift + gold hairline frame. */
 .photo-enhance { filter: contrast(1.06) saturate(1.08) brightness(1.02); }
 .photo-frame { outline: 1px solid color-mix(in srgb, var(--color-brass) 45%, transparent); outline-offset: -10px; }
+
+/* ── Logo-compose loader ──
+   Gold thread embroidery: crest ring draws itself, quatrefoil strokes
+   follow, diamonds bloom, R fills, wordmark letters rise, thread line
+   draws under. Pure CSS, pathLength=1 dash technique. */
+.logo-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: logo-draw 0.9s cubic-bezier(.65,0,.35,1) forwards; }
+.logo-draw-late { animation-delay: 0.35s; animation-duration: 0.7s; }
+@keyframes logo-draw { to { stroke-dashoffset: 0; } }
+.logo-bloom { opacity: 0; transform-origin: center; transform-box: fill-box; animation: logo-bloom 0.45s cubic-bezier(.65,0,.35,1) forwards; }
+@keyframes logo-bloom { from { opacity: 0; transform: scale(0.4) rotate(45deg); } to { opacity: 1; transform: scale(1) rotate(45deg); } }
+.logo-fill-in { opacity: 0; animation: logo-fade 0.5s ease forwards; }
+@keyframes logo-fade { to { opacity: 1; } }
+.logo-letter { display: inline-block; opacity: 0; transform: translateY(110%); animation: logo-rise 0.55s cubic-bezier(.19,1,.22,1) forwards; }
+@keyframes logo-rise { to { opacity: 1; transform: translateY(0); } }
+.logo-thread { transform-origin: center; transform: scaleX(0); animation: logo-thread 0.6s cubic-bezier(.65,0,.35,1) forwards; }
+@keyframes logo-thread { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .logo-draw, .logo-bloom, .logo-fill-in, .logo-letter, .logo-thread { animation: none; opacity: 1; stroke-dashoffset: 0; transform: none; }
+}
