@@ -296,6 +296,10 @@ export default function ProductDetail() {
                   )}
                 </AnimatePresence>
 
+                <span aria-hidden="true" className="absolute bottom-5 end-5 z-20 pointer-events-none font-label text-[10px] tracking-[0.34em] uppercase text-ivory/90 drop-shadow-[0_1px_6px_rgba(22,21,19,0.8)]">
+                  Riman Fashion
+                </span>
+
                 {/* Image Counter Badge */}
                 <div className="absolute bottom-5 left-5 z-20 bg-ivory px-3 py-1.5 text-micro tracking-widest uppercase text-stone-700 font-bold">
                   {currentImageIndex + 1} / {totalAssets}
