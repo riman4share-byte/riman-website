@@ -15,6 +15,7 @@ import GoldThread from '../components/motion/GoldThread';
 import FrameSequence from '../components/motion/FrameSequence';
 import SplitReveal from '../components/motion/SplitReveal';
 import SilkImage from '../components/motion/SilkImage';
+import ExplodedDress from '../components/motion/ExplodedDress';
 import LiquidButton from '../components/motion/LiquidButton';
 
 const DISCIPLINES = [
@@ -72,6 +73,9 @@ export default function Index() {
               text={t('atelier.body')}
               className="font-body text-stone-600 leading-loose max-w-2xl"
             />
+            <div className="pe-36 md:pe-56 py-10">
+              <ExplodedDress src="/assets/rimanfashion_3678245315913995332_6730733643_1_2025-07-16.jpg" />
+            </div>
           </div>
         </div>
       </section>
