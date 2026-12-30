@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import MotionBoundary from './MotionBoundary';
 
 /**
  * OGL silk shader over a real photograph: the image ripples gently like
@@ -71,7 +72,7 @@ const FRAG = /* glsl */ `
   }
 `;
 
-export default function SilkImage({ src, alt = '', className = '', imgClassName = '', canvasClassName = '' }: SilkImageProps) {
+function SilkImageInner({ src, alt = '', className = '', imgClassName = '', canvasClassName = '' }: SilkImageProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [active, setActive] = useState(false);
@@ -81,8 +82,10 @@ export default function SilkImage({ src, alt = '', className = '', imgClassName 
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
     if (!wrap || !canvas) return;
+    if (typeof window.matchMedia !== 'function') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (typeof IntersectionObserver === 'undefined') return;
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     if (conn?.saveData) return;
 
@@ -202,5 +205,19 @@ export default function SilkImage({ src, alt = '', className = '', imgClassName 
         className={`absolute inset-0 h-full w-full transition-opacity duration-[1200ms] ${active ? canvasClassName || 'opacity-100' : 'opacity-0'}`}
       />
     </div>
+  );
+}
+
+export default function SilkImage(props: SilkImageProps) {
+  return (
+    <MotionBoundary
+      fallback={
+        <div className={`relative overflow-hidden ${props.className ?? ''}`}>
+          <img src={props.src} alt={props.alt ?? ''} loading="lazy" className={props.imgClassName} />
+        </div>
+      }
+    >
+      <SilkImageInner {...props} />
+    </MotionBoundary>
   );
 }

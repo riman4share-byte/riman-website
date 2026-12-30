@@ -2,6 +2,7 @@ import { useRef, type ReactNode } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap, SplitText } from '../../lib/gsap';
 import { useLanguage } from '../../contexts/LanguageContext';
+import MotionBoundary from './MotionBoundary';
 
 /**
  * Headline reveal with GSAP SplitText: words rise from behind a mask, line
@@ -10,7 +11,7 @@ import { useLanguage } from '../../contexts/LanguageContext';
  * prefers-reduced-motion. Text stays real text in the DOM for SEO/a11y —
  * SplitText preserves aria-label on the parent.
  */
-export default function SplitReveal({
+function SplitRevealInner({
   children,
   className = '',
   as: Tag = 'h2',
@@ -24,6 +25,7 @@ export default function SplitReveal({
 
   useGSAP(
     () => {
+      try {
       if (language === 'ar' || !ref.current) return;
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
@@ -42,6 +44,10 @@ export default function SplitReveal({
         return () => split.revert();
       });
       return () => mm.revert();
+      } catch {
+        // SplitText unavailable: headline stays plain readable text.
+        return undefined;
+      }
     },
     { scope: ref, dependencies: [language] },
   );
@@ -54,5 +60,18 @@ export default function SplitReveal({
     <Tag ref={setRef as never} className={className}>
       {children}
     </Tag>
+  );
+}
+
+export default function SplitReveal(props: {
+  children: ReactNode;
+  className?: string;
+  as?: 'h2' | 'h3' | 'p';
+}) {
+  const Tag = props.as ?? 'h2';
+  return (
+    <MotionBoundary fallback={<Tag className={props.className}>{props.children}</Tag>}>
+      <SplitRevealInner {...props} />
+    </MotionBoundary>
   );
 }

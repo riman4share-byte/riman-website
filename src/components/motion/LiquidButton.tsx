@@ -2,6 +2,7 @@ import { useRef, type ReactNode, type PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useSpring, useReducedMotion } from 'motion/react';
 import { cn } from '../../lib/utils';
+import MotionBoundary from './MotionBoundary';
 
 /**
  * Primary CTA with a physical feel:
@@ -31,7 +32,7 @@ const VARIANTS = {
   dark: 'border-stone-800 text-stone-800',
 } as const;
 
-export default function LiquidButton({
+function LiquidButtonInner({
   children,
   to,
   href,
@@ -117,5 +118,31 @@ export default function LiquidButton({
         {inner}
       </button>
     </motion.span>
+  );
+}
+
+export default function LiquidButton(props: LiquidButtonProps) {
+  const fallbackClass = cn(
+    'inline-flex items-center justify-center border font-label text-[11px] uppercase tracking-[0.25em] min-h-[52px] px-8',
+    VARIANTS[props.variant ?? 'gold'],
+    props.className,
+  );
+  const fallback = props.to ? (
+    <Link to={props.to} onClick={props.onClick} aria-label={props.ariaLabel} className={fallbackClass}>
+      {props.children}
+    </Link>
+  ) : props.href ? (
+    <a href={props.href} target={props.target} rel={props.rel} onClick={props.onClick} aria-label={props.ariaLabel} className={fallbackClass}>
+      {props.children}
+    </a>
+  ) : (
+    <button type="button" onClick={props.onClick} aria-label={props.ariaLabel} className={fallbackClass}>
+      {props.children}
+    </button>
+  );
+  return (
+    <MotionBoundary fallback={fallback}>
+      <LiquidButtonInner {...props} />
+    </MotionBoundary>
   );
 }

@@ -18,6 +18,7 @@ export default function SmoothScroll() {
   const firstRender = useRef(true);
 
   useEffect(() => {
+    try {
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!finePointer || reduced) return;
@@ -40,6 +41,9 @@ export default function SmoothScroll() {
       lenis.destroy();
       lenisRef.current = null;
     };
+    } catch {
+      return undefined; // native scroll remains; decoration only
+    }
   }, []);
 
   useEffect(() => {

@@ -13,6 +13,7 @@ export default function ThreadProgress() {
 
   useGSAP(
     () => {
+      try {
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         gsap.fromTo(
@@ -26,6 +27,9 @@ export default function ThreadProgress() {
         );
       });
       return () => mm.revert();
+      } catch {
+        return undefined; // decoration only; never crash the page
+      }
     },
     { scope: ref },
   );

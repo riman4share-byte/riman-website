@@ -8,6 +8,7 @@ import { SettingsProvider, useSettings } from './contexts/SettingsContext';
 
 // Motion foundation is lazy: GSAP+Lenis must never block first paint.
 const SmoothScroll = React.lazy(() => import('./components/motion/SmoothScroll'));
+import MotionBoundary from './components/motion/MotionBoundary';
 import Layout from './components/Layout';
 
 // Pages - Lazy Loaded
@@ -197,7 +198,7 @@ function AnimatedRoutes() {
   return (
     <DataProvider>
       <SEOInjector />
-      <Suspense fallback={null}><SmoothScroll /></Suspense>
+      <MotionBoundary><Suspense fallback={null}><SmoothScroll /></Suspense></MotionBoundary>
       <AnimatePresence mode="wait" initial={false}>
       <motion.div key={location.pathname}>
       <Routes location={location}>
