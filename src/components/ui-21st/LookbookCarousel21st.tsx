@@ -24,7 +24,7 @@ export default function LookbookCarousel21st() {
             View gallery <ArrowRight className={cn('w-4 h-4', isRtl && 'rotate-180')} />
           </Link>
         </div>
-        <div className="flex gap-6 overflow-x-auto pb-4 snap-x" dir="ltr">
+        <div className="flex gap-6 overflow-x-auto pb-4 snap-x no-scrollbar" dir="ltr">
           {items.map((p) => (
             <Link
               key={p.id}

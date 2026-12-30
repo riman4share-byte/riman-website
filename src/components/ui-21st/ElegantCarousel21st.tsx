@@ -25,7 +25,7 @@ export default function ElegantCarousel21st() {
             View gallery <ArrowRight className={cn('w-4 h-4', isRtl && 'rotate-180')} />
           </Link>
         </div>
-        <div className="flex gap-6 overflow-x-auto pb-4 snap-x" dir="ltr">
+        <div className="flex gap-6 overflow-x-auto pb-4 snap-x no-scrollbar" dir="ltr">
           {items.map((p, i) => (
             <ScrollReveal key={p.id} delay={i * 0.06}>
             <Link

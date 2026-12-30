@@ -72,7 +72,7 @@ export default function AlterationsPage() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.1 }}
-                className="mb-12 md:mb-0 relative pl-10 md:pl-0 md:text-center"
+                className="mb-12 md:mb-0 relative ps-14 md:ps-0 md:text-center"
               >
                 <div className="absolute left-0 top-0 md:relative md:left-0 md:mx-auto w-10 h-10 bg-terracotta text-stone-900 flex items-center justify-center font-heading text-xl mb-6">
                   {idx + 1}
