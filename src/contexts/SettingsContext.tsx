@@ -25,8 +25,25 @@ const defaultSettings: SiteSettings = {
   homepage: { heroTitle: 'Reverie & Essence', heroSubtitle: "Sharjah's Most Majestic Couture", heroCta: 'Request A Private Viewing', heroBgImage: '/images/hero-default.jpg', aboutTitle: 'The Riman Legacy', aboutDescription: 'Founded in the vibrant cultural landscape of Sharjah.', brandQuote: 'In the heart of Sharjah, we weave dreams into silk.', featuredTitle: 'Featured Designs' },
   features: { newsletter: true, whatsappBtn: true, preloader: true, instagramFeed: true, cookieBanner: true, scrollReveal: true, threeDViewer: true },
   policies: { rentalPeriodDays: 7, depositAmount: 5000, insuranceText: '7-day hire, return on day eight. Includes eco-friendly dry cleaning and couture insurance. The refundable security deposit is 2× the rental price and is returned in full within 5 working days of return.', lateReturnFee: 'AED 500 per day after the hire period ends.', shippingInfo: 'Worldwide delivery — arranged and confirmed by the atelier owner via WhatsApp.', returnPolicy: 'Reservation only. Owner confirms every order. All sales confirmed via WhatsApp.' },
-  advanced: { metaDescription: "Riman Fashion — Sharjah's premier bridal and evening couture.", ogImageUrl: '', keywords: 'bridal gowns, evening dresses, couture, Sharjah, UAE', gaId: '', plausibleDomain: '', fathomSiteId: '', maintenanceMode: false, maintenanceMessage: 'Our atelier is currently being curated.', customHeadCode: '' },
+  advanced: { metaDescription: "Riman Fashion — International bridal brand in Sharjah — bridal and evening couture.", ogImageUrl: '', keywords: 'bridal gowns, evening dresses, couture, Sharjah, UAE', gaId: '', plausibleDomain: '', fathomSiteId: '', maintenanceMode: false, maintenanceMessage: 'Our atelier is currently being curated.', customHeadCode: '' },
 };
+
+/**
+ * One-time contact migration (2026-12-30): the official Instagram
+ * @rimanfashion lists +971 50 808 4592, but Supabase admin settings still
+ * hold the old +971 55 373 0792 / riman.fashion.ae and override code
+ * defaults. Rewrite exactly those legacy values on load so visitors see
+ * the correct booking number. Safe to remove once Admin → Settings is
+ * updated in the database; any other value Kais sets is untouched.
+ */
+function migrateLegacyContact(settings: SiteSettings): SiteSettings {
+  const digits = (v: string) => (v || '').replace(/[^\d]/g, '');
+  const next = { ...settings, contact: { ...settings.contact }, social: { ...settings.social } };
+  if (digits(next.contact.phone) === '971553730792') next.contact.phone = '+971 50 808 4592';
+  if (digits(next.social.whatsapp) === '971553730792') next.social.whatsapp = '+971508084592';
+  if (/riman\.fashion\.ae/i.test(next.social.instagram)) next.social.instagram = '@rimanfashion';
+  return next;
+}
 
 const SettingsContext = createContext<SettingsContextType | undefined>(undefined);
 
@@ -67,7 +84,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
               (merged as any)[key] = { ...(merged as any)[key], ...value };
             }
           }
-          return merged;
+          return migrateLegacyContact(merged);
         });
       }
     } catch (err) {

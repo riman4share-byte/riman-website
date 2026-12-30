@@ -25,6 +25,7 @@ export default function ProductCard({ product, lookNumber }: ProductCardProps) {
   const [showMobileActions, setShowMobileActions] = useState(false);
   const [showSizes, setShowSizes] = useState(false);
   const [selectedSize, setSelectedSize] = useState('');
+  const [priceMode, setPriceMode] = useState<'rent' | 'buy'>('rent');
   const [tilt, setTilt] = useState<{ rx: number; ry: number; px: number; py: number } | null>(null);
   const reducedMotion = useReducedMotion();
 
@@ -260,7 +261,7 @@ export default function ProductCard({ product, lookNumber }: ProductCardProps) {
 
       <div className="flex justify-between items-start">
         <div>
-          <p className="text-micro tracking-widest text-stone-600 uppercase mb-1">{product.category}</p>
+          <p className="text-micro tracking-widest text-stone-600 uppercase mb-1">{translateProductValue('category', product.category, language)}</p>
         {lookNumber && (
           <span className="font-label text-micro tracking-[0.3em] uppercase text-terracotta-dark">
             {t('silhouettes.look')} {lookNumber}
@@ -274,16 +275,42 @@ export default function ProductCard({ product, lookNumber }: ProductCardProps) {
         )}
         
           <div className="mt-2 flex flex-col gap-1">
-            {isSale && (
+            {isSale && isRent ? (
+              <div>
+                <div className="inline-flex border border-stone-200" role="group" aria-label={`${t('product.rent')} / ${t('product.purchase')}`}>
+                  {(['rent', 'buy'] as const).map((mode) => (
+                    <button
+                      key={mode}
+                      type="button"
+                      aria-pressed={priceMode === mode}
+                      onClick={(e) => { e.preventDefault(); e.stopPropagation(); setPriceMode(mode); }}
+                      className={cn('px-3 py-1 text-micro tracking-[0.2em] uppercase transition-colors duration-300', priceMode === mode ? 'bg-onyx text-ivory' : 'text-stone-600 hover:text-terracotta-dark')}
+                    >
+                      {mode === 'rent' ? t('product.rent') : t('product.purchase')}
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-1.5 text-sm tracking-wider text-stone-800" aria-live="polite">
+                  <motion.span
+                    key={priceMode}
+                    initial={reducedMotion ? false : { opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="inline-block font-semibold"
+                  >
+                    <span className="me-1 text-micro uppercase tracking-wider text-stone-600">{t('pricing.from')}</span>{' '}
+                    {formatPrice(priceMode === 'rent' ? (product.rentalPrice || 0) : (product.salePrice || 0))}
+                    {priceMode === 'rent' && <span className="ms-1 text-micro uppercase tracking-wider text-stone-600">/ {t('product.rental_7day')}</span>}
+                  </motion.span>
+                </p>
+              </div>
+            ) : isSale ? (
               <p className="text-xs tracking-wider text-stone-600">
                 {t('product.purchase')}: <span className="font-semibold text-stone-800"><span className="me-1 text-micro uppercase tracking-wider text-stone-600">{t('pricing.from')}</span>{' '}{formatPrice(product.salePrice || 0)}</span>
               </p>
-            )}
+            ) : null}
             {isRent && (
               <>
-                <p className="text-xs tracking-wider text-stone-600">
-                  {t('product.rent')}: <span className="text-stone-700"><span className="me-1 text-micro uppercase tracking-wider text-stone-600">{t('pricing.from')}</span>{' '}{formatPrice(product.rentalPrice || 0)}</span>
-                </p>
                 {isAvailable && start && end && (
                   <p className="flex items-center gap-1 text-micro text-terracotta-dark/80 tracking-wider">
                     <Calendar className="w-3 h-3" />

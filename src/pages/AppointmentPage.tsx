@@ -231,6 +231,12 @@ export default function AppointmentPage() {
             <p className="font-body text-stone-600 max-w-xl mx-auto leading-relaxed">
               {t('appointment.desc')}
             </p>
+            <p className="mt-4 text-micro uppercase tracking-[0.25em] text-stone-500">
+              Al Zahra St, Sharjah · Sat–Thu 10am–10pm ·{' '}
+              <a href="https://maps.app.goo.gl/xorEtBHs4P82Quh29" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-terracotta-dark">Get directions</a>
+              {' '}· <Link to="/faq" className="underline underline-offset-4 hover:text-terracotta-dark">FAQ</Link>
+              {' '}· <Link to="/alterations" className="underline underline-offset-4 hover:text-terracotta-dark">{t('footer.bespoke_fitting')}</Link>
+            </p>
           </div>
 
           {/* Progress Steps */}

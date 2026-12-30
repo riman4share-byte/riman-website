@@ -14,6 +14,13 @@ const translations: Record<Language, Record<string, string>> = {
   en: {
     // Navigation
     'nav.home': 'Home',
+    'nav.whatsapp': 'WhatsApp',
+    'nav.book_appointment': 'Book Appointment',
+    'nav.call': 'Call',
+    'filter.add': 'Add filter',
+    'product.similar': 'Similar Dresses',
+    'trust.instagram': '373K on Instagram',
+    'trust.verified': 'Verified @rimanfashion',
     'nav.bridal': 'Bridal',
     'nav.evening': 'Evening',
     'nav.rentals': 'Rentals',
@@ -832,7 +839,7 @@ const translations: Record<Language, Record<string, string>> = {
 
     // About — narratives, roles, stats
     'about.narrative_1': "Founded in the heart of Sharjah, Riman Fashion was born from a passion for preserving traditional artistry while embracing contemporary design. Our atelier is the zenith of luxury, where every thread is woven with royal intent.",
-    'about.narrative_2': "Today, we stand as a premier destination for those seeking more than just a gown. Every piece in our collection is a testament to sleepless nights at the sewing table, sourced Italian silks, and the delicate art of French lace application.",
+    'about.narrative_2': "Today, we stand as a destination for those seeking more than just a gown. Every piece in our collection is a testament to sleepless nights at the sewing table, sourced Italian silks, and the delicate art of French lace application.",
     'about.pillars': 'The Atelier Pillars',
     'about.visionaries': 'The Visionaries',
     'about.collective': 'The Riman Collective',
@@ -899,7 +906,7 @@ const translations: Record<Language, Record<string, string>> = {
     'header.collections': 'Collections',
     'header.atelier': 'Atelier',
     'header.services': 'Services',
-    'header.tagline': 'Sharjah, UAE | Premier Bridal Atelier',
+    'header.tagline': 'Sharjah, UAE | International Bridal Brand',
     'header.menu_open': 'Open navigation menu',
     'header.menu_close': 'Close menu',
     'header.switch_to_ar': 'Switch to Arabic',
@@ -968,6 +975,13 @@ const translations: Record<Language, Record<string, string>> = {
   ar: {
     // Navigation
     'nav.home': 'الرئيسية',
+    'nav.whatsapp': 'واتساب',
+    'nav.book_appointment': 'احجزي موعداً',
+    'nav.call': 'اتصلي',
+    'filter.add': 'أضيفي فلتراً',
+    'product.similar': 'فساتين مشابهة',
+    'trust.instagram': '٣٧٣ ألف على إنستغرام',
+    'trust.verified': '@rimanfashion موثّق',
     'nav.bridal': 'فساتين الزفاف',
     'nav.evening': 'فساتين السهرة',
     'nav.rentals': 'الإيجار',

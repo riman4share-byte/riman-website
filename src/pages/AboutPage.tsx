@@ -24,7 +24,7 @@ export default function AboutPage() {
             loop
             playsInline
             className="w-full h-full object-cover brightness-[0.75]"
-            poster="/assets/rimanfashion_3542687554351211237_227867687_1_2025-01-10.jpg"
+            poster="/assets/rimanfashion_3475218855592081083_227867687_2_2024-10-09.jpg"
           />
           <div className="absolute inset-0 bg-stone-900/55" />
         </div>
@@ -135,7 +135,7 @@ export default function AboutPage() {
       <section className="py-32 bg-ivory">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
-            <img src="/assets/rimanfashion_3542687554351211237_227867687_2_2025-01-10.jpg" className="w-full aspect-square object-cover" alt="Riman atelier beadwork detail" loading="lazy" />
+            <img src="/assets/rimanfashion_3679604103535485555_6730733643_1_2025-07-18.jpg" className="w-full aspect-square object-cover" alt="Riman atelier beadwork detail" loading="lazy" />
             <div className="bg-ivory flex flex-col justify-center p-8 text-center border border-stone-50">
                <h4 className="font-heading text-3xl text-terracotta-dark mb-2">{t('about.stat_beads_label')}</h4>
                 <p className="text-micro text-stone-600 uppercase tracking-widest">{t('about.stat_beads')}</p>

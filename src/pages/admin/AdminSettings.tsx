@@ -158,7 +158,7 @@ export default function AdminSettings() {
       },
       advanced: {
         metaDescription:
-          "Riman Fashion — Sharjah's premier bridal and evening couture.",
+          "Riman Fashion — International bridal brand in Sharjah — bridal and evening couture.",
         ogImageUrl: "",
         keywords: "bridal gowns, evening dresses, couture, Sharjah, UAE",
         gaId: "",

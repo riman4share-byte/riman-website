@@ -206,23 +206,23 @@ export default function Footer() {
           </button>
         </div>
 
-        {/* Trust blocks */}
+        {/* Trust blocks — verified proof only, no invented claims */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 py-8 border-y border-white/5 mb-8">
+          <a href="https://www.instagram.com/rimanfashion" target="_blank" rel="noopener noreferrer" className="text-center group">
+            <p className="font-label text-micro tracking-[0.25em] uppercase text-terracotta-light group-hover:text-ivory transition-colors">{t('trust.instagram')}</p>
+            <p className="text-xs text-stone-500 mt-1">{t('trust.verified')}</p>
+          </a>
           <div className="text-center">
             <p className="font-label text-micro tracking-[0.25em] uppercase text-terracotta-light">Since 2011</p>
             <p className="text-xs text-stone-500 mt-1">Sharjah atelier</p>
           </div>
-          <div className="text-center">
-            <p className="font-label text-micro tracking-[0.25em] uppercase text-terracotta-light">Bespoke Tailoring</p>
-            <p className="text-xs text-stone-500 mt-1">Made to measure</p>
-          </div>
-          <div className="text-center">
-            <p className="font-label text-micro tracking-[0.25em] uppercase text-terracotta-light">Free Fittings</p>
-            <p className="text-xs text-stone-500 mt-1">& alterations</p>
-          </div>
+          <a href="https://maps.app.goo.gl/xorEtBHs4P82Quh29" target="_blank" rel="noopener noreferrer" className="text-center group">
+            <p className="font-label text-micro tracking-[0.25em] uppercase text-terracotta-light group-hover:text-ivory transition-colors">Al Zahra St, Sharjah</p>
+            <p className="text-xs text-stone-500 mt-1 underline underline-offset-4">Get directions</p>
+          </a>
           <div className="text-center">
             <p className="font-label text-micro tracking-[0.25em] uppercase text-terracotta-light">Salon Hours</p>
-            <p className="text-xs text-stone-500 mt-1">{settings.contact.hours || '11am – 8:30pm'}</p>
+            <p className="text-xs text-stone-500 mt-1">{settings.contact.hours || 'Sat–Thu, 10am – 10pm'}</p>
           </div>
         </div>
 

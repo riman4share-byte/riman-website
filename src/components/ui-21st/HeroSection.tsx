@@ -6,7 +6,7 @@ import MaskReveal from '../motion/MaskReveal';
 import LiquidButton from '../motion/LiquidButton';
 
 const HERO_VIDEO = '/assets/rimanfashion_3panel_split.mp4';
-const HERO_POSTER = '/assets/rimanfashion_3542687554351211237_227867687_1_2025-01-10.jpg';
+const HERO_POSTER = '/assets/rimanfashion_3475218855592081083_227867687_2_2024-10-09.jpg';
 
 function prefersReducedData() {
   if (typeof navigator === 'undefined') return true;

@@ -26,10 +26,12 @@ export default function GlobalFeatures() {
 
   useEffect(() => {
     if (!newsletterEnabled) return;
+    // 30s, and never stacked on the cookie banner: the old 8s timer hit
+    // first-time visitors with two popups at once.
     const newsletterTimer = setTimeout(() => {
       const dismissed = localStorage.getItem('riman_newsletter_dismissed');
-      if (!dismissed) setShowNewsletter(true);
-    }, 8000);
+      if (!dismissed && hasCookieDecision()) setShowNewsletter(true);
+    }, 30000);
     return () => clearTimeout(newsletterTimer);
   }, [newsletterEnabled]);
 
@@ -61,7 +63,7 @@ export default function GlobalFeatures() {
           href="https://wa.me/971508084592"
           target="_blank"
           rel="noopener noreferrer"
-          className="fixed end-4 md:end-8 bottom-20 md:bottom-6 z-[100] w-12 h-12 md:w-13 md:h-13 bg-onyx text-ivory border border-terracotta/30 flex items-center justify-center hover:border-terracotta hover:scale-[1.04] transition"
+          className="hidden md:flex fixed end-8 bottom-6 z-[100] w-13 h-13 bg-onyx text-ivory border border-terracotta/30 flex items-center justify-center hover:border-terracotta hover:scale-[1.04] transition"
           aria-label={t('common.whatsapp_label')}
         >
           <MessageCircle className="w-6 h-6 md:w-7 md:h-7" />

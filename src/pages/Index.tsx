@@ -18,8 +18,8 @@ import SilkImage from '../components/motion/SilkImage';
 import LiquidButton from '../components/motion/LiquidButton';
 
 const DISCIPLINES = [
-  { titleKey: 'cat.bridal', descKey: 'disciplines.bridal', media: '/assets/rimanfashion_3542687554351211237_227867687_1_2025-01-10.jpg', alt: 'Bridal', to: '/collection/bridal', isVideo: false },
-  { titleKey: 'cat.evening', descKey: 'disciplines.evening', media: '/assets/rimanfashion_3638158883472325906_1739454936_2_2025-05-22.jpg', alt: 'Evening', to: '/collection/evening', isVideo: false },
+  { titleKey: 'cat.bridal', descKey: 'disciplines.bridal', media: '/assets/rimanfashion_3638158883472325906_1739454936_2_2025-05-22.jpg', alt: 'Bridal', to: '/collection/bridal', isVideo: false },
+  { titleKey: 'cat.evening', descKey: 'disciplines.evening', media: '/assets/rimanfashion_3679604103535485555_6730733643_1_2025-07-18.jpg', alt: 'Evening', to: '/collection/evening', isVideo: false },
   { titleKey: 'cat.rentals', descKey: 'disciplines.rentals', media: '/assets/rimanfashion_3306305106777368667_227867687_2024-02-19.mp4', alt: 'Rentals', to: '/collection/rental', isVideo: true },
 ];
 
@@ -33,6 +33,28 @@ export default function Index() {
   return (
     <div className="film-grain">
       <HeroSection21st />
+
+      {/* Verified proof strip — demanding-customer answers in one glance */}
+      <section aria-label="Riman Fashion proof" className="bg-onyx text-ivory">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-px md:grid-cols-4">
+          <a href="https://www.instagram.com/rimanfashion" target="_blank" rel="noopener noreferrer" className="px-4 py-5 text-center hover:bg-white/5 transition-colors">
+            <span className="block font-heading text-xl text-terracotta-light">373K</span>
+            <span className="text-micro uppercase tracking-[0.25em] text-ivory/60">{t('trust.instagram')}</span>
+          </a>
+          <div className="px-4 py-5 text-center">
+            <span className="block font-heading text-xl text-terracotta-light">1,255</span>
+            <span className="text-micro uppercase tracking-[0.25em] text-ivory/60">Instagram posts</span>
+          </div>
+          <div className="px-4 py-5 text-center">
+            <span className="block font-heading text-xl text-terracotta-light">Since 2011</span>
+            <span className="text-micro uppercase tracking-[0.25em] text-ivory/60">Sharjah atelier</span>
+          </div>
+          <a href="https://maps.app.goo.gl/xorEtBHs4P82Quh29" target="_blank" rel="noopener noreferrer" className="px-4 py-5 text-center hover:bg-white/5 transition-colors">
+            <span className="block font-heading text-xl text-terracotta-light">Al Zahra St</span>
+            <span className="text-micro uppercase tracking-[0.25em] text-ivory/60 underline underline-offset-4">Get directions</span>
+          </a>
+        </div>
+      </section>
 
       <GoldThread className="bg-bone" />
       <section id="atelier" className="bg-bone py-28 md:py-40 px-6 md:px-12 lg:px-20">

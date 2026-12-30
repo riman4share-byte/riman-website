@@ -30,7 +30,7 @@ export interface RouteMeta {
 export const ROUTE_META: Record<string, RouteMeta> = {
   '/': {
     title: 'Riman Fashion | Sharjah Bridal & Evening Couture',
-    description: 'Sharjah\'s premier bridal and evening couture house. Bespoke gowns, premium rentals and fine jewelry — hand-finished at our Al Zahra St atelier.',
+    description: 'International bridal brand in Sharjah — bespoke bridal and evening couture. Bespoke gowns, premium rentals and fine jewelry — hand-finished at our Al Zahra St atelier.',
     ogType: 'website',
   },
   '/collection/all': {
@@ -60,7 +60,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   },
   '/about': {
     title: 'Our Story | Riman Fashion',
-    description: 'Discover the heritage of Riman Fashion — Sharjah\'s premier bridal and evening couture house. Where tradition meets contemporary luxury.',
+    description: 'Discover the heritage of Riman Fashion — International bridal brand in Sharjah — bespoke bridal and evening couture. Where tradition meets contemporary luxury.',
   },
   '/contact': {
     title: 'Contact | Riman Fashion',
@@ -169,7 +169,7 @@ export function organizationSchema() {
     name: 'Riman Fashion',
     url: BASE_URL,
     logo: `${BASE_URL}/riman-logo.png`,
-    description: 'Sharjah\'s premier bridal and evening couture house. Bespoke gowns, premium rentals, and fine jewelry.',
+    description: 'International bridal brand in Sharjah — bespoke bridal and evening couture. Bespoke gowns, premium rentals, and fine jewelry.',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Al Zahra St',
@@ -198,7 +198,7 @@ export function localBusinessSchema() {
     name: 'Riman Fashion - Sharjah Boutique',
     url: BASE_URL,
     image: `${BASE_URL}/riman-logo.png`,
-    description: 'Premier bridal and evening couture atelier in Sharjah, UAE.',
+    description: 'International bridal brand — couture atelier in Sharjah, UAE.',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Sharjah',
@@ -294,7 +294,7 @@ export function websiteSchema() {
     '@id': `${BASE_URL}/#website`,
     url: BASE_URL,
     name: 'Riman Fashion',
-    description: 'Sharjah\'s premier bridal and evening couture house.',
+    description: 'International bridal brand in Sharjah — bespoke bridal and evening couture.',
     inLanguage: ['en', 'ar'],
     publisher: { '@id': `${BASE_URL}/#organization` },
   };
