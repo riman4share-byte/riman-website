@@ -86,7 +86,7 @@ export default function AdminCalendar() {
                          <span className="font-bold text-stone-800 truncate">{res.customer}</span>
                          <span className={cn(
                            "px-1",
-                           res.service === 'Rental' ? 'text-blue-600' : 'text-terracotta-dark'
+                           res.service === 'Rental' ? 'text-brass-ink' : 'text-terracotta-dark'
                          )}>●</span>
                       </div>
                     ))}

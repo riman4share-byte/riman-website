@@ -12,7 +12,7 @@ const STATUS_COLORS: Record<string, string> = {
   pending: 'text-amber-600 border-amber-200 bg-amber-50',
   confirmed: 'text-brass-ink border-brass/20 bg-brass/5',
   processing: 'text-sky-600 border-sky-200 bg-sky-50',
-  shipped: 'text-indigo-600 border-indigo-200 bg-indigo-50',
+  shipped: 'text-terracotta-dark border-terracotta/30 bg-terracotta/10',
   delivered: 'text-teal-600 border-teal-200 bg-teal-50',
   completed: 'text-stone-600 border-stone-200 bg-stone-50',
   cancelled: 'text-terracotta-dark border-terracotta/20 bg-terracotta/5',

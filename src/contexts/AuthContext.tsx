@@ -136,13 +136,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  // --- Local Auth Fallback (client-only, no admin) ---
+  // --- Local Auth Fallback (dev only, client-only, never admin) ---
+  // In production builds local auth is disabled entirely: if Supabase is not
+  // configured, nobody is signed in and admin UI can never appear from
+  // browser storage. A stored session's role is never trusted.
   const initLocalAuth = async () => {
+    if (!import.meta.env.DEV) {
+      localStorage.removeItem(LOCAL_SESSION_KEY);
+      setIsLoading(false);
+      return;
+    }
     try {
       const saved = localStorage.getItem(LOCAL_SESSION_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (parsed && parsed.email) setUser(parsed);
+        if (parsed && parsed.email) {
+          setUser({ id: parsed.id || parsed.email, name: parsed.name || parsed.email.split('@')[0], email: parsed.email, role: 'client' });
+        }
       }
     } catch {
       localStorage.removeItem(LOCAL_SESSION_KEY);
@@ -156,6 +166,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     email = email.trim().toLowerCase();
 
     if (!isSupabaseConfigured) {
+      if (!import.meta.env.DEV) { setError('Sign-in is temporarily unavailable.'); throw new Error('Auth service unavailable'); }
       return localSignIn(email, password);
     }
 
@@ -175,6 +186,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     email = email.trim().toLowerCase();
 
     if (!isSupabaseConfigured) {
+      if (!import.meta.env.DEV) { setError('Sign-up is temporarily unavailable.'); throw new Error('Auth service unavailable'); }
       return localSignUp(email, name, password);
     }
 

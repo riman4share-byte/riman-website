@@ -22,7 +22,9 @@ export default function AdminMfaGate({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!isSupabaseConfigured) {
-      setStage('ok');
+      // Enforced MFA + no backend = fail closed. Soft mode stays open.
+      if (ENFORCE) { setError('Admin verification is unavailable. Check Supabase configuration.'); setStage('error'); }
+      else setStage('ok');
       return;
     }
     (async () => {
@@ -41,8 +43,9 @@ export default function AdminMfaGate({ children }: { children: ReactNode }) {
           setStage('needed');
         }
       } catch {
-        // If MFA APIs are unavailable, fail open (never lock the owner out).
-        setStage('ok');
+        // Enforced mode fails closed; soft mode never locks the owner out.
+        if (ENFORCE) { setError('Admin verification is unavailable. Try again shortly.'); setStage('error'); }
+        else setStage('ok');
       }
     })();
   }, []);
