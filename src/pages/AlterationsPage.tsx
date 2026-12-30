@@ -3,6 +3,7 @@ import { Scissors, Ruler, CheckCircle, Calendar, ArrowRight } from 'lucide-react
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 import AppointmentPage from './AppointmentPage';
+import BeforeAfter from '../components/motion/BeforeAfter';
 
 export default function AlterationsPage() {
   const { t } = useLanguage();
@@ -87,12 +88,7 @@ export default function AlterationsPage() {
       {/* Image & CTA Section */}
       <section className="section-padding container mx-auto">
         <div className="bg-ivory grid grid-cols-1 lg:grid-cols-2 overflow-hidden border border-stone-100">
-<img 
-             src="/images/alterations-detail.jpg" 
-             alt="Tailoring details" 
-             className="w-full h-full object-cover min-h-[400px]"
-             loading="lazy"
-           />
+<BeforeAfter before="/images/alterations-detail.jpg" after="/images/alterations-detail.jpg" />
           <div className="p-12 md:p-20 flex flex-col justify-center">
             <h3 className="font-heading text-3xl md:text-4xl text-stone-800 mb-8 leading-tight">
               {t('alt.cta_heading')}
