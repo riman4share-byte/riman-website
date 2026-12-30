@@ -13,6 +13,9 @@ import TestimonialWall21st from '../components/ui-21st/TestimonialWall21st';
 import BookingCTA21st from '../components/ui-21st/BookingCTA21st';
 import GoldThread from '../components/motion/GoldThread';
 import FrameSequence from '../components/motion/FrameSequence';
+import SplitReveal from '../components/motion/SplitReveal';
+import SilkImage from '../components/motion/SilkImage';
+import LiquidButton from '../components/motion/LiquidButton';
 
 const DISCIPLINES = [
   { titleKey: 'cat.bridal', descKey: 'disciplines.bridal', media: '/assets/rimanfashion_3542687554351211237_227867687_1_2025-01-10.jpg', alt: 'Bridal', to: '/collection/bridal', isVideo: false },
@@ -40,11 +43,9 @@ export default function Index() {
             </div>
           </div>
           <div className="md:col-span-8 flex flex-col gap-10">
-            <ScrollReveal>
-              <h3 className="font-heading text-3xl md:text-5xl font-light text-stone-800 leading-tight">
-                {t('atelier.heading')}
-              </h3>
-            </ScrollReveal>
+            <SplitReveal as="h3" className="font-heading text-3xl md:text-5xl font-light text-stone-800 leading-tight">
+              {t('atelier.heading')}
+            </SplitReveal>
             <RevealWords
               text={t('atelier.body')}
               className="font-body text-stone-600 leading-loose max-w-2xl"
@@ -55,15 +56,14 @@ export default function Index() {
 
       {/* Dark couture interstitial — full-bleed atelier imagery, slow Ken Burns */}
       <section className="couture-interstitial relative isolate overflow-hidden bg-onyx">
-        <div className="ken-burns absolute inset-0">
-          <img
-            src={content.quoteImage}
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            className="h-full w-full object-cover object-[center_30%] opacity-45"
-          />
-        </div>
+        {/* OGL silk ripple over the atelier photograph (desktop pointer
+            only, lazy, static image fallback — see SilkImage) */}
+        <SilkImage
+          src={content.quoteImage}
+          className="absolute inset-0"
+          imgClassName="h-full w-full object-cover object-[center_30%] opacity-45"
+          canvasClassName="opacity-45"
+        />
         <div className="absolute inset-0 bg-gradient-to-b from-onyx/70 via-onyx/10 to-onyx/80" aria-hidden="true" />
         <div className="relative z-10 mx-auto flex min-h-[70vh] max-w-4xl flex-col items-center justify-center gap-10 px-6 py-24 text-center">
           <span className="h-px w-16 bg-terracotta/50" aria-hidden="true" />
@@ -125,7 +125,7 @@ export default function Index() {
               <div key={d.titleKey}>
                 <ScrollReveal>
                 <Link to={d.to} className="group block">
-                  <div className="overflow-hidden">
+                  <div className="relative overflow-hidden">
                     {d.isVideo ? (
                       <video
                         src={d.media}
@@ -146,6 +146,7 @@ export default function Index() {
                         className="aspect-[3/4] w-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.04]"
                       />
                     )}
+                    <span className="card-shine" aria-hidden="true" />
                   </div>
                   <h3 className="font-heading text-2xl font-light text-stone-800 mt-5">{t(d.titleKey)}</h3>
                   <p className="font-editorial italic text-stone-600 mt-2">{t(d.descKey)}</p>
@@ -181,9 +182,9 @@ export default function Index() {
             </p>
             <p className="font-body text-micro text-bone/60 mt-1">{t('home.leadtime')}</p>
           </div>
-          <Link to="/appointment" className="btn-couture-ghost !text-bone whitespace-nowrap min-h-[44px]">
+          <LiquidButton to="/appointment" variant="ghost" className="whitespace-nowrap min-h-[48px]">
             {t('cta.viewing')}
-          </Link>
+          </LiquidButton>
         </div>
       </section>
 

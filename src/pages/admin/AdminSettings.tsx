@@ -115,13 +115,13 @@ export default function AdminSettings() {
       },
       contact: {
         email: "info@riman.ae",
-        phone: "+971 55 373 0792",
+        phone: "+971 50 808 4592",
         address: "Al Zahra St, Sharjah, UAE",
         hours: "Sat-Thu, 10am - 10pm",
       },
       social: {
         instagram: "@rimanfashion",
-        whatsapp: "+971553730792",
+        whatsapp: "+971508084592",
         facebook: "rimanfashion",
         twitter: "rimanfashion",
         youtube: "rimanfashion",
@@ -371,7 +371,7 @@ export default function AdminSettings() {
                   { key: "youtube", icon: "▶", placeholder: "rimanfashion" },
                   { key: "tiktok", icon: "🎵", placeholder: "@rimanfashion" },
                   { key: "pinterest", icon: "📌", placeholder: "rimanfashion" },
-                  { key: "whatsapp", icon: "💬", placeholder: "+971553730792" },
+                  { key: "whatsapp", icon: "💬", placeholder: "+971508084592" },
                 ] as const
               ).map((s) => (
                 <div key={s.key}>

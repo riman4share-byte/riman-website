@@ -26,7 +26,7 @@ export default function AboutPage() {
             className="w-full h-full object-cover brightness-[0.75]"
             poster="/assets/rimanfashion_3542687554351211237_227867687_1_2025-01-10.jpg"
           />
-          <div className="absolute inset-0 bg-stone-900/40" />
+          <div className="absolute inset-0 bg-stone-900/55" />
         </div>
         
         <div className="container mx-auto px-6 relative z-10 text-center">
@@ -34,7 +34,7 @@ export default function AboutPage() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
-            className="text-micro text-white/70 uppercase tracking-[0.5em] mb-6 block"
+            className="text-micro text-white/90 uppercase tracking-[0.5em] [text-shadow:0_1px_10px_rgba(22,21,19,0.8)] mb-6 block"
           >
             {t('about.hero_subtitle')}
           </motion.span>

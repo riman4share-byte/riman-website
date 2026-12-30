@@ -178,12 +178,12 @@ export function organizationSchema() {
     },
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+971-55-373-0792',
+      telephone: '+971-50-808-4592',
       contactType: 'customer service',
       availableLanguage: ['English', 'Arabic'],
     },
     sameAs: [
-      'https://instagram.com/rimanfashion',
+      'https://www.instagram.com/rimanfashion',
       'https://facebook.com/rimanfashion',
     ],
   };
@@ -204,7 +204,7 @@ export function localBusinessSchema() {
       addressLocality: 'Sharjah',
       addressCountry: 'AE',
     },
-    telephone: '+971-55-373-0792',
+    telephone: '+971-50-808-4592',
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
@@ -306,6 +306,13 @@ export function websiteSchema() {
 
 /** Resolve page meta from a pathname, falling back to the root defaults. */
 export function resolveRouteMeta(pathname: string): RouteMeta {
+  // Normalise trailing slashes and spelling aliases so /collection/bridal/
+  // does not produce a "Bridal/ Collection" title and /collection/rentals
+  // gets the rentals metadata.
+  pathname = pathname.replace(/\/+$/, '') || '/';
+  if (pathname === '/collection/rentals') pathname = '/collection/rental';
+  if (pathname === '/collection/jewellery') pathname = '/collection/jewelry';
+
   // Static route match first
   if (ROUTE_META[pathname]) return ROUTE_META[pathname];
 

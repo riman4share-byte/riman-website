@@ -77,7 +77,7 @@ export default function Footer() {
       return;
     }
     setEmailError(null);
-    const number = (settings.social.whatsapp || '971553730792').replace(/[^\d]/g, '');
+    const number = (settings.social.whatsapp || '971508084592').replace(/[^\d]/g, '');
     const message = encodeURIComponent(
       `Please add ${value} to the Riman Fashion mailing list.`,
     );
@@ -138,7 +138,7 @@ export default function Footer() {
               {t('footer.about')}
             </p>
             <div className="flex items-center gap-4 justify-center md:justify-start">
-              <SocialLink href="https://instagram.com/rimanfashion" icon={<Instagram />} label="Instagram" />
+              <SocialLink href="https://www.instagram.com/rimanfashion" icon={<Instagram />} label="Instagram" />
               <SocialLink href="https://facebook.com/rimanfashion" icon={<Facebook />} label="Facebook" />
               <SocialLink href={`mailto:${settings.contact.email || 'info@riman.ae'}`} icon={<Mail />} label="Email" />
             </div>
@@ -181,7 +181,7 @@ export default function Footer() {
                 <div className="flex gap-3">
                   <Phone className="w-4 h-4 text-terracotta-dark shrink-0" />
                   <p className="font-body text-xs md:text-sm text-stone-400 uppercase tracking-[0.05em]">
-                    {settings.contact.phone || '+971 55 373 0792'}
+                    {settings.contact.phone || '+971 50 808 4592'}
                   </p>
                 </div>
               </div>

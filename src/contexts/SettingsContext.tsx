@@ -20,8 +20,8 @@ interface SettingsContextType {
 
 const defaultSettings: SiteSettings = {
   branding: { siteName: 'Riman Fashion', tagline: 'Bridal · Engagement · Evening Couture — Sharjah, UAE', logoText: 'Riman' },
-  contact: { email: 'info@riman.ae', phone: '+971 55 373 0792', address: 'Al Zahra St, Sharjah, UAE', hours: 'Sat-Thu, 10am - 10pm' },
-  social: { instagram: '@rimanfashion', whatsapp: '+971553730792', facebook: 'rimanfashion', twitter: 'rimanfashion', youtube: 'rimanfashion', tiktok: '@rimanfashion', pinterest: 'rimanfashion' },
+  contact: { email: 'info@riman.ae', phone: '+971 50 808 4592', address: 'Al Zahra St, Sharjah, UAE', hours: 'Sat-Thu, 10am - 10pm' },
+  social: { instagram: '@rimanfashion', whatsapp: '+971508084592', facebook: 'rimanfashion', twitter: 'rimanfashion', youtube: 'rimanfashion', tiktok: '@rimanfashion', pinterest: 'rimanfashion' },
   homepage: { heroTitle: 'Reverie & Essence', heroSubtitle: "Sharjah's Most Majestic Couture", heroCta: 'Request A Private Viewing', heroBgImage: '/images/hero-default.jpg', aboutTitle: 'The Riman Legacy', aboutDescription: 'Founded in the vibrant cultural landscape of Sharjah.', brandQuote: 'In the heart of Sharjah, we weave dreams into silk.', featuredTitle: 'Featured Designs' },
   features: { newsletter: true, whatsappBtn: true, preloader: true, instagramFeed: true, cookieBanner: true, scrollReveal: true, threeDViewer: true },
   policies: { rentalPeriodDays: 7, depositAmount: 5000, insuranceText: '7-day hire, return on day eight. Includes eco-friendly dry cleaning and couture insurance. The refundable security deposit is 2× the rental price and is returned in full within 5 working days of return.', lateReturnFee: 'AED 500 per day after the hire period ends.', shippingInfo: 'Worldwide delivery — arranged and confirmed by the atelier owner via WhatsApp.', returnPolicy: 'Reservation only. Owner confirms every order. All sales confirmed via WhatsApp.' },

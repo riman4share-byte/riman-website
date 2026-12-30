@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Heart, ShoppingBag, Box, CheckCircle2, ArrowRight, Calendar, X } from 'lucide-react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
 import React from 'react';
 import { Product } from '../types';
@@ -25,6 +25,19 @@ export default function ProductCard({ product, lookNumber }: ProductCardProps) {
   const [showMobileActions, setShowMobileActions] = useState(false);
   const [showSizes, setShowSizes] = useState(false);
   const [selectedSize, setSelectedSize] = useState('');
+  const [tilt, setTilt] = useState<{ rx: number; ry: number; px: number; py: number } | null>(null);
+  const reducedMotion = useReducedMotion();
+
+  // Living card: gentle 3D tilt toward the pointer with the photograph
+  // parallaxing inside its frame, like turning a gown on its hanger.
+  // Pointer-events only — click, keyboard and quick actions are untouched.
+  const handleTilt = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (reducedMotion) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ rx: -py * 5, ry: px * 7, px, py });
+  };
   const scrollRevealEnabled = useFeature('scrollReveal');
   const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
   const { addItem } = useCart();
@@ -93,7 +106,19 @@ export default function ProductCard({ product, lookNumber }: ProductCardProps) {
       style={{ opacity: 1 }}
       className="group relative"
     >
-      <div className="block overflow-hidden relative aspect-[3/4] bg-stone-100 mb-4 cursor-pointer">
+      <div
+        onPointerMove={handleTilt}
+        onPointerDown={handleTilt}
+        onPointerLeave={() => setTilt(null)}
+        onPointerUp={() => setTilt(null)}
+        style={{
+          transform: tilt
+            ? `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`
+            : 'perspective(900px)',
+          transition: tilt ? 'transform 180ms ease-out' : 'transform 700ms cubic-bezier(0.22,1,0.36,1)',
+        }}
+        className={`block overflow-hidden relative aspect-[3/4] bg-stone-100 mb-4 cursor-pointer ${tilt ? 'card-touched' : ''}`}
+      >
         <Link to={`/product/${product.id}`} className="absolute inset-0 z-0">
           {!imageLoaded && <Skeleton className="absolute inset-0 w-full h-full rounded-none" />}
           <img 
@@ -102,11 +127,13 @@ export default function ProductCard({ product, lookNumber }: ProductCardProps) {
             loading="lazy"
             referrerPolicy="no-referrer"
             onLoad={() => setImageLoaded(true)}
+            style={tilt && !reducedMotion ? { transform: `scale(1.09) translate(${-tilt.px * 10}px, ${-tilt.py * 10}px)` } : undefined}
             className={cn(
-              "w-full h-full object-cover transition-transform duration-[1600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]",
+              "w-full h-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]",
               !imageLoaded && "opacity-0"
             )}
           />
+          <span className="card-shine z-[5]" aria-hidden="true" />
         </Link>
         
         {/* Badges — logical inset so RTL mirrors correctly */}

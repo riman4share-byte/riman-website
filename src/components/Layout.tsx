@@ -7,6 +7,8 @@ import ImmersiveUI from './ImmersiveUI';
 import SEOHead from './SEOHead';
 import ToastContainer from './ToastContainer';
 import CurtainTransition from './CurtainTransition';
+import { lazy, Suspense } from 'react';
+const ThreadProgress = lazy(() => import('./motion/ThreadProgress'));
 import { useLanguage } from '../contexts/LanguageContext';
 
 const CHECKOUT_ROUTES = ['/checkout', '/payment/success', '/payment/cancel'];
@@ -19,6 +21,7 @@ export default function Layout() {
   return (
     <div id="layout-root" className="min-h-screen flex flex-col font-body pb-[calc(4rem+env(safe-area-inset-bottom,0px))] md:pb-0">
       <SEOHead />
+      <Suspense fallback={null}><ThreadProgress /></Suspense>
       <ImmersiveUI />
       <CurtainTransition />
       <a

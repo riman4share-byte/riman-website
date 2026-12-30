@@ -110,7 +110,7 @@ export default function FaqPage() {
             </p>
             <div className="flex flex-wrap justify-center gap-6">
               <Link to="/contact" className="btn-luxury px-12">{t('faq.submit_inquiry')}</Link>
-              <a href="https://wa.me/971553730792" className="btn-luxury-outline px-12">{t('faq.whatsapp_expert')}</a>
+              <a href="https://wa.me/971508084592" className="btn-luxury-outline px-12">{t('faq.whatsapp_expert')}</a>
            </div>
         </div>
       </section>
