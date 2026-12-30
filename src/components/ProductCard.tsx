@@ -103,6 +103,10 @@ export default function ProductCard({ product, lookNumber }: ProductCardProps) {
           <span className="card-shine z-[5]" aria-hidden="true" />
         </Link>
 
+        <span aria-hidden="true" className="absolute bottom-2.5 end-3 z-10 pointer-events-none font-label text-[9px] tracking-[0.34em] uppercase text-ivory/85 drop-shadow-[0_1px_6px_rgba(22,21,19,0.8)]">
+          Riman Fashion
+        </span>
+
         {label && (
           <span className="absolute top-3 start-3 z-10 pointer-events-none bg-ivory/90 text-onyx text-micro leading-none tracking-[0.28em] uppercase px-2.5 py-1.5">
             {label}
