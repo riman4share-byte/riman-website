@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useData } from '../contexts/DataContext';
-import { useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { ProductGridSkeleton } from '../components/Skeleton';
 import type { Product } from '../types';
@@ -84,7 +83,6 @@ const collectionDefs: CollectionDef[] = [
 export default function CollectionsPage() {
   const { products, isLoading } = useData();
   const { language, t } = useLanguage();
-  const [activePanel, setActivePanel] = useState(0);
 
   return (
     <div id="collections-page" className="pt-24 min-h-screen bg-ivory">
@@ -104,31 +102,6 @@ export default function CollectionsPage() {
         </div>
       </header>
 
-
-      {/* Image accordion: hover/tap stretches one collection, others squeeze */}
-      <div className="container mx-auto px-4 md:px-8 pt-10">
-        <div className="flex gap-2 h-[320px] md:h-[440px]" role="list" aria-label={t('nav.collections')}>
-          {collectionDefs.map((def, idx) => {
-            const matching = products.filter(def.match);
-            const cover = matching[0]?.images?.[0] || DISTINCT_FALLBACKS[def.slug] || FALLBACK_IMAGE;
-            const active = activePanel === idx;
-            return (
-              <Link key={def.slug} to={`/collection/${def.slug}`} role="listitem"
-                onMouseEnter={() => setActivePanel(idx)} onFocus={() => setActivePanel(idx)}
-                onClick={e => { if (!active && window.matchMedia('(hover: none)').matches) { e.preventDefault(); setActivePanel(idx); } }}
-                aria-label={t(def.nameKey)}
-                className="relative overflow-hidden bg-stone-100 transition-[flex-grow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] min-w-[44px]"
-                style={{ flexGrow: active ? 5 : 1, flexBasis: 0 }}>
-                <img src={cover} alt="" loading="lazy" className="photo-enhance absolute inset-0 w-full h-full object-cover object-[center_20%]" />
-                <span className="absolute inset-0 bg-gradient-to-t from-onyx/70 via-transparent to-transparent" />
-                <span className={`absolute bottom-4 start-4 font-heading uppercase tracking-widest text-ivory whitespace-nowrap transition-opacity duration-500 ${active ? 'opacity-100 text-xl md:text-2xl' : 'opacity-0'}`}>{t(def.nameKey)}</span>
-                <span className={`absolute bottom-4 start-1/2 -translate-x-1/2 font-label text-micro tracking-[0.3em] uppercase text-ivory/90 [writing-mode:vertical-rl] rotate-180 whitespace-nowrap transition-opacity duration-500 ${active ? 'opacity-0' : 'opacity-100'}`}>{t(def.nameKey)}</span>
-              </Link>
-            );
-          })}
-        </div>
-      </div>
-
       <div className="section-padding !pt-12 !pb-24">
         <div className="container mx-auto">
           {isLoading ? (
@@ -137,7 +110,8 @@ export default function CollectionsPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
               {collectionDefs.map((def, idx) => {
                 const matching = products.filter(def.match);
-                const cover = matching[0]?.images?.[0] || DISTINCT_FALLBACKS[def.slug] || FALLBACK_IMAGE;
+                const rawCover = matching.find(m => m.images?.[0] && !m.images[0].endsWith('.mp4'))?.images?.[0];
+            const cover = rawCover || DISTINCT_FALLBACKS[def.slug] || FALLBACK_IMAGE;
                 return (
                   <motion.div
                     key={def.slug}

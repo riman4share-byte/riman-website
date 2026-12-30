@@ -272,7 +272,7 @@ export default function ProductDetail() {
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       ref={containerRef}
-                      onMouseEnter={() => setIsZoomed(true)}
+                      onClick={() => setIsZoomed(z => !z)}
                       onMouseLeave={() => setIsZoomed(false)}
                       onMouseMove={handleMouseMove}
                       className="absolute inset-0 group cursor-zoom-in overflow-hidden"
@@ -282,13 +282,10 @@ export default function ProductDetail() {
                         alt={productName}
                         fetchPriority="high"
                         animate={{
-                          scale: isZoomed ? 1.8 : 1.06,
-                          x: isZoomed ? (zoomPos.x - 50) * -0.8 : (zoomPos.x - 50) * -0.18,
-                          y: isZoomed ? (zoomPos.y - 50) * -0.8 : (zoomPos.y - 50) * -0.14,
-                          rotateY: isZoomed ? 0 : (zoomPos.x - 50) * 0.06,
-                          rotateX: isZoomed ? 0 : (50 - zoomPos.y) * 0.045,
+                          scale: isZoomed ? 1.8 : 1,
+                          x: isZoomed ? (zoomPos.x - 50) * -0.8 : 0,
+                          y: isZoomed ? (zoomPos.y - 50) * -0.8 : 0,
                         }}
-                        style={{ transformPerspective: 900 }}
                         transition={{ type: "spring", stiffness: 100, damping: 25, mass: 0.5 }}
                         className="photo-enhance w-full h-full object-cover pointer-events-none"
                       />
