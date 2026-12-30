@@ -287,7 +287,7 @@ export default function ProductDetail() {
                           y: isZoomed ? (zoomPos.y - 50) * -0.8 : 0,
                         }}
                         transition={{ type: "spring", stiffness: 100, damping: 25, mass: 0.5 }}
-                        className="w-full h-full object-cover pointer-events-none"
+                        className="photo-enhance w-full h-full object-cover pointer-events-none"
                       />
                       <div className={cn("absolute top-5 left-5 p-2 bg-ivory/80 text-stone-800 rounded-full transition-opacity duration-300 pointer-events-none z-10", isZoomed ? "opacity-100" : "opacity-0")}>
                         <Search className="w-4 h-4" />
