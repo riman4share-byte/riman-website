@@ -245,7 +245,7 @@ function OrderRow({ order }: { key?: React.Key; order: Order }) {
   const statusColors: Record<string, string> = {
     completed: 'bg-brass/5 text-brass-ink',
     confirmed: 'bg-brass/5 text-brass-ink',
-    processing: 'bg-blue-50 text-blue-600',
+    processing: 'bg-brass/10 text-terracotta-dark',
     shipped: 'bg-terracotta/10 text-terracotta-dark',
     pending: 'bg-stone-100 text-stone-600',
     cancelled: 'bg-terracotta/5 text-terracotta-dark',

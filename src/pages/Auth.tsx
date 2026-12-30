@@ -63,7 +63,7 @@ export default function Auth() {
     } catch (err: any) {
       let message = err.message || 'An error occurred. Please try again.';
       if (message.includes('Failed to fetch') || message.includes('CONNECTION_ERROR')) {
-        message = 'Connection Error: Unable to reach the security server. Using local authentication.';
+        message = 'Connection error: unable to reach the sign-in server. Please try again in a few minutes.';
       }
       setLocalError(message);
     }
