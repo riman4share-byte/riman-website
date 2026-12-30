@@ -209,6 +209,7 @@ export default function AvailabilityCalendar({ productId, bookedDates: initialBo
               const booked = bookedSet.has(isoKey(date));
               const selectable = inMonth && !past && !booked;
               const isSelected = !!selectedDate && isSameDay(date, selectedDate);
+              const inHire = !!selectedDate && !isSelected && date > selectedDate && date <= addDays(selectedDate, 6);
               const statusLabel = statusLabelFor(date);
               return (
                 <div
@@ -232,6 +233,7 @@ export default function AvailabilityCalendar({ productId, bookedDates: initialBo
                       !inMonth && 'text-stone-200',
                       (past || booked) && inMonth && 'bg-stone-50 text-stone-500 cursor-not-allowed',
                       selectable && 'hover:bg-terracotta/10 cursor-pointer text-stone-700',
+                      inHire && 'bg-terracotta/20 text-terracotta-dark',
                       isSelected && 'bg-terracotta text-white hover:bg-terracotta'
                     )}
                   >
@@ -249,7 +251,7 @@ export default function AvailabilityCalendar({ productId, bookedDates: initialBo
 
       {selectedDate ? (
         <p data-testid="rental-summary" className="mt-4 text-center text-micro text-stone-700 uppercase tracking-widest">
-          {t('calendar.selectedPrefix')} {describe(selectedDate)} · {t('product.rental_7day')}
+          {t('calendar.selectedPrefix')} {describe(selectedDate)} · {t('product.rental_7day')} · {isRtl ? 'الإرجاع' : 'Return'} {describe(addDays(selectedDate, 6))}
         </p>
       ) : (
         <div className="mt-6 flex flex-wrap gap-4 justify-center">
