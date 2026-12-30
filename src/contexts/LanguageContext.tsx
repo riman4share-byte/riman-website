@@ -60,7 +60,9 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.title': 'Reverie & Essence',
     'hero.headline': 'Bridal Gowns Made to Measure in Sharjah — Since 2011',
     'hero.subtitle': 'Designed to be remembered',
+    'hero.display_headline': 'The Art of Timeless Elegance',
     'hero.discover': 'Discover',
+    'hero.discover_collection': 'Discover the Collection',
 
     // Salon chapters
     'chapter.atelier': "L'Atelier",
@@ -1021,7 +1023,9 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.title': 'حلمٌ وجوهر',
     'hero.headline': 'فساتين عروس تُفصَّل على المقاس في الشارقة — منذ 2011',
     'hero.subtitle': 'صُممت لتبقى في الذاكرة',
+    'hero.display_headline': 'فنّ الأناقة الخالدة',
     'hero.discover': 'اكتشف',
+    'hero.discover_collection': 'اكتشف المجموعة',
 
     // Salon chapters
     'chapter.atelier': 'الأتيليه',

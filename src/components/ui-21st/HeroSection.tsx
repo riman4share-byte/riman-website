@@ -1,15 +1,34 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useLanguage } from '../../contexts/LanguageContext';
 import CalligraphicAccent from '../salon/CalligraphicAccent';
 import KineticHeading from '../motion/KineticHeading';
 import MaskReveal from '../motion/MaskReveal';
 import LiquidButton from '../motion/LiquidButton';
 
-const HERO_VIDEO = '/assets/rimanfashion_3panel_split.mp4';
+/*
+ * Hero — Galia Lahav lesson, Riman identity.
+ * One model at a time, dark negative space, tiny eyebrow + quiet underlined
+ * Discover link, headline bottom-start. Background-video pattern follows
+ * Mux/next-video practice implemented natively (no paid Mux account, no
+ * Next-only dependency): poster first, video fades in on canplay, pauses
+ * off-screen / hidden tab, poster-only for reduced-motion, save-data and
+ * slow connections. Three existing vertical atelier clips crossfade
+ * (bride close-up -> dark glamour -> satin back); desktop frames the film
+ * on the end side so the headline breathes in negative space, mobile is
+ * full-bleed. The old 17MB 3-panel video is no longer referenced.
+ */
+const HERO_CLIPS = [
+  { src: '/assets/rimanfashion_3693365499263666902_227867687_2025-08-06.mp4', start: 1 },
+  { src: '/assets/rimanfashion_3671634217794335581_227867687_2025-07-07.mp4', start: 1 },
+  { src: '/assets/rimanfashion_3661463055366070525_227867687_2025-06-23.mp4', start: 1 },
+];
+const CLIP_SECONDS = 5;
 const HERO_POSTER = '/assets/rimanfashion_3475218855592081083_227867687_2_2024-10-09.jpg';
 
-function prefersReducedData() {
-  if (typeof navigator === 'undefined') return true;
+function posterOnly() {
+  if (typeof window === 'undefined') return true;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
   const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
   if (!conn) return false;
   if (conn.saveData) return true;
@@ -18,125 +37,122 @@ function prefersReducedData() {
 
 export default function HeroSection21st() {
   const { t, language } = useLanguage();
-  const [videoError, setVideoError] = useState(false);
-  const [showVideo, setShowVideo] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [clip, setClip] = useState(0);
+  const [visible, setVisible] = useState(false); // video faded in
+  const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
-    if (videoError || prefersReducedData()) return;
+    if (posterOnly()) return;
+    const idle = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    if (idle.requestIdleCallback) idle.requestIdleCallback(() => setEnabled(true), { timeout: 2500 });
+    else timer = setTimeout(() => setEnabled(true), 1200);
+    return () => { if (timer) clearTimeout(timer); };
+  }, []);
 
-    let cancelled = false;
-    let idleId: number | undefined;
-    let timeoutId: ReturnType<typeof setTimeout> | undefined;
-
-    const start = () => {
-      if (!cancelled) setShowVideo(true);
+  // Pause off-screen / hidden tab (Mux background-video pattern).
+  useEffect(() => {
+    if (!enabled) return;
+    const section = sectionRef.current;
+    const video = videoRef.current;
+    if (!section || !video) return;
+    let inView = true;
+    const sync = () => {
+      if (inView && !document.hidden) video.play().catch(() => {});
+      else video.pause();
     };
+    const io = new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }, { threshold: 0.15 });
+    io.observe(section);
+    document.addEventListener('visibilitychange', sync);
+    return () => { io.disconnect(); document.removeEventListener('visibilitychange', sync); };
+  }, [enabled, clip]);
 
-    const w = window as Window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-
-    if (w.requestIdleCallback) {
-      idleId = w.requestIdleCallback(start, { timeout: 4000 });
-    } else {
-      timeoutId = setTimeout(start, 2500);
-    }
-
-    return () => {
-      cancelled = true;
-      if (idleId !== undefined) w.cancelIdleCallback?.(idleId);
-      if (timeoutId !== undefined) clearTimeout(timeoutId);
-    };
-  }, [videoError]);
+  const advance = () => {
+    setVisible(false);
+    window.setTimeout(() => setClip((c) => (c + 1) % HERO_CLIPS.length), 450);
+  };
 
   return (
-    <section id="hero" className="relative min-h-[92svh] flex items-center justify-center bg-onyx overflow-hidden">
-      {/* Near-full-bleed gown: light scrim only, the dress is the hero */}
-      <img
-        className="absolute inset-0 w-full h-full object-cover object-[center_28%] ken-burns-slow"
-        src={HERO_POSTER}
-        alt={language === 'ar' ? 'فستان سهرة لامع من ريمان للأزياء في الشارقة' : 'Lamé evening gown from the Riman atelier in Sharjah'}
-        loading="eager"
-        fetchPriority="high"
-        decoding="async"
-      />
-      {showVideo && !videoError && (
-        <video
-          className="absolute inset-0 w-full h-full object-cover animate-fade-in"
-          src={HERO_VIDEO}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="none"
-          disablePictureInPicture
-          aria-hidden="true"
-          tabIndex={-1}
-          onError={(e) => {
-            const code = (e.currentTarget as HTMLVideoElement).error?.code;
-            if (code === MediaError.MEDIA_ERR_ABORTED) return;
-            setVideoError(true);
-          }}
-          ref={(el) => {
-            if (!el) return;
-            el.playbackRate = 0.8;
-            if (el.paused) el.play().catch(() => {});
-          }}
+    <section ref={sectionRef} id="hero" className="relative min-h-[92svh] flex items-end bg-onyx overflow-hidden">
+      {/* Film: full-bleed on mobile, end-side panel with negative space on desktop.
+          Logical start/end so Arabic RTL mirrors the composition. */}
+      <div className="absolute inset-0 md:start-auto md:w-[54%]">
+        <img
+          className="absolute inset-0 w-full h-full object-cover object-[center_22%] ken-burns-slow"
+          src={HERO_POSTER}
+          alt={language === 'ar' ? 'عروس من ريمان للأزياء في الشارقة' : 'Riman bride in Sharjah'}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
         />
-      )}
-      {/* Minimal overlay — bottom gradient for legibility only */}
-      <div className="absolute inset-0 bg-gradient-to-t from-onyx/85 via-onyx/35 to-onyx/30" aria-hidden="true" />
+        {enabled && (
+          <video
+            key={HERO_CLIPS[clip].src}
+            ref={videoRef}
+            className={`absolute inset-0 w-full h-full object-cover object-[center_22%] transition-opacity duration-700 ${visible ? 'opacity-100' : 'opacity-0'}`}
+            src={HERO_CLIPS[clip].src}
+            autoPlay
+            muted
+            playsInline
+            preload="metadata"
+            disablePictureInPicture
+            aria-hidden="true"
+            tabIndex={-1}
+            onLoadedMetadata={(e) => { e.currentTarget.currentTime = HERO_CLIPS[clip].start; }}
+            onCanPlay={(e) => { e.currentTarget.playbackRate = 0.85; e.currentTarget.play().catch(() => {}); setVisible(true); }}
+            onTimeUpdate={(e) => {
+              if (e.currentTarget.currentTime >= HERO_CLIPS[clip].start + CLIP_SECONDS) advance();
+            }}
+            onEnded={advance}
+            onError={() => setEnabled(false)}
+          />
+        )}
+        {/* Blend film into negative space (desktop) */}
+        <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-onyx via-onyx/25 to-transparent rtl:bg-gradient-to-l" aria-hidden="true" />
+      </div>
+
+      {/* Scrim guarantees contrast even if video/poster fail (Zuhair Murad lesson) */}
+      <div className="absolute inset-0 bg-gradient-to-t from-onyx/90 via-onyx/30 to-onyx/35 md:via-transparent" aria-hidden="true" />
+      <div className="absolute inset-y-0 start-0 w-full md:w-[62%] bg-gradient-to-r from-onyx/85 via-onyx/40 to-transparent rtl:bg-gradient-to-l pointer-events-none" aria-hidden="true" />
       <CalligraphicAccent
         word="أناقة"
-        className="top-[18%] end-[6%] text-[clamp(5rem,12vw,11rem)] opacity-20 pointer-events-none"
+        className="top-[16%] start-[5%] text-[clamp(4rem,10vw,9rem)] opacity-15 pointer-events-none"
       />
 
-      {/*
-        Centred editorial composition.
-
-        Was bottom-left aligned. The copy is now optically centred both ways so
-        the headline sits on the gown's centre line rather than fighting the
-        left gutter.
-
-        Vertical management is explicit, because two things collide with a
-        centred block: the fixed header above, and the "discover" scroll cue
-        below.
-          - pt-* reserves the header (h-20 / md:h-24). The old bottom-anchored
-            layout had no top clearance, so on a short viewport with a tall
-            headline the eyebrow and first line rode up underneath the bar —
-            measured overlapping at 1440x900 and 1280x720.
-          - pb-* reserves the scroll cue at bottom-8, so the CTA can never sit
-            on top of it.
-        min-h is only a floor, so the section grows rather than clipping.
-      */}
-      <div className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-12 pt-28 md:pt-36 pb-24 md:pb-28 text-center">
-        <div className="max-w-3xl mx-auto">
-          <p className="font-label text-[11px] md:text-xs tracking-[0.4em] uppercase text-bone/85 mb-6 [text-shadow:0_1px_10px_rgba(22,21,19,0.7)]">
+      {/* Headline block: bottom-start, calm couture (Galia Lahav lesson) */}
+      <div className="relative z-10 w-full px-6 md:px-14 lg:px-20 pt-32 pb-28 md:pb-20">
+        <div className="max-w-2xl">
+          <p className="font-label text-[11px] md:text-xs tracking-[0.4em] uppercase text-bone/85 mb-5 [text-shadow:0_1px_10px_rgba(22,21,19,0.7)]">
             <MaskReveal delay={0.05}>{t('hero.subtitle')}</MaskReveal>
           </p>
           <KineticHeading
             as="h1"
-            text={t('hero.headline')}
-            emphasisChars={['&']}
-            delay={0.3}
-            className="font-heading text-bone font-light leading-[1.04] text-[clamp(2.4rem,6vw,5.5rem)] mb-8 [text-shadow:0_2px_28px_rgba(22,21,19,0.55)]"
+            text={t('hero.display_headline')}
+            delay={0.25}
+            className="font-heading text-bone font-light leading-[1.05] text-[clamp(2.6rem,6vw,5.2rem)] mb-6 [text-shadow:0_2px_28px_rgba(22,21,19,0.55)]"
           />
-          <p className="font-label text-[11px] font-bold tracking-[0.3em] uppercase text-bone mb-10 [text-shadow:0_1px_12px_rgba(22,21,19,0.9)]">
-            <MaskReveal delay={0.5}>{language === 'ar' ? 'شراء · إيجار · تفصيل حسب الطلب' : 'Buy · Rent · Bespoke'}</MaskReveal>
+          <p className="font-label text-[11px] font-bold tracking-[0.3em] uppercase text-bone mb-9 [text-shadow:0_1px_12px_rgba(22,21,19,0.9)]">
+            <MaskReveal delay={0.45}>{language === 'ar' ? 'شراء · إيجار · تفصيل حسب الطلب' : 'Buy · Rent · Bespoke'}</MaskReveal>
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-            <LiquidButton to="/appointment" variant="gold" ariaLabel={t('cta.viewing')}>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+            <LiquidButton to="/appointment" variant="gold" ariaLabel={t('cta.viewing')} className="min-h-[52px] max-sm:w-full max-sm:justify-center">
               {t('cta.viewing')}
             </LiquidButton>
-            <span className="hidden sm:block h-px w-16 bg-bone/30" aria-hidden="true" />
-            <span className="hidden sm:block font-label text-[11px] tracking-[0.25em] uppercase text-bone/60">
-              {language === 'ar' ? 'منذ ٢٠١١ · الشارقة' : 'Since 2011 · Sharjah'}
-            </span>
+            <Link
+              to="/collection/bridal"
+              className="font-label text-[11px] tracking-[0.25em] uppercase text-bone/85 underline underline-offset-8 decoration-bone/40 hover:text-bone hover:decoration-bone transition-colors min-h-[44px] inline-flex items-center"
+            >
+              {t('hero.discover_collection')}
+            </Link>
           </div>
+          <p className="hidden md:block mt-8 font-label text-[11px] tracking-[0.25em] uppercase text-bone/50">
+            {language === 'ar' ? 'منذ ٢٠١١ · الشارقة' : 'Since 2011 · Sharjah'}
+          </p>
         </div>
       </div>
-      <span aria-hidden="true" className="hidden md:block absolute bottom-8 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 font-label text-[11px] tracking-[0.35em] uppercase text-bone/60">
+      <span aria-hidden="true" className="hidden md:block absolute bottom-8 end-14 font-label text-[11px] tracking-[0.35em] uppercase text-bone/60">
         {t('hero.discover')}
       </span>
     </section>
