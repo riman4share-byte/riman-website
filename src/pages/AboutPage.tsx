@@ -1,9 +1,11 @@
 import { motion } from 'motion/react';
 import { Sparkles, Heart, Anchor } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { DESIGNER_PHOTO } from '../lib/designerPhoto';
 
 export default function AboutPage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const ar = language === 'ar';
 
   // Emphasis is marked per language rather than by word index: `.split(' ')[2]`
   // silently dropped the italic in Arabic (a two-word title) and would
@@ -94,6 +96,50 @@ export default function AboutPage() {
               className="w-full aspect-[4/5] object-cover photo-enhance photo-frame"
               loading="lazy"
             />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* The Designer */}
+      <section className="pb-24 md:pb-32 bg-ivory">
+        <div className="container mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="mx-auto max-w-3xl text-center"
+          >
+            <div className="mx-auto w-44 md:w-52">
+              <div className="rounded-t-full rounded-b-none border border-brass/60 p-2">
+                <img
+                  src={DESIGNER_PHOTO}
+                  alt={ar ? 'منى بن صلاح، مصممة ريمان فاشون' : 'Mouna Ben Salah, designer of Riman Fashion'}
+                  width={450}
+                  height={450}
+                  loading="lazy"
+                  className="aspect-square w-full rounded-t-full object-cover photo-enhance"
+                />
+              </div>
+            </div>
+            <p className="mt-8 text-micro uppercase tracking-[0.4em] text-terracotta-dark">
+              {ar ? 'المصممة — ريمان فاشون' : 'Designer — Riman Fashion'}
+            </p>
+            <h2 className="mt-3 font-heading text-4xl text-stone-800">Mouna Ben Salah</h2>
+            <div className="mx-auto mt-5 h-px w-16 bg-terracotta/60" aria-hidden="true" />
+            <p className="mx-auto mt-5 max-w-xl font-body text-sm leading-relaxed text-stone-600 md:text-base">
+              {ar
+                ? '«خلق لحظات خالدة وذكريات لا تُنسى» — ريمان فاشون، علامة عرائس عالمية من الشارقة.'
+                : '“Creating timeless moments and unforgettable memories.” — Riman Fashion, an international bridal brand from Sharjah.'}
+            </p>
+            <a
+              href="https://www.instagram.com/rimanfashion"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-6 inline-block min-h-[44px] py-2 text-micro uppercase tracking-[0.3em] text-stone-800 underline decoration-brass underline-offset-8 transition hover:text-terracotta-dark"
+            >
+              @rimanfashion
+            </a>
           </motion.div>
         </div>
       </section>
