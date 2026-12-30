@@ -9,7 +9,7 @@ import { useSettings } from '../contexts/SettingsContext';
  * need one-tap contact, not app navigation (the header menu covers that).
  * Hidden where it would fight the task: checkout, admin, appointment, auth.
  */
-const HIDDEN_PREFIXES = ['/checkout', '/payment', '/admin', '/appointment', '/auth'];
+const HIDDEN_PREFIXES = ['/checkout', '/payment', '/admin', '/appointment', '/auth', '/product'];
 
 export default function MobileBottomNav() {
   const location = useLocation();

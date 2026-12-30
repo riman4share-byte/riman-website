@@ -108,7 +108,7 @@ export default function ProductCard({ product, lookNumber }: ProductCardProps) {
         </span>
 
         {label && (
-          <span className="absolute top-3 start-3 z-10 pointer-events-none bg-ivory/90 text-onyx text-micro leading-none tracking-[0.28em] uppercase px-2.5 py-1.5">
+          <span className="absolute bottom-10 start-3 z-10 pointer-events-none bg-ivory/90 text-onyx text-micro leading-none tracking-[0.28em] uppercase px-2.5 py-1.5">
             {label}
           </span>
         )}
