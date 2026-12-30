@@ -90,8 +90,8 @@ export default function AboutPage() {
           >
             <img
               src="/assets/rimanfashion_3638158883472325906_1739454936_2_2025-05-22.jpg"
-              alt="Couture Details"
-              className="w-full aspect-[4/5] object-cover"
+              alt="Riman Fashion couture gown detail from the atelier"
+              className="w-full aspect-[4/5] object-cover photo-enhance photo-frame"
               loading="lazy"
             />
           </motion.div>
@@ -135,12 +135,12 @@ export default function AboutPage() {
       <section className="py-32 bg-ivory">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
-            <img src="/assets/rimanfashion_3679604103535485555_6730733643_1_2025-07-18.jpg" className="w-full aspect-square object-cover" alt="Riman atelier beadwork detail" loading="lazy" />
+            <img src="/assets/rimanfashion_3679604103535485555_6730733643_1_2025-07-18.jpg" className="w-full aspect-square object-cover photo-enhance photo-frame" alt="Riman atelier beadwork detail" loading="lazy" />
             <div className="bg-ivory flex flex-col justify-center p-8 text-center border border-stone-50">
                <h4 className="font-heading text-3xl text-terracotta-dark mb-2">{t('about.stat_beads_label')}</h4>
                 <p className="text-micro text-stone-600 uppercase tracking-widest">{t('about.stat_beads')}</p>
             </div>
-            <img src="/assets/rimanfashion_3638158883472325906_1739454936_2_2025-05-22.jpg" className="w-full aspect-square object-cover" alt="Riman couture runway collection" loading="lazy" />
+            <img src="/assets/rimanfashion_3638158883472325906_1739454936_2_2025-05-22.jpg" className="w-full aspect-square object-cover photo-enhance photo-frame" alt="Riman couture runway collection" loading="lazy" />
             <div className="bg-stone-900 text-ivory flex flex-col justify-center p-8 text-center">
                <h4 className="font-heading text-3xl text-terracotta-dark mb-2">{t('about.stat_runways_label')}</h4>
                 <p className="text-micro text-ivory/40 uppercase tracking-widest">{t('about.stat_runways')}</p>

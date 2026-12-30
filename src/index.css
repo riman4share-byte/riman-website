@@ -821,3 +821,8 @@ html {
 /* Anti-slop step 9: one fine couture stroke for every icon, site-wide.
    Lucide defaults to 2 (chunky SaaS); 1.5 matches the gold hairlines. */
 .lucide { stroke-width: 1.5; }
+
+/* Real @rimanfashion photography, enhanced in CSS (binaries untouched):
+   gentle contrast/saturation lift + gold hairline frame. */
+.photo-enhance { filter: contrast(1.06) saturate(1.08) brightness(1.02); }
+.photo-frame { outline: 1px solid color-mix(in srgb, var(--color-brass) 45%, transparent); outline-offset: -10px; }
