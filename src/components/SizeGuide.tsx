@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useScrollLock } from '../hooks/useScrollLock';
@@ -29,7 +30,9 @@ export default function SizeGuide({ isOpen, onClose }: SizeGuideProps) {
     { label: 'XL', bust: '94-100', waist: '76-82', hips: '102-108' },
   ];
 
-  return (
+  // Portaled to <body>: fixed overlays inside the animated PageWrapper
+  // (transform) get trapped in its containing block, like the old drawer.
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center px-4">
@@ -111,5 +114,5 @@ export default function SizeGuide({ isOpen, onClose }: SizeGuideProps) {
         </div>
       )}
     </AnimatePresence>
-  );
+    , document.body);
 }

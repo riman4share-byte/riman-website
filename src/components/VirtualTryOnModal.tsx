@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { Loader2, Sparkles, X, ShoppingBag, CheckCircle2 } from 'lucide-react';
 import { useScrollLock } from '../hooks/useScrollLock';
@@ -292,7 +293,9 @@ export function VirtualTryOnModal({ product, isOpen, onClose }: Props) {
     }
   }, [effectiveGarmentIndex, photoDataUrl, product.category, product.id, product.name, t, user]);
 
-  return (
+  // Portaled to <body>: fixed overlays inside the animated PageWrapper
+  // (transform) get trapped in its containing block, like the old drawer.
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center px-4">
@@ -505,5 +508,5 @@ export function VirtualTryOnModal({ product, isOpen, onClose }: Props) {
         </div>
       )}
     </AnimatePresence>
-  );
+    , document.body);
 }

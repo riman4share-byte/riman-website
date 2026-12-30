@@ -1,4 +1,5 @@
 import { useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { GalleryItem } from '../hooks/useGallery';
@@ -61,7 +62,9 @@ export default function GalleryLightbox({ items, currentIndex, isOpen, onClose, 
 
   if (!currentItem) return null;
 
-  return (
+  // Portaled to <body>: fixed overlays inside the animated PageWrapper
+  // (transform) get trapped in its containing block, like the old drawer.
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <motion.div
@@ -147,5 +150,5 @@ export default function GalleryLightbox({ items, currentIndex, isOpen, onClose, 
         </motion.div>
       )}
     </AnimatePresence>
-  );
+    , document.body);
 }
