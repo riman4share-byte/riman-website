@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
-import { Heart, User, ShoppingBag, Menu, X, Globe, Search, Sparkles, ChevronRight, Calendar, Scissors, HelpCircle, Phone, BookOpen } from 'lucide-react';
+import { Heart, User, ShoppingBag, Menu, X, Globe, Search, Sparkles, ChevronRight, Calendar, Scissors, HelpCircle, Phone, BookOpen, MessageCircle, Instagram, MapPin } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '../lib/utils';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useCart } from '../contexts/CartContext';
 import { useWishlist } from '../contexts/WishlistContext';
+import { useSettings } from '../contexts/SettingsContext';
 import { useScrollLock } from '../hooks/useScrollLock';
 import Logo from './Logo';
 import LiquidButton from './motion/LiquidButton';
@@ -119,6 +121,8 @@ export default function Header() {
   const { language, setLanguage, t, isRtl } = useLanguage();
   const { totalItems } = useCart();
   const { wishlist } = useWishlist();
+  const { settings } = useSettings();
+  const waDigits = settings.social.whatsapp.replace(/[^\d]/g, '') || '971508084592';
   const wishlistCount = wishlist.length;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -207,6 +211,7 @@ export default function Header() {
   ];
 
   return (
+    <>
     <header
       id="header"
       dir={isRtl ? 'rtl' : 'ltr'}
@@ -377,7 +382,17 @@ export default function Header() {
         </div>
       </div>
 
-      {/* ─────────────────── Mobile drawer ─────────────────── */}
+    </header>
+
+    {/*
+      Mobile drawer — PORTALED to <body>. It used to live inside <header>,
+      whose backdrop-blur creates a containing block for fixed descendants:
+      the "full-height" panel was trapped inside the ~80px header box, so
+      its content spilled over the page (clipped language toggle, page text
+      bleeding through) and the bottom nav (z-100 sibling) painted over it.
+      Portal + z above header/bottom-nav/floating WhatsApp fixes all three.
+    */}
+    {createPortal(
       <AnimatePresence>
         {isMenuOpen && (
           <>
@@ -386,7 +401,7 @@ export default function Header() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsMenuOpen(false)}
-              className="fixed inset-0 bg-stone-900/60 z-50 backdrop-blur-md"
+              className="fixed inset-0 bg-stone-900/60 z-[210] backdrop-blur-sm" aria-hidden="true"
             />
             <motion.div
               ref={drawerRef}
@@ -398,16 +413,19 @@ export default function Header() {
               aria-modal="true"
               aria-label={t('header.menu_open')}
               className={cn(
-                'fixed top-0 h-full w-[85%] max-w-sm bg-stone-50 z-[60] flex flex-col border-e border-stone-200/50',
+                'fixed top-0 bottom-0 h-dvh w-[min(88vw,380px)] bg-ivory z-[220] flex flex-col shadow-2xl border-e border-stone-200',
                 isRtl ? 'right-0' : 'left-0',
               )}
             >
-              <div className="flex justify-between items-center p-4 border-b border-stone-200/50 bg-ivory">
-                <Logo variant="gold" className="w-10" showText={false} />
+              <div className="flex justify-between items-center gap-3 px-5 pb-4 border-b border-stone-200/70 bg-ivory shrink-0" style={{ paddingTop: 'max(1rem, env(safe-area-inset-top))' }}>
+                <span className="flex items-center gap-3 min-w-0">
+                  <Logo variant="gold" className="w-10 shrink-0" showText={false} />
+                  <span className="font-heading text-sm uppercase tracking-[0.35em] text-stone-800">Riman</span>
+                </span>
                 <button
                   ref={closeButtonRef}
                   onClick={() => setIsMenuOpen(false)}
-                  className="w-9 h-9 flex items-center justify-center bg-stone-100 text-stone-800 hover:bg-terracotta hover:text-white transition duration-300"
+                  className="w-11 h-11 shrink-0 flex items-center justify-center bg-stone-100 text-stone-800 hover:bg-terracotta hover:text-white transition duration-300"
                   aria-label={t('header.menu_close')}
                 >
                   <X className="w-5 h-5" />
@@ -428,7 +446,7 @@ export default function Header() {
                         onClick={() => setLanguage(lang)}
                         aria-pressed={language === lang}
                         className={cn(
-                          'flex-1 min-h-[44px] font-label text-[11px] tracking-[0.2em] uppercase transition-colors',
+                          'flex-1 min-h-[48px] font-label text-xs tracking-[0.2em] uppercase transition-colors',
                           language === lang
                             ? 'bg-stone-800 text-white'
                             : 'text-stone-600 hover:bg-stone-100',
@@ -456,7 +474,13 @@ export default function Header() {
                           <Link
                             to={link.path}
                             onClick={() => setIsMenuOpen(false)}
-                            className="group flex items-center justify-between font-heading text-xs tracking-wide text-stone-800 py-2.5 px-3 border border-stone-100 hover:border-terracotta hover:bg-terracotta/5 transition"
+                            aria-current={location.pathname === link.path ? 'page' : undefined}
+                            className={cn(
+                              'group flex items-center justify-between min-h-[48px] font-heading text-sm tracking-wide px-4 py-3 border transition',
+                              location.pathname === link.path
+                                ? 'border-terracotta bg-terracotta/10 text-terracotta-dark'
+                                : 'border-stone-200/80 text-stone-800 hover:border-terracotta hover:bg-terracotta/5',
+                            )}
                           >
                             <span className="flex items-center gap-2">
                               {link.icon && <link.icon className="w-3.5 h-3.5 text-terracotta-dark" />}
@@ -490,15 +514,31 @@ export default function Header() {
                 </div>
               </div>
 
-              <div className="p-4 mt-auto bg-ivory border-t border-stone-100">
-                <span className="text-[11px] tracking-widest uppercase text-stone-600 block text-center">
+              <div className="px-5 pt-4 bg-ivory border-t border-stone-200/70 shrink-0" style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}>
+                <div className="grid grid-cols-2 gap-2">
+                  <a href={`https://wa.me/${waDigits}`} target="_blank" rel="noopener noreferrer" className="flex min-h-[48px] items-center justify-center gap-2 bg-onyx text-bone font-label text-[11px] uppercase tracking-[0.18em]">
+                    <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp
+                  </a>
+                  <a href={`tel:+${waDigits}`} className="flex min-h-[48px] items-center justify-center gap-2 border border-stone-800 text-stone-800 font-label text-[11px] uppercase tracking-[0.18em]">
+                    <Phone className="w-4 h-4" aria-hidden="true" /> {t('nav.call')}
+                  </a>
+                </div>
+                <a href="https://www.instagram.com/rimanfashion" target="_blank" rel="noopener noreferrer" className="flex min-h-[44px] items-center gap-2 text-stone-700 text-sm">
+                  <Instagram className="w-4 h-4 text-terracotta-dark" aria-hidden="true" /> @rimanfashion
+                </a>
+                <p className="flex min-h-[44px] items-center gap-2 text-stone-600 text-sm">
+                  <MapPin className="w-4 h-4 text-terracotta-dark shrink-0" aria-hidden="true" /> {t('footer.location')}
+                </p>
+                <span className="text-[11px] tracking-widest uppercase text-stone-500 block text-center pb-1">
                   {t('header.tagline')}
                 </span>
               </div>
             </motion.div>
           </>
         )}
-      </AnimatePresence>
-    </header>
+      </AnimatePresence>,
+      document.body,
+    )}
+    </>
   );
 }
