@@ -190,7 +190,7 @@ function Popover({ anchorKey, onClose, children, labelledBy }: PopoverProps) {
           left: pos?.left ?? -9999,
           zIndex: 60,
         }}
-        className="min-w-[13rem] max-w-[18rem] overflow-hidden border border-stone-200 bg-white dark:border-white/10 dark:bg-zinc-900"
+        className="min-w-[13rem] max-w-[18rem] overflow-hidden border border-stone-200 bg-ivory"
       >
         {children}
       </motion.div>
@@ -287,7 +287,7 @@ function SearchList({
   return (
     <div>
       {searchable && (
-        <div className="border-b border-zinc-950/8 p-1.5 dark:border-white/8">
+        <div className="border-b border-stone-950/8 p-1.5">
           <input
             ref={inputRef}
             role="combobox"
@@ -304,7 +304,7 @@ function SearchList({
             }}
             onKeyDown={onKeyDown}
             placeholder={placeholder}
-            className="w-full bg-transparent px-1.5 py-1 text-[13px] text-zinc-900 outline-none placeholder:text-zinc-400 dark:text-zinc-100 dark:placeholder:text-zinc-500"
+            className="w-full bg-transparent px-1.5 py-1 text-[13px] text-stone-800 outline-none placeholder:text-stone-400"
             autoComplete="off"
             spellCheck={false}
           />
@@ -323,20 +323,20 @@ function SearchList({
         tabIndex={-1}
       >
         {loading && (
-          <li className="flex items-center gap-2 px-2 py-3 text-[13px] text-zinc-500 dark:text-zinc-400">
+          <li className="flex items-center gap-2 px-2 py-3 text-[13px] text-stone-500">
             <Spinner /> Loading options…
           </li>
         )}
 
         {error && !loading && (
           <li className="px-2 py-2.5 text-[13px]">
-            <p className="text-zinc-600 dark:text-zinc-300">
+            <p className="text-stone-600">
               Couldn't load options.
             </p>
             <button
               type="button"
               onClick={onRetry}
-              className="mt-1 rounded-md px-1.5 py-0.5 text-[13px] font-medium text-zinc-900 underline decoration-zinc-300 underline-offset-2 hover:decoration-zinc-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 dark:text-zinc-100 dark:decoration-zinc-600"
+              className="mt-1 rounded-none px-1.5 py-0.5 text-[13px] font-medium text-stone-800 underline decoration-stone-300 underline-offset-2 hover:decoration-terracotta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta/50"
             >
               Try again
             </button>
@@ -344,7 +344,7 @@ function SearchList({
         )}
 
         {!loading && !error && filtered.length === 0 && (
-          <li className="px-2 py-3 text-[13px] text-zinc-500 dark:text-zinc-400">
+          <li className="px-2 py-3 text-[13px] text-stone-500">
             No matches
           </li>
         )}
@@ -363,11 +363,11 @@ function SearchList({
                 onMouseEnter={() => setActive(i)}
                 onClick={() => onPick(item.value)}
                 className={[
-                  "flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-[13px]",
+                  "flex cursor-pointer items-center gap-2 rounded-none px-2 py-1.5 text-[13px]",
                   isActive
-                    ? "bg-zinc-100 dark:bg-white/10"
+                    ? "bg-stone-100"
                     : "bg-transparent",
-                  "text-zinc-800 dark:text-zinc-100",
+                  "text-stone-800",
                 ].join(" ")}
               >
                 {multi && (
@@ -376,8 +376,8 @@ function SearchList({
                     className={[
                       "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[4px] border transition-colors",
                       item.selected
-                        ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900"
-                        : "border-zinc-300 dark:border-zinc-600",
+                        ? "border-stone-900 bg-onyx text-ivory"
+                        : "border-stone-300",
                     ].join(" ")}
                   >
                     {item.selected && <CheckIcon />}
@@ -390,7 +390,7 @@ function SearchList({
                 )}
                 <span className="truncate">{item.label}</span>
                 {!multi && item.selected && (
-                  <span className="ml-auto text-zinc-500 dark:text-zinc-400">
+                  <span className="ml-auto text-stone-500">
                     <CheckIcon />
                   </span>
                 )}
@@ -444,14 +444,14 @@ const Segment = (props: SegmentProps) => {
         data-flash={flash ? "" : undefined}
         className={[
           "relative flex items-center gap-1 whitespace-nowrap px-2 py-[4px] text-[13px] leading-[1.35] transition-colors",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500/70",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-terracotta/60",
           "active:scale-[0.98]",
           muted
-            ? "text-zinc-500 dark:text-zinc-400"
-            : "text-zinc-800 dark:text-zinc-100",
+            ? "text-stone-500"
+            : "text-stone-800",
           active
-            ? "bg-zinc-200/70 dark:bg-white/[0.12]"
-            : "hover:bg-zinc-200/60 dark:hover:bg-white/[0.08]",
+            ? "bg-stone-200/70"
+            : "hover:bg-stone-100 ",
           role === "field" ? "rounded-l-md font-medium" : "",
           "data-[flash]:animate-[fb-flash_620ms_ease-out]",
         ].join(" ")}
@@ -783,7 +783,7 @@ export function FilterBar({
               animate={{ opacity: 1, scale: 1 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.9 }}
               transition={springy}
-              className="group flex items-stretch overflow-hidden rounded-md border border-zinc-950/[0.09] bg-zinc-100/80 dark:border-white/[0.08] dark:bg-white/[0.05]"
+              className="group flex items-stretch overflow-hidden rounded-none border border-stone-950/[0.09] bg-stone-100/80"
             >
               <Segment
                 role="field"
@@ -798,7 +798,7 @@ export function FilterBar({
                 }}
               >
                 {field?.icon && (
-                  <span className="text-zinc-500 dark:text-zinc-400" aria-hidden>
+                  <span className="text-stone-500" aria-hidden>
                     {field.icon}
                   </span>
                 )}
@@ -807,7 +807,7 @@ export function FilterBar({
 
               <span
                 aria-hidden
-                className="w-px self-stretch bg-zinc-950/[0.07] dark:bg-white/[0.08]"
+                className="w-px self-stretch bg-stone-950/[0.07]"
               />
 
               <Segment
@@ -828,7 +828,7 @@ export function FilterBar({
 
               <span
                 aria-hidden
-                className="w-px self-stretch bg-zinc-950/[0.07] dark:bg-white/[0.08]"
+                className="w-px self-stretch bg-stone-950/[0.07]"
               />
 
               <Segment
@@ -854,9 +854,9 @@ export function FilterBar({
                     ))}
                   </span>
                 )}
-                <span className="max-w-[12rem] truncate font-medium text-zinc-900 dark:text-zinc-50">
+                <span className="max-w-[12rem] truncate font-medium text-stone-800">
                   {summary.empty ? (
-                    <span className="font-normal text-zinc-400 dark:text-zinc-500">
+                    <span className="font-normal text-stone-400">
                       {summary.text}
                     </span>
                   ) : (
@@ -872,7 +872,7 @@ export function FilterBar({
                 onFocus={removeItem.onFocus}
                 onClick={() => removeFilter(filter.id, removeItem.idx)}
                 aria-label={`Remove ${field?.label ?? filter.field} filter`}
-                className="flex items-center px-1.5 text-zinc-400 transition-colors hover:bg-zinc-200/60 hover:text-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500/70 active:scale-[0.98] dark:text-zinc-500 dark:hover:bg-white/[0.08] dark:hover:text-zinc-200"
+                className="flex items-center px-1.5 text-stone-400 transition-colors hover:bg-stone-100 hover:text-stone-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-terracotta/60 active:scale-[0.98]"
               >
                 <CloseIcon />
               </button>
@@ -898,10 +898,10 @@ export function FilterBar({
               setOpen({ kind: "add" });
             }}
             className={[
-              "flex items-center gap-1 rounded-md border border-dashed px-2 py-[6px] text-[13px] font-medium leading-none transition-colors",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 active:scale-[0.98]",
-              "border-zinc-300 text-zinc-600 hover:border-zinc-400 hover:bg-zinc-100 hover:text-zinc-900",
-              "dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-zinc-600 dark:hover:bg-white/[0.06] dark:hover:text-zinc-100",
+              "flex items-center gap-1 rounded-none border border-dashed px-2 py-[6px] text-[13px] font-medium leading-none transition-colors",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta/60 active:scale-[0.98]",
+              "border-stone-300 text-stone-600 hover:border-stone-400 hover:bg-stone-100 hover:text-stone-800",
+              "",
             ].join(" ")}
           >
             <PlusIcon />
@@ -914,7 +914,7 @@ export function FilterBar({
         <button
           type="button"
           onClick={clearAll}
-          className="ml-0.5 rounded-md px-2 py-[6px] text-[13px] leading-none text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 dark:text-zinc-400 dark:hover:bg-white/[0.06] dark:hover:text-zinc-100"
+          className="ml-0.5 rounded-none px-2 py-[6px] text-[13px] leading-none text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta/60"
         >
           Clear
         </button>

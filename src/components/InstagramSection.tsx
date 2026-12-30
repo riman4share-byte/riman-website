@@ -51,7 +51,7 @@ export default function InstagramSection() {
             >
                <img 
                 src={post.img} 
-                className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" 
+                className="w-full h-full object-cover photo-enhance transition-transform duration-1000 group-hover:scale-110" 
                 alt={`Riman Fashion gallery ${idx + 1}`} 
                 loading="lazy"
               />

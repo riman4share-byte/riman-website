@@ -282,7 +282,7 @@ export default function Checkout() {
   return (
     <div className="bg-ivory min-h-screen">
       {/* Minimal top bar (replaces header on checkout) */}
-      <div className="sticky top-0 z-40 bg-ivory/95 backdrop-blur-sm border-b border-stone-100">
+      <div className="sticky top-0 z-40 bg-ivory border-b border-stone-100">
         <div className="max-w-6xl mx-auto px-4 md:px-6 h-14 flex items-center justify-between">
           <Link to="/search" className="flex items-center gap-2 text-stone-600 hover:text-stone-800 transition-colors">
             <ArrowLeft className={cn("w-4 h-4", isRtl && "rotate-180")} />

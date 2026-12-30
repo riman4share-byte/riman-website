@@ -24,7 +24,7 @@ export default function MobileBottomNav() {
   return (
     <nav
       aria-label={t('nav.book_appointment')}
-      className="fixed bottom-0 left-0 w-full bg-onyx/95 backdrop-blur border-t border-terracotta/25 z-[100] grid grid-cols-3 md:hidden pb-[env(safe-area-inset-bottom,0px)]"
+      className="fixed bottom-0 left-0 w-full bg-onyx border-t border-terracotta/25 z-[100] grid grid-cols-3 md:hidden pb-[env(safe-area-inset-bottom,0px)]"
     >
       <a href={`https://wa.me/${digits}`} target="_blank" rel="noopener noreferrer" className={item} aria-label={t('common.whatsapp_label')}>
         <MessageCircle className="w-5 h-5" />

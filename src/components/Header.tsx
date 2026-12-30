@@ -93,7 +93,7 @@ const TONE_OVER_DARK: Tone = {
 const TONE_ONYX: Tone = {
   // Glassy, not solid: a 60% onyx tint + blur lets the page show through while
   // keeping bone nav text legible over whichever section is scrolling under it.
-  bar: 'bg-onyx/60 backdrop-blur-md border-b border-white/10',
+  bar: 'bg-onyx/95 border-b border-white/10',
   link: 'text-bone/70 hover:text-bone',
   rule: 'bg-bone/80',
   icon: 'text-bone/80 hover:text-bone',
@@ -103,7 +103,7 @@ const TONE_ONYX: Tone = {
 };
 
 const TONE_IVORY: Tone = {
-  bar: 'bg-ivory/60 backdrop-blur-md border-b border-stone-200/70',
+  bar: 'bg-ivory/97 border-b border-stone-200',
   link: 'text-stone-500 hover:text-stone-900',
   rule: 'bg-stone-900',
   icon: 'text-stone-600 hover:text-stone-900',

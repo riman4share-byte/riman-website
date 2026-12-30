@@ -71,7 +71,9 @@ export default defineConfig(({ command, mode }) => {
           // page. AdminDashboard is already lazy — let recharts stay with it.
           manualChunks: {
             vendor: ['react', 'react-dom', 'react-router-dom'],
-            ui: ['lucide-react', 'motion', 'date-fns'],
+            // No forced 'ui' chunk: lucide/motion/date-fns tree-shake into the
+            // routes that use them instead of taxing every first paint.
+            supabase: ['@supabase/supabase-js'],
             'model-viewer': ['@google/model-viewer'],
           },
         },
