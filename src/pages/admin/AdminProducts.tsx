@@ -27,6 +27,7 @@ export default function AdminProducts() {
   const [blockStart, setBlockStart] = useState('');
   const [blockEnd, setBlockEnd] = useState('');
   const [isImportOpen, setIsImportOpen] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState<Product | null>(null);
   const [importInput, setImportInput] = useState('');
   const [importFiles, setImportFiles] = useState<File[]>([]);
   const [isImporting, setIsImporting] = useState(false);
@@ -178,13 +179,18 @@ export default function AdminProducts() {
     }
   };
 
-  const deleteProduct = async (id: string) => {
-    if (window.confirm('Are you sure you want to remove this piece from the collection?')) {
-      try {
-        await removeProduct(id);
-      } catch (err) {
-        console.error('Failed to delete product:', err);
-      }
+  const deleteProduct = (product: Product) => setPendingDelete(product);
+
+  const confirmDelete = async () => {
+    if (!pendingDelete) return;
+    try {
+      await removeProduct(pendingDelete.id);
+      addToast({ type: 'success', title: 'Removed', message: `${pendingDelete.name} removed from the collection.` });
+    } catch (err) {
+      console.error('Failed to delete product:', err);
+      addToast({ type: 'error', title: 'Delete failed', message: 'Could not remove this piece. Try again.' });
+    } finally {
+      setPendingDelete(null);
     }
   };
 
@@ -351,7 +357,7 @@ export default function AdminProducts() {
                         <Edit2 className="w-3 h-3" />
                       </button>
                       <button
-                        onClick={() => deleteProduct(p.id)}
+                        onClick={() => deleteProduct(p)}
                         className="p-2 border border-stone-200 text-stone-400 hover:text-terracotta-dark hover:border-terracotta/30 transition"
                         aria-label="Delete product"
                       >
@@ -611,6 +617,26 @@ export default function AdminProducts() {
                   </button>
                 </div>
               </form>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Delete confirmation — in-brand modal, no native browser dialog */}
+      <AnimatePresence>
+        {pendingDelete && (
+          <div className="fixed inset-0 z-[9999] flex items-center justify-center p-6">
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setPendingDelete(null)} className="absolute inset-0 bg-onyx/50" />
+            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 16 }} className="bg-ivory w-full max-w-md relative border border-stone-200 p-10 text-center" role="alertdialog" aria-modal="true" aria-label="Confirm delete">
+              <h3 className="font-heading text-xl text-stone-800 uppercase tracking-widest mb-3">Remove this piece?</h3>
+              <div className="w-12 h-px bg-terracotta mx-auto mb-5" />
+              <p className="font-body text-stone-600 text-sm leading-relaxed mb-8">
+                {pendingDelete.name} will be removed from the collection permanently.
+              </p>
+              <div className="flex gap-4 justify-center">
+                <button onClick={() => setPendingDelete(null)} className="px-8 py-3 text-micro tracking-[0.2em] font-bold uppercase border border-stone-300 text-stone-600 hover:border-stone-500 transition min-h-[44px]">Keep</button>
+                <button onClick={confirmDelete} className="px-8 py-3 text-micro tracking-[0.2em] font-bold uppercase bg-terracotta text-white hover:bg-terracotta-dark transition min-h-[44px]">Delete</button>
+              </div>
             </motion.div>
           </div>
         )}
