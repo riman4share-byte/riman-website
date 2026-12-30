@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { useLanguage } from '../../contexts/LanguageContext';
 import CalligraphicAccent from '../salon/CalligraphicAccent';
 import KineticHeading from '../motion/KineticHeading';
 import MaskReveal from '../motion/MaskReveal';
+import LiquidButton from '../motion/LiquidButton';
 
 const HERO_VIDEO = '/assets/rimanfashion_3panel_split.mp4';
-const HERO_POSTER = '/assets/rimanfashion_3542687554351211237_227867687_1_2025-01-10.jpg';
+const HERO_POSTER = '/assets/rimanfashion_3475218855592081083_227867687_2_2024-10-09.jpg';
 
 function prefersReducedData() {
   if (typeof navigator === 'undefined') return true;
@@ -86,7 +86,7 @@ export default function HeroSection21st() {
         />
       )}
       {/* Minimal overlay — bottom gradient for legibility only */}
-      <div className="absolute inset-0 bg-gradient-to-t from-onyx/85 via-onyx/15 to-onyx/20" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-t from-onyx/85 via-onyx/35 to-onyx/30" aria-hidden="true" />
       <CalligraphicAccent
         word="أناقة"
         className="top-[18%] end-[6%] text-[clamp(5rem,12vw,11rem)] opacity-20 pointer-events-none"
@@ -122,17 +122,13 @@ export default function HeroSection21st() {
             delay={0.3}
             className="font-heading text-bone font-light leading-[1.04] text-[clamp(2.4rem,6vw,5.5rem)] mb-8 [text-shadow:0_2px_28px_rgba(22,21,19,0.55)]"
           />
-          <p className="font-label text-[11px] tracking-[0.3em] uppercase text-terracotta-light mb-10 [text-shadow:0_1px_10px_rgba(22,21,19,0.7)]">
+          <p className="font-label text-[11px] font-bold tracking-[0.3em] uppercase text-bone mb-10 [text-shadow:0_1px_12px_rgba(22,21,19,0.9)]">
             <MaskReveal delay={0.5}>{language === 'ar' ? 'شراء · إيجار · تفصيل حسب الطلب' : 'Buy · Rent · Bespoke'}</MaskReveal>
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-            <Link
-              to="/appointment"
-              className="btn-couture-ghost !text-bone min-h-[52px]"
-              aria-label={t('cta.viewing')}
-            >
+            <LiquidButton to="/appointment" variant="gold" ariaLabel={t('cta.viewing')}>
               {t('cta.viewing')}
-            </Link>
+            </LiquidButton>
             <span className="hidden sm:block h-px w-16 bg-bone/30" aria-hidden="true" />
             <span className="hidden sm:block font-label text-[11px] tracking-[0.25em] uppercase text-bone/60">
               {language === 'ar' ? 'منذ ٢٠١١ · الشارقة' : 'Since 2011 · Sharjah'}

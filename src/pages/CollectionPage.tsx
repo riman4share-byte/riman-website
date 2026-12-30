@@ -27,7 +27,10 @@ export default function CollectionPage() {
   //     productType 'both' - so it duplicated /collection/all.
   // Merge them onto one canonical URL each instead of serving thin duplicates.
   if (category === 'evening') return <Navigate to="/collection/couture" replace />;
-  if (category === 'rental') return <Navigate to="/collection/all" replace />;
+  // Plural/British spellings linked from older pages and shared URLs used to
+  // fall through unfiltered under an "All Designs" heading.
+  if (category === 'rentals') return <Navigate to="/collection/rental" replace />;
+  if (category === 'jewellery') return <Navigate to="/collection/jewelry" replace />;
 
   const filterFields: FilterFieldDef[] = [
     {
@@ -134,6 +137,8 @@ export default function CollectionPage() {
     : category === 'evening' ? t('cat.evening_title')
     : category === 'couture' ? t('cat.couture_title')
     : category === 'rental' ? t('cat.rental_title')
+    : category === 'accessories' ? t('cat.accessories_title')
+    : category === 'jewelry' ? t('cat.jewelry_title')
     : t('cat.all');
 
   return (
@@ -143,7 +148,9 @@ export default function CollectionPage() {
           <nav className="flex gap-2 text-xs tracking-widest uppercase text-stone-600 mb-4">
             <Link to="/" className="hover:text-terracotta-dark transition-colors">{t('nav.home')}</Link>
             <span>/</span>
-            <span className="text-stone-800 font-medium">{t('cat.collection')}</span>
+            <Link to="/collections" className="hover:text-terracotta-dark transition-colors">{t('cat.collection')}</Link>
+            <span>/</span>
+            <span className="text-stone-800 font-medium">{categoryTitle}</span>
           </nav>
           <h1 className="font-heading text-4xl md:text-5xl text-stone-800 tracking-wider uppercase mb-4 leading-tight">{categoryTitle}</h1>
           <p className="text-stone-600 font-body text-base tracking-wide max-w-2xl italic leading-relaxed">

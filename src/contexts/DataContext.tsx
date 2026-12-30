@@ -45,7 +45,7 @@ const defaultContent: SiteContent = {
     description: "Founded in the vibrant cultural landscape of Sharjah, Riman Fashion was born from a passion for preserving traditional artistry while embracing contemporary design. Our atelier is the zenith of luxury, where every thread is woven with royal intent.",
   },
   quote: "In the heart of Sharjah, we weave dreams into silk. Every thread is a testament to the heritage we preserve and the majestic future we envision.",
-  quoteImage: "/assets/rimanfashion_3542687554351211237_227867687_1_2025-01-10.jpg",
+  quoteImage: "/assets/rimanfashion_3679604103535485555_6730733643_1_2025-07-18.jpg",
 };
 
 const DataContext = createContext<DataContextType | undefined>(undefined);

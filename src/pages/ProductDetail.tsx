@@ -924,7 +924,7 @@ export default function ProductDetail() {
             <section className="pt-16 border-t border-stone-100">
               <div className="flex flex-col items-center text-center mb-12">
                 <h2 className="heading-editorial text-stone-600 text-sm mb-3">{t('product.complementary_picks')}</h2>
-                <h3 className="font-heading text-3xl text-stone-800 tracking-wide">{t('product.curated_for_you')}</h3>
+                <h3 className="font-heading text-3xl text-stone-800 tracking-wide">{t('product.similar')}</h3>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                 {relatedProducts.map(p => <ProductCard key={p.id} product={p} />)}
@@ -946,7 +946,15 @@ export default function ProductDetail() {
                 {t('tryon.button')}
               </button>
             )}
-            <button onClick={reserveViewing} className="btn-luxury !py-2.5 !px-5 text-micro flex items-center justify-center gap-2 whitespace-nowrap">
+            <a
+              href={`https://wa.me/${settings.social.whatsapp.replace(/[^\d]/g, '')}?text=${encodeURIComponent(`Hello Riman Fashion, I am interested in ${productName} (Ref ${product.id}). Is it available for a private viewing?`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-luxury !py-2.5 !px-5 text-micro flex items-center justify-center gap-2 whitespace-nowrap"
+            >
+              {t('nav.whatsapp')}
+            </a>
+            <button onClick={reserveViewing} className="btn-luxury-outline !py-2.5 !px-5 text-micro flex items-center justify-center gap-2 whitespace-nowrap">
               <Sparkles className="w-3.5 h-3.5" />
               {t('product.reserve_viewing')}
             </button>

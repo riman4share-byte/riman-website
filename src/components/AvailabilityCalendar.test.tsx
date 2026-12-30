@@ -44,8 +44,14 @@ describe('AvailabilityCalendar', () => {
 
   it('marks booked days unavailable and ignores clicks on them', async () => {
     const onDateSelect = renderCalendar();
-    const booked = await waitFor(() => dayButton(5));
-    expect(booked.getAttribute('aria-disabled')).toBe('true');
+    // Wait for booked state, not just cell existence: the cell renders
+    // before fetchBookedDates resolves (and near month-end day+5 is in
+    // the next month's grid, which only appears once data lands).
+    // Near month-end, today+5 falls in next month's grid (not rendered).
+    // Today itself is always rendered and always mocked booked.
+    const offset = TODAY.getDate() <= 23 ? 5 : 0;
+    await waitFor(() => expect(dayButton(offset)?.getAttribute('aria-disabled')).toBe('true'));
+    const booked = dayButton(offset);
     fireEvent.click(booked);
     expect(onDateSelect).not.toHaveBeenCalled();
   });
@@ -89,7 +95,10 @@ describe('AvailabilityCalendar', () => {
     todayCell.focus();
     fireEvent.keyDown(grid, { key: 'PageDown' });
     expect(screen.getByRole('heading', { level: 3 })).toBeDefined();
-    const nextMonthSameDay = format(new Date(TODAY.getFullYear(), TODAY.getMonth() + 1, Math.min(TODAY.getDate(), 28)), 'yyyy-MM-dd');
+    // Component clamps to the target month's last day (Dec 30 -> Jan 30,
+    // Jan 31 -> Feb 28), not a fixed 28.
+    const daysInNextMonth = new Date(TODAY.getFullYear(), TODAY.getMonth() + 2, 0).getDate();
+    const nextMonthSameDay = format(new Date(TODAY.getFullYear(), TODAY.getMonth() + 1, Math.min(TODAY.getDate(), daysInNextMonth)), 'yyyy-MM-dd');
     expect(document.activeElement?.getAttribute('data-date')).toBe(nextMonthSameDay);
   });
 

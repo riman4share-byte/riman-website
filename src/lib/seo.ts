@@ -30,7 +30,7 @@ export interface RouteMeta {
 export const ROUTE_META: Record<string, RouteMeta> = {
   '/': {
     title: 'Riman Fashion | Sharjah Bridal & Evening Couture',
-    description: 'Sharjah\'s premier bridal and evening couture house. Bespoke gowns, premium rentals and fine jewelry — hand-finished at our Al Zahra St atelier.',
+    description: 'International bridal brand in Sharjah — bespoke bridal and evening couture. Bespoke gowns, premium rentals and fine jewelry — hand-finished at our Al Zahra St atelier.',
     ogType: 'website',
   },
   '/collection/all': {
@@ -60,7 +60,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   },
   '/about': {
     title: 'Our Story | Riman Fashion',
-    description: 'Discover the heritage of Riman Fashion — Sharjah\'s premier bridal and evening couture house. Where tradition meets contemporary luxury.',
+    description: 'Discover the heritage of Riman Fashion — International bridal brand in Sharjah — bespoke bridal and evening couture. Where tradition meets contemporary luxury.',
   },
   '/contact': {
     title: 'Contact | Riman Fashion',
@@ -169,7 +169,7 @@ export function organizationSchema() {
     name: 'Riman Fashion',
     url: BASE_URL,
     logo: `${BASE_URL}/riman-logo.png`,
-    description: 'Sharjah\'s premier bridal and evening couture house. Bespoke gowns, premium rentals, and fine jewelry.',
+    description: 'International bridal brand in Sharjah — bespoke bridal and evening couture. Bespoke gowns, premium rentals, and fine jewelry.',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Al Zahra St',
@@ -178,12 +178,12 @@ export function organizationSchema() {
     },
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+971-55-373-0792',
+      telephone: '+971-50-808-4592',
       contactType: 'customer service',
       availableLanguage: ['English', 'Arabic'],
     },
     sameAs: [
-      'https://instagram.com/rimanfashion',
+      'https://www.instagram.com/rimanfashion',
       'https://facebook.com/rimanfashion',
     ],
   };
@@ -198,13 +198,13 @@ export function localBusinessSchema() {
     name: 'Riman Fashion - Sharjah Boutique',
     url: BASE_URL,
     image: `${BASE_URL}/riman-logo.png`,
-    description: 'Premier bridal and evening couture atelier in Sharjah, UAE.',
+    description: 'International bridal brand — couture atelier in Sharjah, UAE.',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Sharjah',
       addressCountry: 'AE',
     },
-    telephone: '+971-55-373-0792',
+    telephone: '+971-50-808-4592',
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
@@ -294,7 +294,7 @@ export function websiteSchema() {
     '@id': `${BASE_URL}/#website`,
     url: BASE_URL,
     name: 'Riman Fashion',
-    description: 'Sharjah\'s premier bridal and evening couture house.',
+    description: 'International bridal brand in Sharjah — bespoke bridal and evening couture.',
     inLanguage: ['en', 'ar'],
     publisher: { '@id': `${BASE_URL}/#organization` },
   };
@@ -306,6 +306,13 @@ export function websiteSchema() {
 
 /** Resolve page meta from a pathname, falling back to the root defaults. */
 export function resolveRouteMeta(pathname: string): RouteMeta {
+  // Normalise trailing slashes and spelling aliases so /collection/bridal/
+  // does not produce a "Bridal/ Collection" title and /collection/rentals
+  // gets the rentals metadata.
+  pathname = pathname.replace(/\/+$/, '') || '/';
+  if (pathname === '/collection/rentals') pathname = '/collection/rental';
+  if (pathname === '/collection/jewellery') pathname = '/collection/jewelry';
+
   // Static route match first
   if (ROUTE_META[pathname]) return ROUTE_META[pathname];
 

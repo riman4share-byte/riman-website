@@ -14,6 +14,13 @@ const translations: Record<Language, Record<string, string>> = {
   en: {
     // Navigation
     'nav.home': 'Home',
+    'nav.whatsapp': 'WhatsApp',
+    'nav.book_appointment': 'Book Appointment',
+    'nav.call': 'Call',
+    'filter.add': 'Add filter',
+    'product.similar': 'Similar Dresses',
+    'trust.instagram': '373K on Instagram',
+    'trust.verified': 'Verified @rimanfashion',
     'nav.bridal': 'Bridal',
     'nav.evening': 'Evening',
     'nav.rentals': 'Rentals',
@@ -52,7 +59,7 @@ const translations: Record<Language, Record<string, string>> = {
     // Hero
     'hero.title': 'Reverie & Essence',
     'hero.headline': 'Bridal Gowns Made to Measure in Sharjah — Since 2011',
-    'hero.subtitle': "Sharjah's Premier Couture Atelier",
+    'hero.subtitle': 'Designed to be remembered',
     'hero.discover': 'Discover',
 
     // Salon chapters
@@ -428,7 +435,7 @@ const translations: Record<Language, Record<string, string>> = {
     'calendar.statusPast': 'past',
     'calendar.selectedPrefix': 'Selected:',
     'calendar.noAvailability': 'No availability in the next 6 months.',
-    'calendar.fallbackNotice': "Availability couldn't be loaded — showing approximate data.",
+    'calendar.fallbackNotice': 'Showing approximate availability — we will confirm your date when you book.',
     'calendar.retry': 'Retry',
 
     // Checkout extras
@@ -664,7 +671,7 @@ const translations: Record<Language, Record<string, string>> = {
     'appointment.atelier_hours': 'Saturday to Thursday, 10AM – 10PM  |  Closed Friday',
     'appointment.whatsapp_help': 'Need help? Chat on WhatsApp',
     'appointment.pick_date_first': 'Choose a date to see the styling capacity for that day.',
-    'appointment.phone_optional_hint': 'Optional — but it is the fastest way for the atelier to reach you.',
+    'appointment.phone_optional_hint': 'Required — it is the fastest way for the atelier to reach you.',
     'appointment.or_whatsapp': 'Prefer to talk? Message us on WhatsApp and we will confirm your slot there.',
     'appointment.peak_day_note': 'Peak wedding-season day — book early',
     'appointment.friday_note': 'Friday opens after prayer — limited styling slots',
@@ -832,7 +839,7 @@ const translations: Record<Language, Record<string, string>> = {
 
     // About — narratives, roles, stats
     'about.narrative_1': "Founded in the heart of Sharjah, Riman Fashion was born from a passion for preserving traditional artistry while embracing contemporary design. Our atelier is the zenith of luxury, where every thread is woven with royal intent.",
-    'about.narrative_2': "Today, we stand as a premier destination for those seeking more than just a gown. Every piece in our collection is a testament to sleepless nights at the sewing table, sourced Italian silks, and the delicate art of French lace application.",
+    'about.narrative_2': "Today, we stand as a destination for those seeking more than just a gown. Every piece in our collection is a testament to sleepless nights at the sewing table, sourced Italian silks, and the delicate art of French lace application.",
     'about.pillars': 'The Atelier Pillars',
     'about.visionaries': 'The Visionaries',
     'about.collective': 'The Riman Collective',
@@ -855,7 +862,7 @@ const translations: Record<Language, Record<string, string>> = {
     'contact.location': 'Location',
     'contact.location_addr': 'Al Zahra St, Sharjah, United Arab Emirates',
     'contact.contact_details': 'Contact Details',
-    'contact.phone_email': 'Phone: +971 55 373 0792 | Email: info@riman.ae',
+    'contact.phone_email': 'Phone: +971 50 808 4592 | Email: info@riman.ae',
     'contact.hours': 'Opening Hours',
     'contact.hours_detail': 'Saturday to Thursday, 10:00 AM - 10:00 PM. Closed Friday.',
     'contact.special_note': 'Special Note',
@@ -899,7 +906,7 @@ const translations: Record<Language, Record<string, string>> = {
     'header.collections': 'Collections',
     'header.atelier': 'Atelier',
     'header.services': 'Services',
-    'header.tagline': 'Sharjah, UAE | Premier Bridal Atelier',
+    'header.tagline': 'Sharjah, UAE | International Bridal Brand',
     'header.menu_open': 'Open navigation menu',
     'header.menu_close': 'Close menu',
     'header.switch_to_ar': 'Switch to Arabic',
@@ -968,6 +975,13 @@ const translations: Record<Language, Record<string, string>> = {
   ar: {
     // Navigation
     'nav.home': 'الرئيسية',
+    'nav.whatsapp': 'واتساب',
+    'nav.book_appointment': 'احجزي موعداً',
+    'nav.call': 'اتصلي',
+    'filter.add': 'أضيفي فلتراً',
+    'product.similar': 'فساتين مشابهة',
+    'trust.instagram': '٣٧٣ ألف على إنستغرام',
+    'trust.verified': '@rimanfashion موثّق',
     'nav.bridal': 'فساتين الزفاف',
     'nav.evening': 'فساتين السهرة',
     'nav.rentals': 'الإيجار',
@@ -1006,7 +1020,7 @@ const translations: Record<Language, Record<string, string>> = {
     // Hero
     'hero.title': 'حلمٌ وجوهر',
     'hero.headline': 'فساتين عروس تُفصَّل على المقاس في الشارقة — منذ 2011',
-    'hero.subtitle': 'دار الأزياء الرائدة في الشارقة',
+    'hero.subtitle': 'صُممت لتبقى في الذاكرة',
     'hero.discover': 'اكتشف',
 
     // Salon chapters
@@ -1382,7 +1396,7 @@ const translations: Record<Language, Record<string, string>> = {
     'calendar.statusPast': 'ماضٍ',
     'calendar.selectedPrefix': 'المحدد:',
     'calendar.noAvailability': 'لا توجد مواعيد متاحة خلال الأشهر الستة القادمة.',
-    'calendar.fallbackNotice': 'تعذّر تحميل التوفر — تُعرض بيانات تقريبية.',
+    'calendar.fallbackNotice': 'نعرض التوفر التقريبي — سنؤكد تاريخك عند الحجز.',
     'calendar.retry': 'إعادة المحاولة',
 
     // Checkout extras
@@ -1618,7 +1632,7 @@ const translations: Record<Language, Record<string, string>> = {
     'appointment.atelier_hours': 'من السبت إلى الخميس، ١٠ صباحاً – ١٠ مساءً  |  مغلق يوم الجمعة',
     'appointment.whatsapp_help': 'تحتاج مساعدة؟ تواصل عبر واتساب',
     'appointment.pick_date_first': 'اختاري التاريخ لعرض القدرة المتاحة في ذلك اليوم.',
-    'appointment.phone_optional_hint': 'اختياري — لكنه أسرع طريقة للتواصل مع المشغل.',
+    'appointment.phone_optional_hint': 'مطلوب — وهو أسرع طريقة للتواصل مع المشغل.',
     'appointment.or_whatsapp': 'تفضّلين التحدث؟ راسلينا على واتساب وسنؤكد موعدك هناك.',
     'appointment.peak_day_note': 'يوم ذروة في موسم الأعراس — احجزي مبكراً',
     'appointment.friday_note': 'الجمعة تفتح بعد الصلاة — مواعيد محدودة',

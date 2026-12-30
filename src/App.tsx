@@ -6,11 +6,9 @@ import { lazyWithRetry } from './lib/lazyWithRetry';
 import { DataProvider } from './contexts/DataContext';
 import { SettingsProvider, useSettings } from './contexts/SettingsContext';
 
-function ScrollToTop() {
-  const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
-  return null;
-}
+// Motion foundation is lazy: GSAP+Lenis must never block first paint.
+const SmoothScroll = React.lazy(() => import('./components/motion/SmoothScroll'));
+import MotionBoundary from './components/motion/MotionBoundary';
 import Layout from './components/Layout';
 
 // Pages - Lazy Loaded
@@ -200,7 +198,7 @@ function AnimatedRoutes() {
   return (
     <DataProvider>
       <SEOInjector />
-      <ScrollToTop />
+      <MotionBoundary><Suspense fallback={null}><SmoothScroll /></Suspense></MotionBoundary>
       <AnimatePresence mode="wait" initial={false}>
       <motion.div key={location.pathname}>
       <Routes location={location}>
@@ -259,15 +257,15 @@ function AnimatedRoutes() {
 }
 
 export function PageWrapper({ children }: { children: React.ReactNode }) {
-  // Route changes are frequent, so this is a short opacity-only crossfade. The
-  // old 500ms opacity+translate made every navigation feel like it paused, and
-  // moving the whole page 8px on entry read as a jump rather than a fade.
+  // Curtain-light page transition: fade with a small rise, couture easing.
+  // Kept under half a second so navigation still feels immediate; the exit
+  // is quicker than the entry so the new page owns the moment.
   return (
     <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -8, transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] } }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>

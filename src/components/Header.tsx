@@ -8,6 +8,7 @@ import { useCart } from '../contexts/CartContext';
 import { useWishlist } from '../contexts/WishlistContext';
 import { useScrollLock } from '../hooks/useScrollLock';
 import Logo from './Logo';
+import LiquidButton from './motion/LiquidButton';
 
 interface NavItem {
   path: string;
@@ -84,7 +85,7 @@ const TONE_OVER_DARK: Tone = {
   icon: 'text-white/85 hover:text-white',
   mark: 'brightness-0 invert',
   wordmark: 'text-white/70',
-  cta: 'border-white/60 text-white hover:bg-white hover:text-onyx',
+  cta: 'border-white/60 text-white',
 };
 
 const TONE_ONYX: Tone = {
@@ -96,7 +97,7 @@ const TONE_ONYX: Tone = {
   icon: 'text-bone/80 hover:text-bone',
   mark: 'brightness-0 invert opacity-90',
   wordmark: 'text-bone/60',
-  cta: 'border-bone/50 text-bone hover:bg-bone hover:text-onyx',
+  cta: 'border-bone/50 text-bone',
 };
 
 const TONE_IVORY: Tone = {
@@ -106,7 +107,7 @@ const TONE_IVORY: Tone = {
   icon: 'text-stone-600 hover:text-stone-900',
   mark: '',
   wordmark: 'text-stone-500',
-  cta: 'border-stone-800 text-stone-800 hover:bg-stone-800 hover:text-ivory',
+  cta: 'border-stone-800 text-stone-800',
 };
 
 /** Shared geometry so every bar child aligns to the same optical baseline. */
@@ -255,7 +256,7 @@ export default function Header() {
                 {t(link.key)}
                 <span
                   className={cn(
-                    'absolute bottom-2 start-0 h-px w-full origin-left rtl:origin-right transition-transform duration-300',
+                    'absolute bottom-2 start-0 h-px w-full origin-left rtl:origin-right transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
                     active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100',
                     tone.rule,
                   )}
@@ -331,17 +332,15 @@ export default function Header() {
           header past md would otherwise be unreachable on a tablet.
         */}
         <div className="hidden md:flex items-center justify-self-end gap-1 md:gap-2 lg:gap-3">
-          <Link
-            to="/appointment"
-            className={cn(
-              'hidden lg:inline-flex items-center min-h-[36px] px-4 me-2 border',
-              'font-label text-[11px] uppercase tracking-[0.18em] whitespace-nowrap',
-              'transition-colors duration-300',
-              tone.cta,
-            )}
-          >
-            {t('cta.appointment')}
-          </Link>
+          <span className="hidden lg:inline-block me-2">
+            <LiquidButton
+              to="/appointment"
+              variant={overDark || isHome ? 'ghost' : 'dark'}
+              className={cn('min-h-[40px] px-5 whitespace-nowrap', tone.cta)}
+            >
+              {t('cta.appointment')}
+            </LiquidButton>
+          </span>
           <button
             onClick={() => setLanguage(language === 'en' ? 'ar' : 'en')}
             className={cn(
@@ -394,7 +393,7 @@ export default function Header() {
               initial={{ x: isRtl ? '100%' : '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: isRtl ? '100%' : '-100%' }}
-              transition={{ type: 'spring', damping: 30, stiffness: 300, mass: 0.8 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               role="dialog"
               aria-modal="true"
               aria-label={t('header.menu_open')}
@@ -416,7 +415,7 @@ export default function Header() {
               </div>
               <div className="h-px bg-gradient-to-r from-transparent via-terracotta/30 to-transparent" />
 
-              <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-6">
+              <div data-lenis-prevent className="flex-1 overflow-y-auto overscroll-contain px-5 py-6">
                 <div className="flex items-center gap-2 mb-6">
                   <div
                     className="flex flex-1 border border-stone-200"

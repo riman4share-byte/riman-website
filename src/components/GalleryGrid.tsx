@@ -25,6 +25,18 @@ function usePrefersReducedMotion(): boolean {
   return prefersReduced;
 }
 
+const CATEGORY_LABEL_KEYS: Record<string, string> = {
+  bridal: 'gallery.filter_bridal',
+  evening: 'gallery.filter_evening',
+  jewelry: 'gallery.filter_jewelry',
+  behind_scenes: 'gallery.filter_bts',
+  client_stories: 'gallery.filter_clients',
+};
+
+function itemLabel(item: GalleryItem, t: (key: string) => string): string {
+  return item.title || t(CATEGORY_LABEL_KEYS[item.category] || 'gallery.subtitle');
+}
+
 function GalleryVideoItem({ item, onClick, index }: { item: GalleryItem; onClick: () => void; index: number; key?: string }) {
   const { t } = useLanguage();
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -66,7 +78,7 @@ function GalleryVideoItem({ item, onClick, index }: { item: GalleryItem; onClick
       }}
       role="button"
       tabIndex={0}
-      aria-label={`${t('gallery.open_item')}: ${item.title || t('gallery.untitled')}`}
+      aria-label={`${t('gallery.open_item')}: ${itemLabel(item, t)}`}
     >
       <video
         ref={videoRef}
@@ -82,7 +94,7 @@ function GalleryVideoItem({ item, onClick, index }: { item: GalleryItem; onClick
       <div className="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/30 transition-colors duration-300" aria-hidden="true" />
       <div className="absolute bottom-3 left-3 flex items-center gap-2 opacity-0 group-hover:opacity-100 group-focus:opacity-100 group-focus-within:opacity-100 transition-opacity">
         <Play className="w-4 h-4 text-white fill-white" aria-hidden="true" />
-        <span className="text-white text-micro tracking-widest uppercase font-bold">{item.title || t('gallery.untitled')}</span>
+        <span className="text-white text-micro tracking-widest uppercase font-bold">{itemLabel(item, t)}</span>
       </div>
     </motion.div>
   );
@@ -106,7 +118,7 @@ function GalleryPhotoItem({ item, onClick, index }: { item: GalleryItem; onClick
       }}
       role="button"
       tabIndex={0}
-      aria-label={`${t('gallery.open_item')}: ${item.title || t('gallery.untitled')}`}
+      aria-label={`${t('gallery.open_item')}: ${itemLabel(item, t)}`}
     >
       <img
         src={item.media_url}
@@ -119,7 +131,7 @@ function GalleryPhotoItem({ item, onClick, index }: { item: GalleryItem; onClick
       <div className="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/30 transition-colors duration-300" aria-hidden="true" />
       <div className="absolute bottom-3 left-3 flex items-center gap-2 opacity-0 group-hover:opacity-100 group-focus:opacity-100 group-focus-within:opacity-100 transition-opacity">
         <ImageIcon className="w-4 h-4 text-white" aria-hidden="true" />
-        <span className="text-white text-micro tracking-widest uppercase font-bold">{item.title || t('gallery.untitled')}</span>
+        <span className="text-white text-micro tracking-widest uppercase font-bold">{itemLabel(item, t)}</span>
       </div>
     </motion.div>
   );

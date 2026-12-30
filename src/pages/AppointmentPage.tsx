@@ -231,6 +231,12 @@ export default function AppointmentPage() {
             <p className="font-body text-stone-600 max-w-xl mx-auto leading-relaxed">
               {t('appointment.desc')}
             </p>
+            <p className="mt-4 text-micro uppercase tracking-[0.25em] text-stone-500">
+              Al Zahra St, Sharjah · Sat–Thu 10am–10pm ·{' '}
+              <a href="https://maps.app.goo.gl/xorEtBHs4P82Quh29" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-terracotta-dark">Get directions</a>
+              {' '}· <Link to="/faq" className="underline underline-offset-4 hover:text-terracotta-dark">FAQ</Link>
+              {' '}· <Link to="/alterations" className="underline underline-offset-4 hover:text-terracotta-dark">{t('footer.bespoke_fitting')}</Link>
+            </p>
           </div>
 
           {/* Progress Steps */}
@@ -452,7 +458,7 @@ export default function AppointmentPage() {
             <p className="font-heading text-lg text-white tracking-widest uppercase mb-2">Riman Fashion</p>
             <p className="font-body text-stone-400 text-sm mb-4">Sharjah, UAE</p>
             <p className="font-body text-stone-400 text-sm">{settings.contact.hours || t('appointment.atelier_hours')}</p>
-            <a href="https://wa.me/971553730792" target="_blank" rel="noopener noreferrer" className="inline-block mt-6 text-terracotta-dark text-xs tracking-widest uppercase hover:text-terracotta-light transition-colors font-bold">
+            <a href="https://wa.me/971508084592" target="_blank" rel="noopener noreferrer" className="inline-block mt-6 text-terracotta-dark text-xs tracking-widest uppercase hover:text-terracotta-light transition-colors font-bold">
               {t('appointment.whatsapp_help')}
             </a>
           </div>

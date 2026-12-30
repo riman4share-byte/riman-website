@@ -13,10 +13,13 @@ import TestimonialWall21st from '../components/ui-21st/TestimonialWall21st';
 import BookingCTA21st from '../components/ui-21st/BookingCTA21st';
 import GoldThread from '../components/motion/GoldThread';
 import FrameSequence from '../components/motion/FrameSequence';
+import SplitReveal from '../components/motion/SplitReveal';
+import SilkImage from '../components/motion/SilkImage';
+import LiquidButton from '../components/motion/LiquidButton';
 
 const DISCIPLINES = [
-  { titleKey: 'cat.bridal', descKey: 'disciplines.bridal', media: '/assets/rimanfashion_3542687554351211237_227867687_1_2025-01-10.jpg', alt: 'Bridal', to: '/collection/bridal', isVideo: false },
-  { titleKey: 'cat.evening', descKey: 'disciplines.evening', media: '/assets/rimanfashion_3638158883472325906_1739454936_2_2025-05-22.jpg', alt: 'Evening', to: '/collection/evening', isVideo: false },
+  { titleKey: 'cat.bridal', descKey: 'disciplines.bridal', media: '/assets/rimanfashion_3638158883472325906_1739454936_2_2025-05-22.jpg', alt: 'Bridal', to: '/collection/bridal', isVideo: false },
+  { titleKey: 'cat.evening', descKey: 'disciplines.evening', media: '/assets/rimanfashion_3679604103535485555_6730733643_1_2025-07-18.jpg', alt: 'Evening', to: '/collection/evening', isVideo: false },
   { titleKey: 'cat.rentals', descKey: 'disciplines.rentals', media: '/assets/rimanfashion_3306305106777368667_227867687_2024-02-19.mp4', alt: 'Rentals', to: '/collection/rental', isVideo: true },
 ];
 
@@ -31,6 +34,28 @@ export default function Index() {
     <div className="film-grain">
       <HeroSection21st />
 
+      {/* Verified proof strip — demanding-customer answers in one glance */}
+      <section aria-label="Riman Fashion proof" className="bg-onyx text-ivory">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-px md:grid-cols-4">
+          <a href="https://www.instagram.com/rimanfashion" target="_blank" rel="noopener noreferrer" className="px-4 py-5 text-center hover:bg-white/5 transition-colors">
+            <span className="block font-heading text-xl text-terracotta-light">373K</span>
+            <span className="text-micro uppercase tracking-[0.25em] text-ivory/60">{t('trust.instagram')}</span>
+          </a>
+          <div className="px-4 py-5 text-center">
+            <span className="block font-heading text-xl text-terracotta-light">1,255</span>
+            <span className="text-micro uppercase tracking-[0.25em] text-ivory/60">Instagram posts</span>
+          </div>
+          <div className="px-4 py-5 text-center">
+            <span className="block font-heading text-xl text-terracotta-light">Since 2011</span>
+            <span className="text-micro uppercase tracking-[0.25em] text-ivory/60">Sharjah atelier</span>
+          </div>
+          <a href="https://maps.app.goo.gl/xorEtBHs4P82Quh29" target="_blank" rel="noopener noreferrer" className="px-4 py-5 text-center hover:bg-white/5 transition-colors">
+            <span className="block font-heading text-xl text-terracotta-light">Al Zahra St</span>
+            <span className="text-micro uppercase tracking-[0.25em] text-ivory/60 underline underline-offset-4">Get directions</span>
+          </a>
+        </div>
+      </section>
+
       <GoldThread className="bg-bone" />
       <section id="atelier" className="bg-bone py-28 md:py-40 px-6 md:px-12 lg:px-20">
         <div className="max-w-6xl mx-auto grid md:grid-cols-12 gap-10 md:gap-16">
@@ -40,11 +65,9 @@ export default function Index() {
             </div>
           </div>
           <div className="md:col-span-8 flex flex-col gap-10">
-            <ScrollReveal>
-              <h3 className="font-heading text-3xl md:text-5xl font-light text-stone-800 leading-tight">
-                {t('atelier.heading')}
-              </h3>
-            </ScrollReveal>
+            <SplitReveal as="h3" className="font-heading text-3xl md:text-5xl font-light text-stone-800 leading-tight">
+              {t('atelier.heading')}
+            </SplitReveal>
             <RevealWords
               text={t('atelier.body')}
               className="font-body text-stone-600 leading-loose max-w-2xl"
@@ -55,15 +78,14 @@ export default function Index() {
 
       {/* Dark couture interstitial — full-bleed atelier imagery, slow Ken Burns */}
       <section className="couture-interstitial relative isolate overflow-hidden bg-onyx">
-        <div className="ken-burns absolute inset-0">
-          <img
-            src={content.quoteImage}
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            className="h-full w-full object-cover object-[center_30%] opacity-45"
-          />
-        </div>
+        {/* OGL silk ripple over the atelier photograph (desktop pointer
+            only, lazy, static image fallback — see SilkImage) */}
+        <SilkImage
+          src={content.quoteImage}
+          className="absolute inset-0"
+          imgClassName="h-full w-full object-cover object-[center_30%] opacity-45"
+          canvasClassName="opacity-45"
+        />
         <div className="absolute inset-0 bg-gradient-to-b from-onyx/70 via-onyx/10 to-onyx/80" aria-hidden="true" />
         <div className="relative z-10 mx-auto flex min-h-[70vh] max-w-4xl flex-col items-center justify-center gap-10 px-6 py-24 text-center">
           <span className="h-px w-16 bg-terracotta/50" aria-hidden="true" />
@@ -125,7 +147,7 @@ export default function Index() {
               <div key={d.titleKey}>
                 <ScrollReveal>
                 <Link to={d.to} className="group block">
-                  <div className="overflow-hidden">
+                  <div className="relative overflow-hidden">
                     {d.isVideo ? (
                       <video
                         src={d.media}
@@ -146,6 +168,7 @@ export default function Index() {
                         className="aspect-[3/4] w-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.04]"
                       />
                     )}
+                    <span className="card-shine" aria-hidden="true" />
                   </div>
                   <h3 className="font-heading text-2xl font-light text-stone-800 mt-5">{t(d.titleKey)}</h3>
                   <p className="font-editorial italic text-stone-600 mt-2">{t(d.descKey)}</p>
@@ -181,9 +204,9 @@ export default function Index() {
             </p>
             <p className="font-body text-micro text-bone/60 mt-1">{t('home.leadtime')}</p>
           </div>
-          <Link to="/appointment" className="btn-couture-ghost !text-bone whitespace-nowrap min-h-[44px]">
+          <LiquidButton to="/appointment" variant="ghost" className="whitespace-nowrap min-h-[48px]">
             {t('cta.viewing')}
-          </Link>
+          </LiquidButton>
         </div>
       </section>
 

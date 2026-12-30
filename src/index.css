@@ -459,6 +459,65 @@
     transform-origin: right;
   }
 
+  /* LiquidButton: gold fill blooms from the touch point (--fill-x/y set in
+     JS), thread border draws around the edge, press compresses. */
+  .liquid-btn {
+    isolation: isolate;
+    transition: transform 500ms var(--ease-couture), border-color 500ms var(--ease-couture);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .liquid-btn .liquid-fill {
+    position: absolute;
+    left: var(--fill-x, 50%);
+    top: var(--fill-y, 50%);
+    width: 240%;
+    aspect-ratio: 1;
+    border-radius: 50% !important;
+    background: radial-gradient(circle, var(--color-brass-light) 0%, var(--color-brass) 55%, var(--color-gold-dark) 100%);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 750ms var(--ease-couture);
+    pointer-events: none;
+  }
+  .liquid-btn:hover .liquid-fill,
+  .liquid-btn:focus-visible .liquid-fill,
+  .liquid-btn:active .liquid-fill {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .liquid-btn .liquid-thread {
+    position: absolute;
+    inset: 3px;
+    border: 1px solid color-mix(in srgb, var(--color-brass-light) 0%, transparent);
+    transition: border-color 700ms var(--ease-couture), inset 700ms var(--ease-couture);
+    pointer-events: none;
+  }
+  .liquid-btn:hover .liquid-thread,
+  .liquid-btn:focus-visible .liquid-thread {
+    inset: 4px;
+    border-color: color-mix(in srgb, var(--color-onyx) 45%, transparent);
+  }
+  .liquid-btn:active {
+    transform: scale(0.965);
+    transition-duration: 160ms;
+  }
+  /* Product card light sweep: a soft band of atelier light crossing the
+     fabric on hover/touch. Transform-only, parked off-frame at rest. */
+  .card-shine {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(112deg, transparent 32%, rgba(246, 240, 230, 0.34) 48%, rgba(201, 169, 111, 0.22) 54%, transparent 68%);
+    transform: translateX(-130%);
+    transition: transform 1100ms var(--ease-couture);
+    pointer-events: none;
+  }
+  .group:hover .card-shine,
+  .group:focus-within .card-shine,
+  .card-touched .card-shine {
+    transform: translateX(130%);
+  }
+  [dir='rtl'] .card-shine { transform: translateX(130%); }
+  [dir='rtl'] .group:hover .card-shine,
+  [dir='rtl'] .card-touched .card-shine { transform: translateX(-130%); }
+
   /* Reduced motion: keep the state change, drop the travel. The fill still
      appears and the colour still inverts — it just arrives instantly instead
      of wiping, so the button never looks broken or inert. */
@@ -494,6 +553,11 @@
     .link-couture:hover {
       letter-spacing: 0.25em;
     }
+    .liquid-btn, .liquid-btn .liquid-fill, .liquid-btn .liquid-thread {
+      transition-duration: 0.01ms !important;
+    }
+    .liquid-btn:active { transform: none; }
+    .card-shine { display: none; }
   }
 
   .heading-display {

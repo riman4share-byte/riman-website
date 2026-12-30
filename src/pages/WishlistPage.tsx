@@ -104,6 +104,14 @@ export default function WishlistPage() {
             >
               {language === 'ar' ? 'احجزي قياسًا لهذه الفساتين' : 'Book a fitting for these gowns'}
             </button>
+            <a
+              href={`https://wa.me/971508084592?text=${encodeURIComponent(`Hello Riman Fashion, I would like a private fitting for: ${displayProducts.map((p) => `${p.name} (Ref ${p.id})`).join(', ')}`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-luxury-outline px-8 w-full sm:w-auto flex items-center justify-center gap-3"
+            >
+              {language === 'ar' ? 'أرسلي اختياري عبر واتساب' : 'WhatsApp my selection'}
+            </a>
             {!isSharedView && (
               <button
                 onClick={handleShare}

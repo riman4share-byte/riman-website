@@ -27,7 +27,7 @@ const checkoutSchema = z.object({
   country: z.string().min(1),
 });
 
-const WHATSAPP_NUMBER = '971553730792';
+const WHATSAPP_NUMBER = '971508084592';
 
 export default function Checkout() {
   const { items, subtotal, clearCart, removeItem } = useCart();

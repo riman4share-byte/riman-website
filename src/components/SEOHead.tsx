@@ -24,7 +24,7 @@ import {
 } from '../lib/seo';
 
 const SITE_NAME = 'Riman Fashion | Sharjah Bridal & Evening Couture';
-const DEFAULT_DESCRIPTION = 'Sharjah\'s premier bridal and evening couture house. Bespoke gowns, premium rentals and fine jewelry — hand-finished at our Al Zahra St atelier.';
+const DEFAULT_DESCRIPTION = 'International bridal brand in Sharjah — bespoke bridal and evening couture. Bespoke gowns, premium rentals and fine jewelry — hand-finished at our Al Zahra St atelier.';
 const DEFAULT_OG_IMAGE = '/og-cover.png';
 
 interface SEOProps {

@@ -1,8 +1,8 @@
-import { Link } from 'react-router-dom';
 import { CalendarCheck, MessageCircle, CheckCircle2 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { buildWhatsAppUrl } from '../../lib/whatsapp';
+import LiquidButton from '../motion/LiquidButton';
 
 export default function BookingCTA21st() {
   const { t, isRtl } = useLanguage();
@@ -36,20 +36,12 @@ export default function BookingCTA21st() {
           </ul>
 
           <div className={`flex flex-col sm:flex-row items-center justify-center gap-4 ${isRtl ? 'flex-row-reverse' : ''}`}>
-            <Link
-              to="/appointment"
-              className="w-full sm:w-auto min-h-[56px] inline-flex items-center justify-center px-12 bg-terracotta text-onyx font-label text-xs tracking-[0.25em] uppercase font-bold hover:bg-terracotta-dark transition-colors focus-visible:ring-2 focus-visible:ring-ivory outline-none"
-            >
-              <CalendarCheck className="w-4 h-4 mr-2" /> {t('cta.book_fitting')}
-            </Link>
-            <a
-              href={wa}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto min-h-[56px] inline-flex items-center justify-center px-10 font-label text-xs tracking-[0.25em] uppercase text-ivory border border-ivory/30 hover:border-terracotta hover:text-terracotta-dark transition-colors focus-visible:ring-2 focus-visible:ring-gold outline-none"
-            >
-              <MessageCircle className="w-4 h-4 mr-2" /> {t('cta.ask_about')} {dressCode}
-            </a>
+            <LiquidButton to="/appointment" variant="gold" className="w-full sm:w-auto min-h-[56px] px-12 font-bold">
+              <CalendarCheck className="w-4 h-4" /> {t('cta.book_fitting')}
+            </LiquidButton>
+            <LiquidButton href={wa} target="_blank" rel="noopener noreferrer" variant="ghost" className="w-full sm:w-auto min-h-[56px] px-10">
+              <MessageCircle className="w-4 h-4" /> {t('cta.ask_about')} {dressCode}
+            </LiquidButton>
           </div>
         </motion.div>
       </div>

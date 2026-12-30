@@ -62,10 +62,10 @@ export default function ImmersiveUI() {
 
   useEffect(() => {
     if (!loading) return;
-    // ~1.2s total. The old 2.1s counter held a first-time visitor on a blank
-    // screen for two full seconds before they saw any content.
+    // ~0.7s total, first visit only, reduced-motion off. The hero is
+    // already rendered underneath — this is a curtain lift, not a gate.
     const controls = animate(0, 100, {
-      duration: 1.0,
+      duration: 0.55,
       ease: 'easeInOut',
       onUpdate: (v) => setCount(Math.round(v)),
     });
@@ -73,7 +73,7 @@ export default function ImmersiveUI() {
       sessionStorage.setItem('riman_preloader_shown', '1');
       isFirstVisit.current = false;
       setLoading(false);
-    }, 1200);
+    }, 700);
     return () => { controls.stop(); clearTimeout(timer); };
   }, [loading]);
 
@@ -147,7 +147,7 @@ export default function ImmersiveUI() {
             data-preloader
             initial={{ y: 0 }}
             exit={{ y: '-100%' }}
-            transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.35, ease: [0.76, 0, 0.24, 1] }}
             className="fixed inset-0 z-[2000] bg-onyx text-ivory flex items-center justify-center"
           >
             <div className="overflow-hidden px-4">
