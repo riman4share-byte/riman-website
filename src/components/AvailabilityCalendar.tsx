@@ -152,7 +152,7 @@ export default function AvailabilityCalendar({ productId, bookedDates: initialBo
           <button
             type="button"
             onClick={() => goToMonth(-1)}
-            className="p-1 hover:text-terracotta-dark transition-colors"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center hover:text-terracotta-dark transition-colors"
             aria-label={t('calendar.prev')}
           >
             <PrevIcon className="w-4 h-4" />
@@ -160,7 +160,7 @@ export default function AvailabilityCalendar({ productId, bookedDates: initialBo
           <button
             type="button"
             onClick={() => goToMonth(1)}
-            className="p-1 hover:text-terracotta-dark transition-colors"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center hover:text-terracotta-dark transition-colors"
             aria-label={t('calendar.next')}
           >
             <NextIcon className="w-4 h-4" />

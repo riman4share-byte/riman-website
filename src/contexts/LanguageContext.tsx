@@ -355,7 +355,7 @@ const translations: Record<Language, Record<string, string>> = {
     'pricing.consultation_note': 'Final quote confirmed at your consultation — fitting and alterations included.',
 
     // Badges
-    'badge.new': 'Majestic New',
+    'badge.new': 'New',
     'badge.featured': 'Atelier Choice',
     'badge.gold': 'Pure Gold',
     'badge.3d': '3D View',
@@ -1318,7 +1318,7 @@ const translations: Record<Language, Record<string, string>> = {
     'pricing.consultation_note': 'يتم تأكيد السعر النهائي في موعد الاستشارة — يشمل التفصيل والتعديلات.',
 
     // Badges
-    'badge.new': 'جديد مهيب',
+    'badge.new': 'جديد',
     'badge.featured': 'اختيار الدار',
     'badge.gold': 'ذهب خالص',
     'badge.3d': 'عرض ثلاثي الأبعاد',

@@ -371,7 +371,7 @@ export default function Header() {
               {action.children}
               {!!action.badge && action.badge > 0 && (
                 <span
-                  className="absolute top-1 end-0 bg-terracotta text-white text-[10px] font-bold min-w-[16px] h-[16px] px-1 flex items-center justify-center leading-none"
+                  className="absolute top-1 end-0 bg-terracotta text-white text-micro font-bold min-w-[16px] h-[16px] px-1 flex items-center justify-center leading-none"
                   aria-hidden="true"
                 >
                   {action.badge}

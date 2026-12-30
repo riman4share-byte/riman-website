@@ -162,7 +162,7 @@ export default function FrameSequence({ captions = [] }: { captions?: Caption[] 
         </div>
         <div className="absolute bottom-8 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 flex items-center gap-3">
           <span className="h-px w-10 bg-bone/40" aria-hidden="true" />
-          <span className="font-label text-[10px] tracking-[0.4em] uppercase text-bone/70">Scroll</span>
+          <span className="font-label text-micro tracking-[0.4em] uppercase text-bone/70">Scroll</span>
           <span className="h-px w-10 bg-bone/40" aria-hidden="true" />
         </div>
         <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-bone/10" aria-hidden="true" />

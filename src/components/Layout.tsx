@@ -24,8 +24,8 @@ export default function Layout() {
     <div id="layout-root" className="min-h-screen flex flex-col font-body pb-[calc(4rem+env(safe-area-inset-bottom,0px))] md:pb-0">
       <SEOHead />
       <MotionBoundary><Suspense fallback={null}><ThreadProgress /></Suspense></MotionBoundary>
-      <Suspense fallback={null}><ImmersiveUI /></Suspense>
-      <Suspense fallback={null}><CurtainTransition /></Suspense>
+      <MotionBoundary><Suspense fallback={null}><ImmersiveUI /></Suspense></MotionBoundary>
+      <MotionBoundary><Suspense fallback={null}><CurtainTransition /></Suspense></MotionBoundary>
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 focus:z-[300] focus:px-5 focus:py-3 focus:bg-onyx focus:text-ivory focus:font-label focus:text-xs focus:tracking-widest focus:uppercase focus:outline focus:outline-2 focus:outline-gold"
@@ -39,7 +39,7 @@ export default function Layout() {
       </main>
       {!isCheckout && <Footer />}
       
-      <Suspense fallback={null}><GlobalFeatures /></Suspense>
+      <MotionBoundary><Suspense fallback={null}><GlobalFeatures /></Suspense></MotionBoundary>
       {!isCheckout && <MobileBottomNav />}
       <ToastContainer />
     </div>
