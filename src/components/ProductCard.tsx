@@ -96,7 +96,7 @@ export default function ProductCard({ product, lookNumber }: ProductCardProps) {
             onLoad={() => setImageLoaded(true)}
             style={tilt && !reducedMotion ? { transform: `scale(1.07) translate(${-tilt.px * 8}px, ${-tilt.py * 8}px)` } : undefined}
             className={cn(
-              "w-full h-full object-cover object-[center_20%] transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]",
+              "photo-enhance w-full h-full object-cover object-[center_20%] transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]",
               !imageLoaded && "opacity-0"
             )}
           />
