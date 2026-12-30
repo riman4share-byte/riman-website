@@ -180,9 +180,9 @@ export default function Footer() {
                 </div>
                 <div className="flex gap-3">
                   <Phone className="w-4 h-4 text-terracotta-dark shrink-0" />
-                  <p className="font-body text-xs md:text-sm text-stone-400 uppercase tracking-[0.05em]">
+                  <a href={`tel:${(settings.contact.phone || '+971 50 808 4592').replace(/[^+\d]/g, '')}`} className="font-body text-xs md:text-sm text-stone-400 uppercase tracking-[0.05em] hover:text-ivory transition-colors">
                     {settings.contact.phone || '+971 50 808 4592'}
-                  </p>
+                  </a>
                 </div>
               </div>
             </CollapsibleSection>
