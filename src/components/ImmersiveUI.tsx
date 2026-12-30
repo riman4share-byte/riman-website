@@ -176,7 +176,7 @@ export default function ImmersiveUI() {
               </div>
             </div>
             <div className="logo-thread mt-4 h-px w-44 bg-brass" style={{ animationDelay: '1.15s' }} />
-            <div className="logo-fill-in mt-3 text-[10px] uppercase tracking-[0.5em] text-brass-ink" style={{ animationDelay: '1.2s' }} dir="ltr">
+            <div className="logo-fill-in mt-3 text-micro uppercase tracking-[0.5em] text-brass-ink" style={{ animationDelay: '1.2s' }} dir="ltr">
               Fashion
             </div>
           </motion.div>

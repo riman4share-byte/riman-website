@@ -22,7 +22,7 @@ export default function TermsPage() {
         <p className="font-body text-stone-400 text-xs mb-12">
           {t('terms.last_updated')}
         </p>
-        <div className="w-12 h-px bg-zinc-300 mb-12" />
+        <div className="w-12 h-px bg-brass/60 mb-12" />
 
         <div className="space-y-10 font-body text-stone-700 leading-relaxed text-sm">
           <ScrollReveal>

@@ -304,10 +304,10 @@ export default function ProductDetail() {
                 {/* Nav Arrows */}
                 {totalAssets > 1 && (
                   <>
-                    <button onClick={(e) => { e.stopPropagation(); prevImage(); }} className="absolute left-3 top-1/2 -translate-y-1/2 p-1.5 bg-ivory/80 text-stone-800 hover:bg-terracotta hover:text-white transition z-20" aria-label="Previous image">
+                    <button onClick={(e) => { e.stopPropagation(); prevImage(); }} className="absolute left-3 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] flex items-center justify-center bg-ivory/90 text-stone-800 hover:bg-terracotta hover:text-white transition z-20" aria-label="Previous image">
                       <ChevronLeft className="w-4 h-4" />
                     </button>
-                    <button onClick={(e) => { e.stopPropagation(); nextImage(); }} className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 bg-ivory/80 text-stone-800 hover:bg-terracotta hover:text-white transition z-20" aria-label="Next image">
+                    <button onClick={(e) => { e.stopPropagation(); nextImage(); }} className="absolute right-3 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] flex items-center justify-center bg-ivory/90 text-stone-800 hover:bg-terracotta hover:text-white transition z-20" aria-label="Next image">
                       <ChevronRight className="w-4 h-4" />
                     </button>
                   </>

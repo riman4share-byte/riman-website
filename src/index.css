@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Archivo:wght@300;400;500&family=Cairo:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Prata&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Archivo:wght@300;400;500&family=Cairo:wght@300;400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Prata&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -8,7 +8,7 @@
   --font-label: "Archivo", sans-serif;
   --font-arabic: "Cairo", "IBM Plex Sans Arabic", sans-serif;
   --font-arabic-heading: "Amiri", serif;
-  --font-jewelry: "Fraunces", serif;
+  --font-jewelry: "Prata", serif;
 
   /* Wider shell on large displays. Tailwind's stock caps put a max-w-6xl
      section at 1152px — ~60% of a 1920px viewport — which reads as a narrow

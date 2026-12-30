@@ -752,7 +752,7 @@ export function FilterBar({
     >
       <style>{`
 @keyframes fb-flash {
-  0% { background-color: rgba(59, 130, 246, 0.18); }
+  0% { background-color: rgba(184, 92, 56, 0.16); }
   100% { background-color: transparent; }
 }
 @media (prefers-reduced-motion: reduce) {

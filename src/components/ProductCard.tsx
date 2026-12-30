@@ -104,7 +104,7 @@ export default function ProductCard({ product, lookNumber }: ProductCardProps) {
         </Link>
 
         {label && (
-          <span className="absolute top-3 start-3 z-10 pointer-events-none bg-ivory/90 text-onyx text-[10px] leading-none tracking-[0.28em] uppercase px-2.5 py-1.5">
+          <span className="absolute top-3 start-3 z-10 pointer-events-none bg-ivory/90 text-onyx text-micro leading-none tracking-[0.28em] uppercase px-2.5 py-1.5">
             {label}
           </span>
         )}
@@ -129,7 +129,7 @@ export default function ProductCard({ product, lookNumber }: ProductCardProps) {
       </div>
 
       <div>
-        <p className="text-[10px] tracking-[0.28em] text-stone-500 uppercase mb-1">
+        <p className="text-micro tracking-[0.28em] text-stone-500 uppercase mb-1">
           {translateProductValue('category', product.category, language)}
           {lookNumber && <span className="text-terracotta-dark"> · {t('silhouettes.look')} {lookNumber}</span>}
         </p>
@@ -156,10 +156,10 @@ export default function ProductCard({ product, lookNumber }: ProductCardProps) {
                     aria-pressed={priceMode === mode}
                     onClick={(e) => { e.preventDefault(); e.stopPropagation(); setPriceMode(mode); }}
                     className={cn(
-                      'min-h-[32px] border-b pb-0.5 text-[11px] tracking-[0.24em] uppercase transition-colors duration-300',
+                      'min-h-[44px] border-b pb-0.5 text-[11px] tracking-[0.24em] uppercase transition-colors duration-300',
                       priceMode === mode
                         ? 'border-brass text-stone-900'
-                        : 'border-transparent text-stone-400 hover:text-terracotta-dark'
+                        : 'border-transparent text-stone-600 hover:text-terracotta-dark'
                     )}
                   >
                     {mode === 'rent' ? t('product.rent') : t('product.purchase')}
@@ -174,33 +174,33 @@ export default function ProductCard({ product, lookNumber }: ProductCardProps) {
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   className="inline-block"
                 >
-                  <span className="me-1 text-[10px] uppercase tracking-[0.2em] text-stone-500">{t('pricing.from')}</span>
+                  <span className="me-1 text-micro uppercase tracking-[0.2em] text-stone-500">{t('pricing.from')}</span>
                   <span className="font-semibold">{formatPrice(priceMode === 'rent' ? (product.rentalPrice || 0) : (product.salePrice || 0))}</span>
-                  {priceMode === 'rent' && <span className="ms-1 text-[10px] uppercase tracking-[0.18em] text-stone-500">/ {t('product.rental_7day')}</span>}
+                  {priceMode === 'rent' && <span className="ms-1 text-micro uppercase tracking-[0.18em] text-stone-500">/ {t('product.rental_7day')}</span>}
                 </motion.span>
               </p>
             </>
           ) : isSale ? (
             <p className="text-sm tracking-wide text-stone-800">
-              <span className="me-1 text-[10px] uppercase tracking-[0.2em] text-stone-500">{t('pricing.from')}</span>
+              <span className="me-1 text-micro uppercase tracking-[0.2em] text-stone-500">{t('pricing.from')}</span>
               <span className="font-semibold">{formatPrice(product.salePrice || 0)}</span>
             </p>
           ) : isRent ? (
             <p className="text-sm tracking-wide text-stone-800">
-              <span className="me-1 text-[10px] uppercase tracking-[0.2em] text-stone-500">{t('pricing.from')}</span>
+              <span className="me-1 text-micro uppercase tracking-[0.2em] text-stone-500">{t('pricing.from')}</span>
               <span className="font-semibold">{formatPrice(product.rentalPrice || 0)}</span>
-              <span className="ms-1 text-[10px] uppercase tracking-[0.18em] text-stone-500">/ {t('product.rental_7day')}</span>
+              <span className="ms-1 text-micro uppercase tracking-[0.18em] text-stone-500">/ {t('product.rental_7day')}</span>
             </p>
           ) : null}
 
           {isRent && isAvailable && start && end && (
-            <p className="mt-1 flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-stone-500">
+            <p className="mt-1 flex items-center gap-1.5 text-micro uppercase tracking-[0.2em] text-stone-500">
               <Calendar className="h-3 w-3 text-terracotta-dark/70" strokeWidth={1.5} />
               {availabilityDateFormatter.format(start)}–{availabilityDayFormatter.format(end)} {t('product.available')}
             </p>
           )}
           {isRent && !isAvailable && (
-            <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-stone-400">
+            <p className="mt-1 text-micro uppercase tracking-[0.2em] text-stone-600">
               {t('product.fully_booked')}
             </p>
           )}
