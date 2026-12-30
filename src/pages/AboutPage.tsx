@@ -110,13 +110,13 @@ export default function AboutPage() {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="mx-auto max-w-3xl text-center"
           >
-            <div className="mx-auto w-44 md:w-52">
+            <div className="mx-auto w-60 md:w-72">
               <div className="rounded-t-full rounded-b-none border border-brass/60 p-2">
                 <img
                   src={DESIGNER_PHOTO}
                   alt={ar ? 'منى بن صلاح، مصممة ريمان فاشون' : 'Mouna Ben Salah, designer of Riman Fashion'}
-                  width={450}
-                  height={450}
+                  width={800}
+                  height={800}
                   loading="lazy"
                   className="aspect-square w-full rounded-t-full object-cover photo-enhance"
                 />
