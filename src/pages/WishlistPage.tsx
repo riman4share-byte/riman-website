@@ -35,7 +35,7 @@ export default function WishlistPage() {
       .filter((p): p is Product => Boolean(p));
   }, [isSharedView, sharedIds, products]);
 
-  const displayProducts = isSharedView ? sharedProducts : wishlist;
+  const displayProducts = isSharedView ? sharedProducts : wishlist.map(w => products.find(p => p.id === w.id) ?? w);
 
   const shareUrl = `${window.location.origin}/wishlist?ids=${wishlist.map(p => p.id).join(',')}`;
 
