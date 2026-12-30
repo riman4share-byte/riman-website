@@ -49,7 +49,7 @@ export default function EditorialPlate({ product, index, reverse }: EditorialPla
             className="aspect-[3/4] w-full object-cover object-[center_20%] transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]"
           />
         </Link>
-        <span className="absolute top-5 start-5 bg-ivory/90 backdrop-blur-[2px] px-3 py-1.5 font-label text-[11px] tracking-[0.3em] uppercase text-stone-800">
+        <span className="absolute top-5 start-5 bg-ivory px-3 py-1.5 font-label text-[11px] tracking-[0.3em] uppercase text-stone-800">
           RF-{String(product.id).padStart(4, '0')}
         </span>
       </motion.div>

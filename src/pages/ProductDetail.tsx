@@ -261,8 +261,8 @@ export default function ProductDetail() {
                     <motion.div key="video-player" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-stone-900">
                       <video src={product.videoUrl} poster={product.images[0]} autoPlay muted loop playsInline className="w-full h-full object-cover" />
                       <div className="absolute inset-0 bg-onyx/10 pointer-events-none" />
-                      <div className="absolute bottom-5 left-5 p-2 bg-ivory/20 backdrop-blur-md rounded-full">
-                        <RotateCcw className="w-3 h-3 text-white animate-spin-slow" />
+                      <div className="absolute bottom-5 left-5 p-2 bg-onyx/55">
+                        <RotateCcw className="w-3 h-3 text-white " />
                       </div>
                     </motion.div>
                   ) : (
@@ -297,7 +297,7 @@ export default function ProductDetail() {
                 </AnimatePresence>
 
                 {/* Image Counter Badge */}
-                <div className="absolute bottom-5 left-5 z-20 bg-ivory/90 backdrop-blur-sm px-3 py-1.5 text-micro tracking-widest uppercase text-stone-700 font-bold">
+                <div className="absolute bottom-5 left-5 z-20 bg-ivory px-3 py-1.5 text-micro tracking-widest uppercase text-stone-700 font-bold">
                   {currentImageIndex + 1} / {totalAssets}
                 </div>
 
@@ -316,11 +316,11 @@ export default function ProductDetail() {
                 {/* Perspective Toggle */}
                 {product.glbUrl && (
                   <div className="absolute top-5 right-5 z-30 flex gap-2">
-                    <button onClick={() => setIs3DMode(false)} className={cn("p-2.5 transition backdrop-blur border", !is3DMode ? "bg-terracotta text-white border-terracotta" : "bg-ivory/80 text-stone-600 border-stone-100 hover:border-stone-300")} title={t('product.classic_view')}>
+                    <button onClick={() => setIs3DMode(false)} className={cn("p-2.5 transition border", !is3DMode ? "bg-terracotta text-white border-terracotta" : "bg-ivory/80 text-stone-600 border-stone-100 hover:border-stone-300")} title={t('product.classic_view')} aria-label={t('product.classic_view')} aria-pressed={!is3DMode}>
                       <Search className="w-3.5 h-3.5" />
                     </button>
                     {threeDViewerEnabled && (
-                      <button onClick={() => setIs3DMode(true)} className={cn("p-2.5 transition backdrop-blur border", is3DMode ? "bg-terracotta text-white border-terracotta scale-105" : "bg-ivory/80 text-stone-600 border-stone-100 hover:border-stone-300")} title={t('product.view_3d')}>
+                      <button onClick={() => setIs3DMode(true)} className={cn("p-2.5 transition border", is3DMode ? "bg-terracotta text-white border-terracotta scale-105" : "bg-ivory/80 text-stone-600 border-stone-100 hover:border-stone-300")} title={t('product.view_3d')} aria-label={t('product.view_3d')} aria-pressed={is3DMode}>
                         <Box className="w-3.5 h-3.5" />
                       </button>
                     )}

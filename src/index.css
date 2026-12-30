@@ -704,7 +704,7 @@
 
 /* Couture marquee */
 .marquee-track {
-  animation: marquee 26s linear infinite;
+  animation: marquee 48s linear infinite;
 }
 .marquee-track:hover {
   animation-play-state: paused;
@@ -721,7 +721,7 @@
 
 /* Instagram marquee — CSS-only for GPU efficiency */
 .instagram-marquee {
-  animation: marquee 40s linear infinite;
+  animation: marquee 64s linear infinite;
   will-change: transform;
 }
 /* Same RTL flip .marquee-track already has. Without this the strip runs
@@ -818,3 +818,6 @@ html {
     scroll-behavior: auto;
   }
 }
+/* Anti-slop step 9: one fine couture stroke for every icon, site-wide.
+   Lucide defaults to 2 (chunky SaaS); 1.5 matches the gold hairlines. */
+.lucide { stroke-width: 1.5; }

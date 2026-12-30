@@ -117,7 +117,7 @@ const ThreeDViewer: React.FC<ThreeDViewerProps> = ({ src, poster, alt, className
                 <motion.div 
                   initial={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-stone-50/80 backdrop-blur-[2px]"
+                  className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-stone-50/92"
                 >
                   <div className="relative flex flex-col items-center">
                     <Loader2 className="w-10 h-10 text-terracotta-dark animate-spin mb-4" />
@@ -176,14 +176,14 @@ const ThreeDViewer: React.FC<ThreeDViewerProps> = ({ src, poster, alt, className
           <div className="absolute bottom-6 right-6 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
             <button 
               onClick={handleReset}
-              className="p-3 bg-ivory/80 backdrop-blur border border-stone-100 hover:bg-terracotta hover:text-white transition rounded-full"
+              className="p-3 bg-ivory border border-stone-100 hover:bg-terracotta hover:text-white transition rounded-full"
               title={t('threed.reset_view')}
               aria-label={t('threed.reset_view')}
             >
               <RotateCcw className="w-4 h-4" />
             </button>
             <button 
-              className="p-3 bg-ivory/80 backdrop-blur border border-stone-100 hover:bg-terracotta hover:text-white transition rounded-full"
+              className="p-3 bg-ivory border border-stone-100 hover:bg-terracotta hover:text-white transition rounded-full"
               title="View in AR"
               aria-label="View in augmented reality"
               onClick={() => modelRef.current?.activateAR()}
@@ -193,7 +193,7 @@ const ThreeDViewer: React.FC<ThreeDViewerProps> = ({ src, poster, alt, className
           </div>
 
           <div className="absolute top-6 left-6 pointer-events-none">
-            <div className="flex items-center gap-2 px-3 py-1 bg-terracotta/10 backdrop-blur-sm border border-terracotta/20 rounded-full">
+            <div className="flex items-center gap-2 px-3 py-1 bg-ivory border border-terracotta/20 rounded-full">
               <div className="w-1.5 h-1.5 bg-terracotta rounded-full animate-pulse" />
               <span className="text-micro font-bold uppercase tracking-[0.2em] text-terracotta-dark">3D Perspective</span>
             </div>

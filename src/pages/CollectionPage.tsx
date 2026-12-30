@@ -159,7 +159,7 @@ export default function CollectionPage() {
         </div>
       </header>
 
-      <div className="z-40 bg-ivory/80 backdrop-blur-md border-b border-stone-100">
+      <div className="z-40 bg-ivory/97 border-b border-stone-100">
         <div className="h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
         <div className="container mx-auto px-6 py-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
