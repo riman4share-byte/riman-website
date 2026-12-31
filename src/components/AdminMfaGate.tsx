@@ -85,9 +85,9 @@ export default function AdminMfaGate({ children }: { children: ReactNode }) {
         code: code.trim(),
       });
       if (error) throw error;
-      setStage('ok');
-      setCode('');
-      setSecret('');
+      await supabase.auth.refreshSession();
+      window.location.assign('/admin');
+      return;
     } catch (e: any) {
       setError(e.message || 'Verification failed. Try again.');
     } finally { setBusy(false); }
@@ -108,8 +108,9 @@ export default function AdminMfaGate({ children }: { children: ReactNode }) {
         code: code.trim(),
       });
       if (error) throw error;
-      setStage('ok');
-      setCode('');
+      await supabase.auth.refreshSession();
+      window.location.assign('/admin');
+      return;
     } catch (e: any) {
       setError(e.message || 'Verification failed. Try again.');
     }
