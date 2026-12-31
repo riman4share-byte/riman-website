@@ -10,6 +10,7 @@ import { useData } from '../contexts/DataContext';
 import { useCart } from '../contexts/CartContext';
 import { useWishlist } from '../contexts/WishlistContext';
 import { useLanguage } from '../contexts/LanguageContext';
+import DressPassport from '../components/DressPassport';
 import { useScrollLock } from '../hooks/useScrollLock';
 import { lazyWithRetry } from '../lib/lazyWithRetry';
 import { useFeature } from '../hooks/useFeature';
@@ -922,6 +923,8 @@ export default function ProductDetail() {
               )}
             </AnimatePresence>
           </section>
+
+          <DressPassport product={product} language={language} />
 
           {/* Related Products */}
           {relatedProducts.length > 0 && (
