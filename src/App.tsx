@@ -32,6 +32,7 @@ const PaymentSuccess = lazyWithRetry(() => import('./pages/PaymentSuccess'));
 const PaymentCancel = lazyWithRetry(() => import('./pages/PaymentCancel'));
 const StyleQuiz = lazyWithRetry(() => import('./pages/StyleQuiz'));
 const StylistPage = lazyWithRetry(() => import('./pages/StylistPage'));
+const ComparePage = lazyWithRetry(() => import('./pages/ComparePage'));
 const AppointmentPage = lazyWithRetry(() => import('./pages/AppointmentPage'));
 const WeddingTimeline = lazyWithRetry(() => import('./pages/WeddingTimeline'));
 const WeddingChecklist = lazyWithRetry(() => import('./pages/WeddingChecklist'));
@@ -224,6 +225,7 @@ function AnimatedRoutes() {
           <Route path="payment/cancel" element={<PageWrapper><PaymentCancel /></PageWrapper>} />
           <Route path="style-quiz" element={<PageWrapper><StyleQuiz /></PageWrapper>} />
           <Route path="stylist" element={<PageWrapper><StylistPage /></PageWrapper>} />
+          <Route path="compare" element={<PageWrapper><ComparePage /></PageWrapper>} />
           <Route path="appointment" element={<PageWrapper><AppointmentPage /></PageWrapper>} />
           <Route path="timeline" element={<PageWrapper><WeddingTimeline /></PageWrapper>} />
           <Route path="wedding-checklist" element={<PageWrapper><WeddingChecklist /></PageWrapper>} />
