@@ -15,6 +15,7 @@ const SERVICE_TYPES = [
   { value: 'evening', labelKey: 'appointment.service_evening', icon: '👗' },
   { value: 'rental', labelKey: 'appointment.service_rental', icon: '✨' },
   { value: 'alterations', labelKey: 'appointment.service_alterations', icon: '🪡' },
+  { value: 'video', labelKey: 'appointment.service_video', icon: '🎥' },
 ];
 
 const TIME_SLOTS = [
@@ -76,7 +77,7 @@ export default function AppointmentPage() {
     phone: '',
     date: '',
     time: '',
-    service_type: incomingGowns.some(g => g.intent === 'rent') ? 'rental' : incomingGowns.length ? 'bridal' : '',
+    service_type: new URLSearchParams(location.search).get('service') === 'video' ? 'video' : incomingGowns.some(g => g.intent === 'rent') ? 'rental' : incomingGowns.length ? 'bridal' : '',
     notes: gownNames.length ? `Interested in: ${gownNames.join(', ')}` : '',
   }));
 
@@ -306,6 +307,9 @@ export default function AppointmentPage() {
                 </div>
                 {error && <p role="alert" className="text-red-600 text-sm mt-4 font-medium">{error}</p>}
                 <p className="text-micro text-stone-500 italic mt-4 leading-relaxed">{t('contact.response_promise')}</p>
+                {form.service_type === 'video' && (
+                  <p className="font-body text-sm text-stone-600 border border-brass/40 bg-ivory p-4 mt-6">{t('appointment.video_note')}</p>
+                )}
                 <button onClick={() => { if (form.name && form.email && form.service_type) { setError(''); setStep(2); } else setError(t('appointment.fill_all')); }} className="btn-luxury mt-8 w-full md:w-auto">{t('appointment.continue_scheduling')}</button>
                 <p className="text-micro text-stone-500 italic mt-4 text-center md:text-start">{t('appointment.or_whatsapp')}</p>
               </motion.div>
