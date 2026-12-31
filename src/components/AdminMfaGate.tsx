@@ -19,6 +19,7 @@ export default function AdminMfaGate({ children }: { children: ReactNode }) {
   const [secret, setSecret] = useState('');
   const [code, setCode] = useState('');
   const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     if (!isSupabaseConfigured) {
@@ -51,8 +52,13 @@ export default function AdminMfaGate({ children }: { children: ReactNode }) {
   }, []);
 
   const startEnroll = async () => {
-    setError('');
+    setError(''); setBusy(true);
     try {
+      // Clear stale unverified factors from earlier attempts (they block re-enroll).
+      const { data: existing } = await supabase.auth.mfa.listFactors();
+      for (const f of existing?.all ?? []) {
+        if (f.status !== 'verified') await supabase.auth.mfa.unenroll({ factorId: f.id });
+      }
       const { data, error } = await supabase.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Atelier owner' });
       if (error) throw error;
       setFactorId(data.id);
@@ -60,8 +66,8 @@ export default function AdminMfaGate({ children }: { children: ReactNode }) {
       setStage('enrolling');
     } catch (e: any) {
       setError(e.message || 'Enrollment failed.');
-      setStage('error');
-    }
+      setStage('needed');
+    } finally { setBusy(false); }
   };
 
   const confirmEnroll = async () => {
@@ -69,7 +75,7 @@ export default function AdminMfaGate({ children }: { children: ReactNode }) {
       setError('Enter the 6-digit code from your authenticator app.');
       return;
     }
-    setError('');
+    setError(''); setBusy(true);
     try {
       const challenge = await supabase.auth.mfa.challenge({ factorId });
       if (challenge.error) throw challenge.error;
@@ -84,7 +90,7 @@ export default function AdminMfaGate({ children }: { children: ReactNode }) {
       setSecret('');
     } catch (e: any) {
       setError(e.message || 'Verification failed. Try again.');
-    }
+    } finally { setBusy(false); }
   };
 
   const verifySession = async () => {
@@ -164,8 +170,8 @@ export default function AdminMfaGate({ children }: { children: ReactNode }) {
             <p className="font-mono text-sm bg-stone-100 border border-stone-200 px-4 py-3 mb-4 break-all select-all">{secret}</p>
             <p className="font-body text-stone-500 text-xs mb-6">Account: Riman Fashion (owner)</p>
             <CodeInput code={code} setCode={setCode} />
-            {error && <p className="text-micro text-terracotta-dark uppercase tracking-widest mt-4">{error}</p>}
-            <button onClick={confirmEnroll} className="btn-luxury w-full mt-6">Verify &amp; finish</button>
+            {error && <p role="alert" className="text-sm font-bold text-red-700 bg-red-50 border border-red-200 px-4 py-3 mt-4">{error}</p>}
+            <button onClick={confirmEnroll} disabled={busy} className="btn-luxury w-full mt-6 disabled:opacity-60">{busy ? 'Verifying…' : 'Verify & finish'}</button>
           </>
         )}
         {(stage === 'verifying' || stage === 'error') && (
@@ -174,7 +180,7 @@ export default function AdminMfaGate({ children }: { children: ReactNode }) {
               Enter the current 6-digit code from your authenticator app.
             </p>
             <CodeInput code={code} setCode={setCode} />
-            {error && <p className="text-micro text-terracotta-dark uppercase tracking-widest mt-4">{error}</p>}
+            {error && <p role="alert" className="text-sm font-bold text-red-700 bg-red-50 border border-red-200 px-4 py-3 mt-4">{error}</p>}
             <button onClick={verifySession} className="btn-luxury w-full mt-6">Verify</button>
           </>
         )}
