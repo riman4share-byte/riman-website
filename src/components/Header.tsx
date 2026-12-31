@@ -29,6 +29,7 @@ const PRIMARY_LINKS: NavItem[] = [
   { path: '/collections', key: 'nav.collections' },
   { path: '/gallery', key: 'nav.gallery' },
   { path: '/style-quiz', key: 'nav.style_quiz' },
+  { path: '/stylist', key: 'nav.stylist' },
   { path: '/about', key: 'nav.about' },
 ];
 
@@ -48,6 +49,7 @@ const DRAWER_GROUPS: { titleKey: string; links: NavItem[] }[] = [
     links: [
       { path: '/gallery', key: 'nav.gallery' },
       { path: '/style-quiz', key: 'nav.style_quiz', icon: Compass },
+      { path: '/stylist', key: 'nav.stylist', icon: Compass },
       { path: '/about', key: 'nav.about' },
     ],
   },
