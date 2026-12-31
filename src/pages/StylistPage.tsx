@@ -130,7 +130,7 @@ export default function StylistPage() {
               <a href={`https://wa.me/${wa}?text=${waText}`} target="_blank" rel="noopener noreferrer" className="btn-luxury inline-block">
                 {ar ? 'أرسلي اختياري عبر واتساب' : 'Send my selection on WhatsApp'}
               </a>
-              <p><Link to="/appointment" className="font-label text-micro tracking-[0.25em] uppercase text-terracotta-dark underline underline-offset-4">{ar ? 'أو احجزي معاينة خاصة' : 'Or book a private viewing'}</Link></p>
+              <p><Link to="/appointment?service=video" className="font-label text-micro tracking-[0.25em] uppercase text-terracotta-dark underline underline-offset-4">{ar ? 'أو احجزي معاينة خاصة بالفيديو' : 'Or book a video private viewing'}</Link></p>
             </div>
           </section>
         )}
