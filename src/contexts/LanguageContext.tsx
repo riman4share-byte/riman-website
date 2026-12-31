@@ -657,7 +657,7 @@ const translations: Record<Language, Record<string, string>> = {
     'appointment.time_label': 'Time',
     'appointment.booked': 'Booking Confirmed',
     'appointment.thank_you': 'Thank you',
-    'appointment.appointment_booked_for': 'appointment is booked for',
+    'appointment.appointment_booked_for': 'Your appointment is booked for',
     'appointment.at': 'at',
     'appointment.confirmation_sent': 'A confirmation will be sent to',
     'appointment.our_team_reach': 'Our team will reach out to confirm details.',
