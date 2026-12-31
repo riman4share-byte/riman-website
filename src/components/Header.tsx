@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
-import { Heart, User, ShoppingBag, Menu, X, Globe, Search, Sparkles, ChevronRight, Calendar, Scissors, HelpCircle, Phone, BookOpen, MessageCircle, Instagram, MapPin } from 'lucide-react';
+import { Heart, User, ShoppingBag, Menu, X, Globe, Search, Compass, ChevronRight, Calendar, Scissors, HelpCircle, Phone, BookOpen, MessageCircle, Instagram, MapPin } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '../lib/utils';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -47,7 +47,7 @@ const DRAWER_GROUPS: { titleKey: string; links: NavItem[] }[] = [
     titleKey: 'header.atelier',
     links: [
       { path: '/gallery', key: 'nav.gallery' },
-      { path: '/style-quiz', key: 'nav.style_quiz', icon: Sparkles },
+      { path: '/style-quiz', key: 'nav.style_quiz', icon: Compass },
       { path: '/about', key: 'nav.about' },
     ],
   },
