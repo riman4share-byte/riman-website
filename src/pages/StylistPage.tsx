@@ -21,6 +21,10 @@ export default function StylistPage() {
   const [budget, setBudget] = useState(5000);
   const [style, setStyle] = useState('');
   const [size, setSize] = useState('');
+  const [bust, setBust] = useState(92);
+  const [waist, setWaist] = useState(74);
+  const [hip, setHip] = useState(98);
+  const measuredSize = (() => { const m = Math.max(bust, waist + 18, hip - 6); return m <= 86 ? 'XS' : m <= 92 ? 'S' : m <= 98 ? 'M' : m <= 106 ? 'L' : 'XL'; })();
   const [results, setResults] = useState<Product[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
@@ -107,7 +111,20 @@ export default function StylistPage() {
             </div>
           </div>
           <div>
-            <p className="font-label text-micro tracking-[0.25em] uppercase text-stone-600 mb-3">{ar ? '٤ · المقاس' : '4 · Size'}</p>
+            <p className="font-label text-micro tracking-[0.25em] uppercase text-stone-600 mb-3">{ar ? '٤ · مقاسك؟ حرّكي المقاسات' : "4 · What's your size? Slide your measurements"}</p>
+            {([['bust', ar ? 'الصدر' : 'Bust', bust, setBust, 76, 120], ['waist', ar ? 'الخصر' : 'Waist', waist, setWaist, 58, 104], ['hip', ar ? 'الورك' : 'Hip', hip, setHip, 82, 126]] as const).map(([key, label, val, setter, min, max]) => (
+              <div key={key} className="flex items-center gap-4 mb-3">
+                <label htmlFor={`measure-${key}`} className="font-body text-sm text-stone-600 w-16">{label}</label>
+                <input id={`measure-${key}`} type="range" min={min} max={max} value={val} onChange={(e) => { setter(Number(e.target.value)); setSize(''); }} className="flex-1 accent-[#b45309]" />
+                <span className="font-mono text-sm text-stone-800 w-16 text-end">{val} cm</span>
+              </div>
+            ))}
+            <button onClick={() => setSize(measuredSize)} className="font-label text-micro tracking-[0.25em] uppercase text-terracotta-dark underline underline-offset-4 min-h-[44px]">
+              {ar ? `مقاسك الموصى به ${measuredSize} — اعتمديه` : `Your recommended size is ${measuredSize} — apply it`}
+            </button>
+          </div>
+          <div>
+            <p className="font-label text-micro tracking-[0.25em] uppercase text-stone-600 mb-3">{ar ? 'أو اختاري مباشرة' : 'Or choose directly'}</p>
             <div className="flex flex-wrap gap-2">
               {['XS', 'S', 'M', 'L', 'XL'].map((s) => (
                 <button key={s} onClick={() => setSize(size === s ? '' : s)} aria-pressed={size === s} className={chip(size === s)}>{s}</button>
@@ -130,6 +147,7 @@ export default function StylistPage() {
               <a href={`https://wa.me/${wa}?text=${waText}`} target="_blank" rel="noopener noreferrer" className="btn-luxury inline-block">
                 {ar ? 'أرسلي اختياري عبر واتساب' : 'Send my selection on WhatsApp'}
               </a>
+              <p><Link to={results.length >= 2 ? `/compare?a=${results[0].id}&b=${results[1].id}` : '/compare'} className="font-label text-micro tracking-[0.25em] uppercase text-terracotta-dark underline underline-offset-4">{ar ? 'قارني أول فستانين' : 'Compare the first two'}</Link></p>
               <p><Link to="/appointment?service=video" className="font-label text-micro tracking-[0.25em] uppercase text-terracotta-dark underline underline-offset-4">{ar ? 'أو احجزي معاينة خاصة بالفيديو' : 'Or book a video private viewing'}</Link></p>
             </div>
           </section>
