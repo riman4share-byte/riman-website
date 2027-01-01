@@ -120,7 +120,9 @@ export default function ProductCard({ product, lookNumber }: ProductCardProps) {
           aria-pressed={saved}
           className="absolute top-1 end-1 z-20 flex h-11 w-11 items-center justify-center text-ivory drop-shadow-[0_1px_6px_rgba(22,21,19,0.55)] transition-colors hover:text-terracotta-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
         >
-          <Heart className={cn("h-[18px] w-[18px]", saved && "fill-current text-terracotta-light")} strokeWidth={1.5} />
+          <motion.span key={String(saved)} initial={reducedMotion ? false : { scale: saved ? 0.4 : 1 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 500, damping: 14 }} className="inline-flex">
+            <Heart className={cn("h-[18px] w-[18px] transition-colors duration-300", saved && "fill-current text-terracotta-light")} strokeWidth={1.5} />
+          </motion.span>
         </button>
 
         {/* Desktop only: one quiet underlined link, no bar */}
@@ -160,13 +162,16 @@ export default function ProductCard({ product, lookNumber }: ProductCardProps) {
                     aria-pressed={priceMode === mode}
                     onClick={(e) => { e.preventDefault(); e.stopPropagation(); setPriceMode(mode); }}
                     className={cn(
-                      'min-h-[44px] border-b pb-0.5 text-[11px] tracking-[0.24em] uppercase transition-colors duration-300',
+                      'relative min-h-[44px] pb-0.5 text-[11px] tracking-[0.24em] uppercase transition-colors duration-300',
                       priceMode === mode
-                        ? 'border-brass text-stone-900'
-                        : 'border-transparent text-stone-600 hover:text-terracotta-dark'
+                        ? 'text-stone-900'
+                        : 'text-stone-600 hover:text-terracotta-dark'
                     )}
                   >
                     {mode === 'rent' ? t('product.rent') : t('product.purchase')}
+                    {priceMode === mode && (
+                      <motion.span layoutId={`price-tab-${product.id}`} className="absolute inset-x-0 -bottom-px h-px bg-brass" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />
+                    )}
                   </button>
                 ))}
               </div>

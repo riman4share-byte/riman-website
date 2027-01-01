@@ -76,6 +76,20 @@ export default function PrivacyPage() {
 
           <ScrollReveal>
             <section>
+              <h2 className="font-heading text-lg text-stone-800 tracking-wider uppercase mb-4">{t('privacy.section_8_title')}</h2>
+              <p>{t('privacy.section_8_body')}</p>
+            </section>
+          </ScrollReveal>
+
+          <ScrollReveal>
+            <section>
+              <h2 className="font-heading text-lg text-stone-800 tracking-wider uppercase mb-4">{t('privacy.section_9_title')}</h2>
+              <p>{t('privacy.section_9_body')}</p>
+            </section>
+          </ScrollReveal>
+
+          <ScrollReveal>
+            <section>
               <h2 className="font-heading text-lg text-stone-800 tracking-wider uppercase mb-4">{t('privacy.contact_title')}</h2>
               <p>{t('privacy.contact_body')}</p>
               <p className="mt-2">{t('privacy.contact_info')}</p>

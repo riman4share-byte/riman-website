@@ -348,7 +348,9 @@ export default function Header() {
               {t('cta.appointment')}
             </LiquidButton>
           </span>
-          <button
+          <motion.button
+            whileTap={{ scaleX: 0.88, scaleY: 1.12 }}
+            transition={{ type: 'spring', stiffness: 520, damping: 16 }}
             onClick={() => setLanguage(language === 'en' ? 'ar' : 'en')}
             className={cn(
               'flex items-center gap-1.5 font-label text-[11px] uppercase tracking-[0.1em]',
@@ -359,7 +361,7 @@ export default function Header() {
           >
             <Globe className="w-[18px] h-[18px] shrink-0" strokeWidth={1.5} aria-hidden="true" />
             <span className="hidden xl:inline">{language === 'en' ? 'عربي' : 'EN'}</span>
-          </button>
+          </motion.button>
 
           <span className="w-px h-4 bg-current opacity-20 mx-1" aria-hidden="true" />
 
