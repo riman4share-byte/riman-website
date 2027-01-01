@@ -2,51 +2,52 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useLanguage } from '../../contexts/LanguageContext';
 
 /**
- * Dress anatomy — untouched photograph beside a quiet numbered detail list.
- * Nothing drawn on the gown, nothing sliced.
+ * Exploded dress — static separated bands of one photograph, aligned on the
+ * same axis with clean gaps. No movement, head and face never sliced.
+ * Image is 716x1278; bands are percentages of its height.
  */
-const POINTS = [
-  { en: 'Hand-beaded bodice', ar: 'جسم مطرز يدويًا', noteEn: 'Beading placed stitch by stitch in the atelier.', noteAr: 'تطريز يوضع غرزة بغرزة في المشغل.' },
-  { en: 'Crystal waistline', ar: 'خصر كريستالي', noteEn: 'A defined waist that carries the silhouette.', noteAr: 'خصر محدد يحمل شكل الفستان.' },
-  { en: 'Layered tulle skirt', ar: 'تنورة تول متعددة الطبقات', noteEn: 'Layers built for movement, not weight.', noteAr: 'طبقات مصممة للحركة لا للثقل.' },
-  { en: 'Cathedral train', ar: 'ذيل كاتدرائية', noteEn: 'Length that follows her down the aisle.', noteAr: 'طول يرافقها في الممر.' },
+const BANDS = [
+  { en: 'Hand-beaded bodice', ar: 'جسم مطرز يدويًا', from: 0, to: 40 },
+  { en: 'Crystal waistline', ar: 'خصر كريستالي', from: 40, to: 58 },
+  { en: 'Layered tulle skirt', ar: 'تنورة تول متعددة الطبقات', from: 58, to: 84 },
+  { en: 'Cathedral train', ar: 'ذيل كاتدرائية', from: 84, to: 100 },
 ];
+const IMG_RATIO = 1278 / 716; // height / width
 
 export default function ExplodedDress({ src }: { src: string }) {
   const { isRtl } = useLanguage();
   const reduced = useReducedMotion();
   return (
-    <div className="grid gap-8 md:grid-cols-2 md:gap-12 items-center max-w-4xl">
-      <div className="relative overflow-hidden">
-        <img
-          src={src}
-          alt={isRtl ? 'فستان زفاف ريمان فاشون' : 'Riman Fashion bridal gown'}
-          loading="lazy"
-          className="photo-enhance block w-full h-auto"
-        />
-      </div>
-      <ol className="divide-y divide-stone-300/70">
-        {POINTS.map((p, i) => (
-          <motion.li
-            key={p.en}
-            initial={reduced ? false : { opacity: 0, y: 14 }}
+    <div className="max-w-md mx-auto md:mx-0">
+      {BANDS.map((b, i) => {
+        const bandH = ((b.to - b.from) / 100) * IMG_RATIO; // in width units
+        return (
+          <motion.figure
+            key={b.en}
+            initial={reduced ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-10% 0px' }}
-            transition={{ duration: 0.6, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="flex gap-5 py-5 first:pt-0 last:pb-0"
+            viewport={{ once: true, margin: '-8% 0px' }}
+            transition={{ duration: 0.65, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="relative overflow-hidden mb-2.5 last:mb-0"
+            style={{ aspectRatio: `1 / ${bandH}` }}
           >
-            <span className="font-heading text-2xl text-brass leading-none pt-0.5">{String(i + 1).padStart(2, '0')}</span>
-            <span>
-              <span className="block font-label text-[11px] tracking-[0.28em] uppercase text-stone-900">
-                {isRtl ? p.ar : p.en}
-              </span>
-              <span className="mt-1.5 block font-editorial italic text-stone-500">
-                {isRtl ? p.noteAr : p.noteEn}
-              </span>
-            </span>
-          </motion.li>
-        ))}
-      </ol>
+            <img
+              src={src}
+              alt={i === 0 ? (isRtl ? 'فستان زفاف ريمان فاشون' : 'Riman Fashion bridal gown') : ''}
+              loading="lazy"
+              className="photo-enhance absolute left-0 w-full"
+              style={{
+                top: `${-(b.from / (b.to - b.from)) * 100}%`,
+                height: `${(100 / (b.to - b.from)) * 100}%`,
+                objectFit: 'cover',
+              }}
+            />
+            <figcaption className="absolute bottom-2.5 end-2.5 bg-onyx/60 px-2.5 py-1.5 font-label text-micro tracking-[0.24em] uppercase text-ivory">
+              {isRtl ? b.ar : b.en}
+            </figcaption>
+          </motion.figure>
+        );
+      })}
     </div>
   );
 }
