@@ -18,13 +18,10 @@ import LiquidButton from '../motion/LiquidButton';
  * on the end side so the headline breathes in negative space, mobile is
  * full-bleed. The old 17MB 3-panel video is no longer referenced.
  */
-const HERO_CLIPS = [
-  { src: '/assets/rimanfashion_3693365499263666902_227867687_2025-08-06.mp4', start: 1 },
-  { src: '/assets/rimanfashion_3671634217794335581_227867687_2025-07-07.mp4', start: 1 },
-  { src: '/assets/rimanfashion_3661463055366070525_227867687_2025-06-23.mp4', start: 1 },
-];
-const CLIP_SECONDS = 5;
-const HERO_POSTER = '/assets/rimanfashion_3475218855592081083_227867687_2_2024-10-09.jpg';
+// One sharp clip on loop — switching clips every 5s caused reload lag and
+// pixelated stalls on slow connections. 718x1278, ~1.1MB.
+const HERO_CLIP = '/assets/rimanfashion_3671634217794335581_227867687_2025-07-07.mp4';
+const HERO_POSTER = '/assets/rimanfashion_3671634217794335581_227867687_1_2025-07-07.jpg';
 
 function posterOnly() {
   if (typeof window === 'undefined') return true;
@@ -39,7 +36,6 @@ export default function HeroSection21st() {
   const { t, language } = useLanguage();
   const sectionRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [clip, setClip] = useState(0);
   const [visible, setVisible] = useState(false); // video faded in
   const [enabled, setEnabled] = useState(false);
 
@@ -67,12 +63,7 @@ export default function HeroSection21st() {
     io.observe(section);
     document.addEventListener('visibilitychange', sync);
     return () => { io.disconnect(); document.removeEventListener('visibilitychange', sync); };
-  }, [enabled, clip]);
-
-  const advance = () => {
-    setVisible(false);
-    window.setTimeout(() => setClip((c) => (c + 1) % HERO_CLIPS.length), 450);
-  };
+  }, [enabled]);
 
   return (
     <section ref={sectionRef} id="hero" className="relative min-h-[92svh] flex items-end bg-onyx overflow-hidden">
@@ -80,7 +71,7 @@ export default function HeroSection21st() {
           Logical start/end so Arabic RTL mirrors the composition. */}
       <div className="absolute inset-0 md:start-auto md:w-[54%]">
         <img
-          className="absolute inset-0 w-full h-full object-cover object-[center_22%] ken-burns-slow"
+          className="absolute inset-0 w-full h-full object-cover object-[center_22%]"
           src={HERO_POSTER}
           alt={language === 'ar' ? 'عروس من ريمان للأزياء في الشارقة' : 'Riman bride in Sharjah'}
           loading="eager"
@@ -89,23 +80,18 @@ export default function HeroSection21st() {
         />
         {enabled && (
           <video
-            key={HERO_CLIPS[clip].src}
             ref={videoRef}
             className={`absolute inset-0 w-full h-full object-cover object-[center_22%] transition-opacity duration-700 ${visible ? 'opacity-100' : 'opacity-0'}`}
-            src={HERO_CLIPS[clip].src}
+            src={HERO_CLIP}
             autoPlay
             muted
             playsInline
-            preload="metadata"
+            preload="auto"
+            loop
             disablePictureInPicture
             aria-hidden="true"
             tabIndex={-1}
-            onLoadedMetadata={(e) => { e.currentTarget.currentTime = HERO_CLIPS[clip].start; }}
-            onCanPlay={(e) => { e.currentTarget.playbackRate = 0.85; e.currentTarget.play().catch(() => {}); setVisible(true); }}
-            onTimeUpdate={(e) => {
-              if (e.currentTarget.currentTime >= HERO_CLIPS[clip].start + CLIP_SECONDS) advance();
-            }}
-            onEnded={advance}
+            onCanPlayThrough={(e) => { e.currentTarget.playbackRate = 0.85; e.currentTarget.play().catch(() => {}); setVisible(true); }}
             onError={() => setEnabled(false)}
           />
         )}

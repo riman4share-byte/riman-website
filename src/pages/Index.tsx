@@ -73,7 +73,7 @@ export default function Index() {
               text={t('atelier.body')}
               className="font-body text-stone-600 leading-loose max-w-2xl"
             />
-            <div className="pe-36 md:pe-56 py-10">
+            <div className="py-10">
               <ExplodedDress src="/assets/rimanfashion_3640433975103420052_227867687_1_2025-05-25.jpg" />
             </div>
           </div>
