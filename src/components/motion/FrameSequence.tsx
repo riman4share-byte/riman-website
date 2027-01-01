@@ -5,7 +5,6 @@ type Caption = { text: string; at: number };
 
 const FRAME_COUNT = 131;
 const DESKTOP_DIR = '/media/frames/frame_%04d.jpg';
-const MOBILE_DIR = '/media/frames-mobile/frame_%04d.jpg';
 const POSTER = '/assets/rimanfashion_3669200303742063641_227867687_1_2025-07-04.jpg';
 
 function frameUrl(dir: string, i: number) {
@@ -18,7 +17,8 @@ function dataSaver() {
 }
 
 /**
- * Pinned canvas scroll-scrub. 131 frames @8fps, 720px desktop / 360px mobile.
+ * Pinned canvas scroll-scrub. 131 frames @8fps, 720px everywhere
+ * (360px mobile frames looked pixelated full-screen; mobile loads every 2nd).
  * First frame paints instantly; the rest preload in idle time. DPR-aware.
  * Static poster fallback: mobile, reduced-motion, save-data, 2G.
  */
@@ -29,7 +29,9 @@ export default function FrameSequence({ captions = [] }: { captions?: Caption[] 
   const framesRef = useRef<HTMLImageElement[]>([]);
   const [fallback, setFallback] = useState(false);
   const [progress, setProgress] = useState(0);
-  const dir = typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches ? MOBILE_DIR : DESKTOP_DIR;
+  const isMobile = typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches;
+  const dir = DESKTOP_DIR;
+  const step = isMobile ? 2 : 1;
 
   useEffect(() => {
     if (reduced || dataSaver()) { setFallback(true); }
@@ -79,19 +81,20 @@ export default function FrameSequence({ captions = [] }: { captions?: Caption[] 
       img.src = frameUrl(dirRef.current, i);
       framesRef.current[i] = img;
       if (i === currentRef.current) draw(img);
-      const step = () => preload(i + 1);
+      const next = () => preload(i + step);
       const w = window as any;
-      if (w.requestIdleCallback) idle = w.requestIdleCallback(step, { timeout: 1000 });
-      else setTimeout(step, 16);
+      if (w.requestIdleCallback) idle = w.requestIdleCallback(next, { timeout: 1000 });
+      else setTimeout(next, 16);
     };
-    preload(1);
+    preload(step);
 
     const onScroll = () => {
       const rect = section.getBoundingClientRect();
       const total = section.offsetHeight - window.innerHeight;
       const p = Math.min(1, Math.max(0, -rect.top / (total || 1)));
       setProgress(p);
-      const idx = Math.min(FRAME_COUNT - 1, Math.round(p * (FRAME_COUNT - 1)));
+      const raw = Math.min(FRAME_COUNT - 1, Math.round(p * (FRAME_COUNT - 1)));
+      const idx = Math.min(FRAME_COUNT - 1, Math.round(raw / step) * step);
       if (idx !== currentRef.current) {
         currentRef.current = idx;
         const img = framesRef.current[idx];
