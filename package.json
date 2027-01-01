@@ -14,6 +14,12 @@
     "mcp": "npx @playwright/mcp --port 8939"
   },
   "dependencies": {
+    "@fontsource/amiri": "^6.0.2",
+    "@fontsource/archivo": "^6.0.3",
+    "@fontsource/cairo": "^6.0.0",
+    "@fontsource/ibm-plex-sans-arabic": "^6.0.1",
+    "@fontsource/newsreader": "^6.0.3",
+    "@fontsource/prata": "^6.0.1",
     "@google/model-viewer": "^4.2.0",
     "@gsap/react": "^2.1.2",
     "@hookform/resolvers": "^5.2.2",
