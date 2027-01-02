@@ -130,6 +130,14 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     description: 'Search the complete Riman Fashion collection for the perfect bridal or evening ensemble.',
     noIndex: true,
   },
+  '/stylist': {
+    title: 'Atelier Stylist | Riman Fashion',
+    description: 'Answer four questions and the Riman atelier stylist matches real dresses free on your wedding date.',
+  },
+  '/compare': {
+    title: 'Compare Dresses | Riman Fashion',
+    description: 'Compare two Riman Fashion gowns side by side — rental, purchase, fabric and sizes.',
+  },
   '/privacy': {
     title: 'Privacy Policy | Riman Fashion',
     description: 'Riman Fashion privacy policy — how we protect and handle your personal information.',

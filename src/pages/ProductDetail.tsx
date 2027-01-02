@@ -1,6 +1,6 @@
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useState, useMemo, useRef, MouseEvent, Suspense, useEffect } from 'react';
-import { ShoppingBag, Heart, ChevronRight, ChevronLeft, ChevronDown, Share2, Ruler, ShieldCheck, Truck, Search, Star, CheckCircle2, X, Calendar, Info, Loader2, RotateCcw, Box, Sparkles, MessageCircle, Gem, Wind } from 'lucide-react';
+import { ShoppingBag, Heart, ChevronRight, ChevronLeft, ChevronDown, Share2, Ruler, ShieldCheck, Truck, Search, Star, CheckCircle2, X, Calendar, Info, Loader2, RotateCcw, Box, MessageCircle, Gem, Wind } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { products } from '../data/products';
 import { formatPrice, cn, categoryToSlug } from '../lib/utils';
@@ -392,7 +392,7 @@ export default function ProductDetail() {
                   <span className="text-micro text-stone-700 font-medium tracking-wide">{translateProductValue('fabric', product.fabric, language) || t('product.fabric_default')}</span>
                 </div>
                 <div className="flex flex-col items-center gap-1.5 py-3 border-x border-stone-100">
-                  <Sparkles className="w-4 h-4 text-terracotta-dark" />
+                  <Gem className="w-4 h-4 text-terracotta-dark" />
                   <span className="text-micro text-stone-600 uppercase tracking-widest font-bold">{t('product.silhouette')}</span>
                   <span className="text-micro text-stone-700 font-medium tracking-wide">{translateProductValue('silhouette', product.silhouette, language) || translateProductValue('category', product.category, language)}</span>
                 </div>
@@ -563,12 +563,12 @@ export default function ProductDetail() {
                 <div className="flex flex-col sm:flex-row gap-3">
                   <div className="flex-1 flex flex-col gap-2">
                     <button onClick={reserveViewing} className="w-full btn-luxury flex items-center justify-center gap-3">
-                      <Sparkles className="w-4 h-4" />
+                      <Gem className="w-4 h-4" />
                       {t('product.reserve_viewing')}
                     </button>
                     {tryOnEligible && (
                       <button onClick={() => setShowTryOn(true)} className="w-full btn-luxury-outline !py-3 flex items-center justify-center gap-3">
-                        <Sparkles className="w-4 h-4" />
+                        <Gem className="w-4 h-4" />
                         {t('tryon.button')}
                       </button>
                     )}
@@ -944,12 +944,12 @@ export default function ProductDetail() {
         <div className="fixed bottom-0 left-0 right-0 z-50 bg-ivory border-t border-stone-200 p-4 flex items-center gap-4 lg:hidden">
           <div className="flex-1 min-w-0">
             <p className="font-heading text-micro tracking-wider uppercase text-stone-800 truncate">{productName}</p>
-            <p className="font-heading text-sm text-terracotta-dark"><span className="text-micro font-body text-stone-600 uppercase tracking-wider me-1">{t('pricing.from')}</span>{formatPrice(isSale ? (product.salePrice || 0) : (isRent ? (product.rentalPrice || 0) : 0))}</p>
+            <p className="font-heading text-sm text-terracotta-dark"><span className="text-micro font-body text-stone-600 uppercase tracking-wider me-1">{t('pricing.from')}</span>{formatPrice(purchaseMode === 'rent' && isRent ? (product.rentalPrice || 0) : (product.salePrice || product.rentalPrice || 0))}</p>
           </div>
           <div className="flex flex-col gap-1.5 shrink-0">
             {tryOnEligible && (
               <button onClick={() => setShowTryOn(true)} className="btn-luxury-outline !py-2.5 !px-5 text-micro flex items-center justify-center gap-2 whitespace-nowrap">
-                <Sparkles className="w-3.5 h-3.5" />
+                <Gem className="w-3.5 h-3.5" />
                 {t('tryon.button')}
               </button>
             )}
@@ -962,7 +962,7 @@ export default function ProductDetail() {
               {t('nav.whatsapp')}
             </a>
             <button onClick={reserveViewing} className="btn-luxury-outline !py-2.5 !px-5 text-micro flex items-center justify-center gap-2 whitespace-nowrap">
-              <Sparkles className="w-3.5 h-3.5" />
+              <Gem className="w-3.5 h-3.5" />
               {t('product.reserve_viewing')}
             </button>
             <button onClick={handleAddToCart} disabled={isAddingToCart} className="btn-luxury-outline !py-2.5 !px-5 text-micro flex items-center justify-center gap-2 whitespace-nowrap">

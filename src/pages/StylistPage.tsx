@@ -5,6 +5,7 @@ import { useSettings } from '../contexts/SettingsContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { fetchBookedDates } from '../services/rentals';
 import ProductCard from '../components/ProductCard';
+import SplitReveal from '../components/motion/SplitReveal';
 import { Product } from '../types';
 
 /**
@@ -84,7 +85,7 @@ export default function StylistPage() {
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-12">
           <h1 className="heading-editorial text-stone-600 text-sm mb-3">{ar ? 'مصمّم الأتيليه' : 'Atelier Stylist'}</h1>
-          <p className="font-heading text-4xl text-stone-800">{ar ? 'دعينا نجد فستانك' : 'Let us find your dress'}</p>
+          <SplitReveal as="p" className="font-heading text-4xl text-stone-800">{ar ? 'دعينا نجد فستانك' : 'Let us find your dress'}</SplitReveal>
           <div className="w-12 h-px bg-terracotta mx-auto mt-6" />
           <p className="font-body text-stone-600 mt-6 max-w-xl mx-auto">
             {ar ? 'أجيبي عن أربعة أسئلة، ونطابق فساتين حقيقية من مجموعتنا متاحة في تاريخ زفافك.' : 'Answer four questions. We match real dresses from our collection, free on your wedding date.'}

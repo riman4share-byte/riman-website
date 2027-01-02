@@ -3,6 +3,7 @@ import { ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useData } from '../contexts/DataContext';
 import { useLanguage } from '../contexts/LanguageContext';
+import SplitReveal from '../components/motion/SplitReveal';
 import { ProductGridSkeleton } from '../components/Skeleton';
 import type { Product } from '../types';
 
@@ -18,7 +19,7 @@ const DISTINCT_FALLBACKS: Record<string, string> = {
   couture: '/assets/rimanfashion_3689099455082854747_6730733643_1_2025-07-31.jpg',
   rental: '/assets/rimanfashion_3669200303742063641_227867687_1_2025-07-04.jpg',
   accessories: '/assets/rimanfashion_3668024712984663829_6730733643_1_2025-07-02.jpg',
-  jewelry: '/assets/rimanfashion_3705450535693995034_353452888_1_2025-08-23.jpg',
+  jewelry: '/images/alterations-detail.jpg',
   all: '/assets/rimanfashion_3678245315913995332_6730733643_1_2025-07-16.jpg',
 };
 const FALLBACK_IMAGE = DISTINCT_FALLBACKS.all;
@@ -93,9 +94,9 @@ export default function CollectionsPage() {
             <span>/</span>
             <span className="text-stone-800 font-medium">{t('nav.collections')}</span>
           </nav>
-          <h1 className="font-heading text-4xl md:text-5xl text-stone-800 tracking-wider uppercase mb-4 leading-tight">
+          <SplitReveal as="h1" className="font-heading text-4xl md:text-5xl text-stone-800 tracking-wider uppercase mb-4 leading-tight">
             {t('collections.title')}
-          </h1>
+          </SplitReveal>
           <p className="text-stone-600 font-body text-base tracking-wide max-w-2xl italic leading-relaxed">
             {t('collections.subtitle')}
           </p>
