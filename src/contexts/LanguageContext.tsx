@@ -67,6 +67,10 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Salon chapters
     'chapter.atelier': "L'Atelier",
+    'refract.eyebrow': 'The Fitting Room',
+    'refract.title': 'Behind the glass, your gown is waiting',
+    'refract.hint': 'Move your finger across the glass',
+    'refract.cta': 'Book a private viewing',
     'chapter.silhouettes': 'Les Silhouettes',
     'chapter.savoir_faire': 'Le Savoir-Faire',
     'invitation.line': 'Continue the conversation — request a private viewing.',
@@ -1037,6 +1041,10 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Salon chapters
     'chapter.atelier': 'الأتيليه',
+    'refract.eyebrow': 'غرفة القياس',
+    'refract.title': 'خلف الزجاج، فستانك في انتظارك',
+    'refract.hint': 'مرّري إصبعك على الزجاج',
+    'refract.cta': 'احجزي معاينة خاصة',
     'chapter.silhouettes': 'القصات',
     'chapter.savoir_faire': 'الحرفية',
     'invitation.line': 'أكمِل الحوار — اطلب زيارة خاصة.',
