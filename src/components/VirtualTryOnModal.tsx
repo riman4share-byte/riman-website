@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { Loader2, Sparkles, X, ShoppingBag, CheckCircle2 } from 'lucide-react';
+import { Loader2, Gem, X, ShoppingBag, CheckCircle2 } from 'lucide-react';
 import { useScrollLock } from '../hooks/useScrollLock';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
@@ -442,7 +442,7 @@ export function VirtualTryOnModal({ product, isOpen, onClose }: Props) {
                   disabled={!photoDataUrl || !hasGarments || busy}
                   className="btn-luxury w-full !py-3 flex items-center justify-center gap-3 disabled:opacity-40 disabled:cursor-not-allowed"
                 >
-                  <Sparkles className="w-4 h-4" />
+                  <Gem className="w-4 h-4" />
                   {t('tryon.generate')}
                 </button>
               </div>

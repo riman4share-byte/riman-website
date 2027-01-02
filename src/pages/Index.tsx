@@ -16,6 +16,7 @@ import FrameSequence from '../components/motion/FrameSequence';
 import SplitReveal from '../components/motion/SplitReveal';
 import SilkImage from '../components/motion/SilkImage';
 import ExplodedDress from '../components/motion/ExplodedDress';
+import RefractGlass from '../components/motion/RefractGlass';
 import LiquidButton from '../components/motion/LiquidButton';
 
 const DISCIPLINES = [
@@ -76,6 +77,25 @@ export default function Index() {
             <div className="py-10">
               <ExplodedDress src="/assets/rimanfashion_3640433975103420052_227867687_1_2025-05-25.jpg" />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Fitting-room glass — fluted glass clears under the visitor's finger */}
+      <section className="relative bg-onyx overflow-hidden">
+        <div className="relative h-[78vh] md:h-[88vh]">
+          <RefractGlass
+            src="/assets/rimanfashion_3678245315913995332_6730733643_1_2025-07-16.jpg"
+            alt={language === 'ar' ? 'فستان زفاف ريمان خلف زجاج غرفة القياس' : 'Riman bridal gown behind fitting-room glass'}
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-onyx/85 via-transparent to-onyx/30" aria-hidden="true" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-4 px-6 pb-14 text-center">
+            <span className="font-label text-caption uppercase tracking-[0.45em] text-terracotta-light">{t('refract.eyebrow')}</span>
+            <h2 className="font-heading text-3xl md:text-5xl font-light text-bone max-w-2xl leading-tight [text-shadow:0_2px_18px_rgba(22,21,19,0.65)]">{t('refract.title')}</h2>
+            <span className="font-editorial italic text-bone/85">{t('refract.hint')}</span>
+            <Link to="/appointment" className="pointer-events-auto mt-2 font-label text-[11px] tracking-[0.3em] uppercase text-bone underline decoration-brass underline-offset-8 hover:text-terracotta-light transition-colors">
+              {t('refract.cta')}
+            </Link>
           </div>
         </div>
       </section>

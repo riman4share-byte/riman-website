@@ -18,7 +18,7 @@ function SplitRevealInner({
 }: {
   children: ReactNode;
   className?: string;
-  as?: 'h2' | 'h3' | 'p';
+  as?: 'h1' | 'h2' | 'h3' | 'p';
 }) {
   const ref = useRef<HTMLElement | null>(null);
   const { language } = useLanguage();
@@ -66,7 +66,7 @@ function SplitRevealInner({
 export default function SplitReveal(props: {
   children: ReactNode;
   className?: string;
-  as?: 'h2' | 'h3' | 'p';
+  as?: 'h1' | 'h2' | 'h3' | 'p';
 }) {
   const Tag = props.as ?? 'h2';
   return (

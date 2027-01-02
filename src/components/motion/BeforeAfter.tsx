@@ -18,8 +18,8 @@ export default function BeforeAfter({ before, after }: { before: string; after: 
     <div ref={ref} className="relative aspect-[4/5] md:aspect-[16/10] overflow-hidden bg-stone-100 select-none touch-none cursor-ew-resize"
       onPointerDown={e => { (e.target as HTMLElement).setPointerCapture?.(e.pointerId); set(e.clientX); }}
       onPointerMove={e => e.buttons === 1 && set(e.clientX)}>
-      <img src={after} alt="" className="photo-enhance absolute inset-0 w-full h-full object-cover object-[center_20%]" draggable={false} />
-      <img src={before} alt="" className="absolute inset-0 w-full h-full object-cover object-[center_20%] grayscale-[0.85] brightness-[0.82] contrast-[0.92]" style={{ clipPath: clip }} draggable={false} />
+      <img src={after} alt="" className="photo-enhance absolute inset-0 w-full h-full object-cover object-[center_62%]" draggable={false} />
+      <img src={before} alt="" className="absolute inset-0 w-full h-full object-cover object-[center_62%] grayscale-[0.85] brightness-[0.82] contrast-[0.92]" style={{ clipPath: clip }} draggable={false} />
       <span className="absolute top-4 start-4 font-label text-micro tracking-[0.3em] uppercase text-ivory drop-shadow">{isRtl ? 'قبل' : 'Before'}</span>
       <span className="absolute top-4 end-4 font-label text-micro tracking-[0.3em] uppercase text-ivory drop-shadow">{isRtl ? 'بعد' : 'After'}</span>
       <div className="absolute inset-y-0 w-px bg-brass shadow-[0_0_12px_rgba(0,0,0,0.45)]" style={{ [isRtl ? 'right' : 'left']: `${pos}%` } as React.CSSProperties}>

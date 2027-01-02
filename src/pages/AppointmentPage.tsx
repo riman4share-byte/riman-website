@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import type { GownRef } from '../types';
-import { Calendar, Clock, User, Mail, Phone, MessageSquare, CheckCircle2, Loader2, Sparkles } from 'lucide-react';
+import { Calendar, Clock, User, Mail, Phone, MessageSquare, CheckCircle2, Loader2, Gem } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { createAppointment } from '../services/appointments';
 import { sendAppointmentConfirmationEmail, sendAppointmentAdminAlert } from '../lib/email';
@@ -11,11 +11,11 @@ import { useSettings } from '../contexts/SettingsContext';
 import { cn } from '../lib/utils';
 
 const SERVICE_TYPES = [
-  { value: 'bridal', labelKey: 'appointment.service_bridal', icon: '👰' },
-  { value: 'evening', labelKey: 'appointment.service_evening', icon: '👗' },
-  { value: 'rental', labelKey: 'appointment.service_rental', icon: '✨' },
-  { value: 'alterations', labelKey: 'appointment.service_alterations', icon: '🪡' },
-  { value: 'video', labelKey: 'appointment.service_video', icon: '🎥' },
+  { value: 'bridal', labelKey: 'appointment.service_bridal' },
+  { value: 'evening', labelKey: 'appointment.service_evening' },
+  { value: 'rental', labelKey: 'appointment.service_rental' },
+  { value: 'alterations', labelKey: 'appointment.service_alterations' },
+  { value: 'video', labelKey: 'appointment.service_video' },
 ];
 
 const TIME_SLOTS = [
@@ -225,7 +225,7 @@ export default function AppointmentPage() {
           <div className="text-center mb-12">
             <div className="flex items-center justify-center gap-3 mb-4">
               <span className="w-8 h-px bg-terracotta" />
-              <Sparkles className="w-4 h-4 text-terracotta-dark" />
+              <Gem className="w-4 h-4 text-terracotta-dark" />
               <span className="w-8 h-px bg-terracotta" />
             </div>
             <h1 className="font-heading text-4xl md:text-5xl font-light text-stone-800 mb-4">{t('appointment.heading')}</h1>
@@ -300,7 +300,7 @@ export default function AppointmentPage() {
                     <select id="appt-service" name="service_type" required aria-required="true" value={form.service_type} onChange={e => updateForm('service_type', e.target.value)} className="w-full bg-transparent border-0 border-b border-stone-300 focus:border-terracotta focus:ring-0 rounded-none py-3 outline-none transition-colors duration-500 text-stone-800 placeholder:text-stone-600">
                       <option value="">{t('appointment.select_service')}</option>
                       {SERVICE_TYPES.map(s => (
-                        <option key={s.value} value={s.value}>{s.icon} {t(s.labelKey)}</option>
+                        <option key={s.value} value={s.value}>{t(s.labelKey)}</option>
                       ))}
                     </select>
                   </div>
@@ -338,7 +338,7 @@ export default function AppointmentPage() {
                       <p className="text-micro text-stone-500 italic mb-3">{t('appointment.pick_date_first')}</p>
                     ) : isHighDemandDate(form.date) ? (
                       <p className="text-micro text-terracotta-dark font-bold uppercase tracking-widest mb-3 flex items-center gap-2">
-                        <Sparkles className="w-3 h-3" /> {isFriday(form.date) ? t('appointment.friday_note') : t('appointment.peak_day_note')}
+                        <Gem className="w-3 h-3" /> {isFriday(form.date) ? t('appointment.friday_note') : t('appointment.peak_day_note')}
                       </p>
                     ) : null}
                     <div

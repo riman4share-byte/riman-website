@@ -1,7 +1,8 @@
 import { motion } from 'motion/react';
-import { Sparkles, Heart, Anchor } from 'lucide-react';
+import { Gem, Heart, Anchor } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { DESIGNER_PHOTO } from '../lib/designerPhoto';
+import SplitReveal from '../components/motion/SplitReveal';
 
 export default function AboutPage() {
   const { t, language } = useLanguage();
@@ -68,9 +69,9 @@ export default function AboutPage() {
             viewport={{ once: true, amount: 0.3 }}
             className="space-y-10"
           >
-            <h2 className="font-heading text-4xl text-stone-800 leading-tight">
+            <SplitReveal as="h2" className="font-heading text-4xl text-stone-800 leading-tight">
               {t('about.title')}
-            </h2>
+            </SplitReveal>
             <div className="space-y-6 font-body text-stone-600 leading-relaxed text-sm lg:text-base">
               <p>
                 {t('footer.about')}
@@ -159,7 +160,7 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
             <Pillar 
-              icon={Sparkles} 
+              icon={Gem} 
               title={t('about.pillar_1_title')}
               desc={t('about.pillar_1_desc')}
             />

@@ -86,7 +86,7 @@ export async function sendOrderConfirmationEmail(data: OrderEmailData): Promise<
 export async function sendAdminOrderAlert(data: OrderEmailData): Promise<EmailResult> {
   return notify({
     type: 'order_confirmed',
-    to: import.meta.env.VITE_ADMIN_NOTIFY_EMAIL || 'admin@riman.ae',
+    to: import.meta.env.VITE_ADMIN_NOTIFY_EMAIL || 'riman4fashion@gmail.com',
     subject: `New Order — ${data.orderId}`,
     data: { orderId: data.orderId, customerName: data.customerName, customerEmail: data.customerEmail, total: data.total, itemCount: data.items.length, paymentMethod: data.paymentMethod, admin: true },
   });
@@ -132,7 +132,7 @@ export async function sendAppointmentAdminAlert(data: {
 }): Promise<EmailResult> {
   return notify({
     type: 'appointment_booked',
-    to: import.meta.env.VITE_ADMIN_NOTIFY_EMAIL || 'admin@riman.ae',
+    to: import.meta.env.VITE_ADMIN_NOTIFY_EMAIL || 'riman4fashion@gmail.com',
     subject: `Viewing Request — ${data.name}`,
     data: { ...data, admin: true },
   });
